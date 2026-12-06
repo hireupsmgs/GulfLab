@@ -1,0 +1,28 @@
+.heading {
+  display: grid;
+  gap: var(--space-xs);
+  max-inline-size: 72rem; /* design's longest one-line titles fit at 1920 */
+  margin-block-end: var(--space-xl);
+}
+
+.start {
+  text-align: start;
+}
+
+.center {
+  margin-inline: auto;
+  text-align: center;
+  justify-items: center;
+}
+
+.description {
+  font-size: var(--font-size-body);
+  color: var(--color-text-muted);
+  max-inline-size: 65ch;
+}
+
+/* On dark backgrounds the eyebrow and intro switch to the light-blue tints from the design. */
+:global([data-theme='dark']) .eyebrow,
+:global([data-theme='dark']) .description {
+  color: var(--color-text-on-dark-muted);
+}

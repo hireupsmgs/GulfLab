@@ -1,0 +1,32 @@
+@import '../../styles/media.css';
+
+.grid {
+  display: grid;
+  gap: var(--space-2xl) var(--space-xl);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Mission / Vision / Values: one column, then three from 1024px. */
+@media (--bp-md) {
+  .three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* The design keeps these three in a narrower band (540px per column at 1920). */
+    max-inline-size: 101.25rem;
+    margin-inline: auto;
+  }
+}
+
+/* Why choose: one, two from 768px, four from 1280px. */
+@media (--bp-sm) {
+  .four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (--bp-lg) {
+  .four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

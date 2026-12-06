@@ -1,0 +1,47 @@
+@import '../styles/media.css';
+
+/* DEV-ONLY gallery layout helpers. */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.features {
+  display: grid;
+  gap: var(--space-xl);
+  margin: 0 0 var(--space-xl);
+  padding: 0;
+}
+
+@media (--bp-sm) {
+  .features {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.panel > :first-child {
+  max-inline-size: none !important;
+  aspect-ratio: 16 / 9 !important;
+}
+
+.panelText {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  background: linear-gradient(transparent, rgb(0 0 0 / 70%));
+}
+
+.pageTitle {
+  margin-block-end: var(--space-xl);
+  font-size: var(--font-size-h3);
+}

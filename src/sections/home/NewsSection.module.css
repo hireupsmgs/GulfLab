@@ -1,0 +1,7 @@
+/* Pulls the cards up so they overlap the bottom of the hero card, as in the design. */
+.news {
+  position: relative;
+  z-index: var(--z-raised);
+  margin-block-start: calc(-1 * var(--news-overlap, 4rem));
+  padding-block-end: var(--space-xl);
+}

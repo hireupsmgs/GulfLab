@@ -1,0 +1,115 @@
+@import './media.css';
+
+/*
+ * Desktop proportions. The design is drawn for a 1920px-wide page, but laptops with Windows
+ * display scaling give the browser only 1280–1600px. Nearly every size here is "rem + vw": the
+ * vw part already shrinks with the page, the rem part did not, so at 100% zoom laptops looked
+ * too big. The root size (1em = the user's default, normally 16px) follows this curve:
+ *   100% up to 1024px → 70% at 1280px → 80% at 1600px → 100% at 1920px and wider
+ * which matches how the site looked at 80% browser zoom. Phones and tablets are unchanged.
+ * Text has readable floors (see the type tokens). The three lines below are the three slopes;
+ * the largest wins, so the curve is continuous.
+ */
+html {
+  color-scheme: light;
+  font-size: clamp(
+    0.7em,
+    max(
+      1em - (100vw - 64em) * 0.01875,
+      0.7em + (100vw - 80em) * 0.005,
+      0.8em + (100vw - 100em) * 0.01
+    ),
+    1em
+  );
+  scroll-padding-top: calc(var(--header-height) + var(--space-md));
+  /* Scrollbar hidden as requested; wheel, touchpad, touch and keyboard scrolling still work. */
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+@media (--motion-ok) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+  color: var(--color-text-body);
+  background-color: var(--color-surface-page);
+  overflow-x: clip;
+}
+
+#root {
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Sections with dark or brand backgrounds set data-theme="dark" to switch text and ring colours. */
+[data-theme='dark'] {
+  color: var(--color-text-on-dark);
+}
+
+[data-theme='dark'] :is(h1, h2, h3, h4) {
+  color: inherit;
+}
+
+[data-theme='dark'] :focus-visible {
+  outline-color: var(--color-focus-ring-on-dark);
+}
+
+::selection {
+  background-color: var(--color-selection-bg);
+  color: var(--color-selection-text);
+}
+
+/* Skip link: hidden until focused, then pinned top-start above the header. */
+.skip-link {
+  position: absolute;
+  inset-block-start: calc(var(--safe-top) + var(--space-2xs));
+  inset-inline-start: calc(var(--safe-left) + var(--space-2xs));
+  z-index: var(--z-toast);
+  padding: var(--space-xs) var(--space-md);
+  min-height: var(--touch-target);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-brand-accent);
+  color: var(--color-text-on-accent);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}

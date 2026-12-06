@@ -1,0 +1,115 @@
+@import '../../../styles/media.css';
+
+/* Phones/tablets: scrolling tab row above the panel. From 1024px: vertical list beside it. */
+.tabs {
+  display: grid;
+  gap: var(--space-md);
+}
+
+/*
+ * From 1024px: list beside the panel (415px list at 1920), but only while the panel keeps at
+ * least 28rem. With large text (e.g. 200% text zoom) the panel wraps below instead of being
+ * squeezed, so nothing is clipped (WCAG 1.4.4).
+ */
+@media (--bp-md) {
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .list {
+    flex: 0 0 min(26rem, 100%);
+  }
+
+  .panel {
+    flex: 999 1 28rem;
+  }
+}
+
+.list {
+  display: flex;
+  gap: var(--space-xs);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  padding-block: var(--space-3xs); /* room for focus rings */
+}
+
+@media (--bp-md) {
+  .list {
+    flex-direction: column;
+    gap: var(--space-sm);
+    overflow: visible;
+  }
+}
+
+.tab {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-block-size: clamp(3rem, 2.5rem + 1.667vw, 4.5rem); /* 48px → 72px (design) */
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-sm);
+  background-color: rgb(255 255 255 / 60%);
+  box-shadow: var(--shadow-tab);
+  color: var(--color-text-body);
+  font-size: var(--font-size-title-sm);
+  font-weight: var(--font-weight-medium);
+  text-align: start;
+  text-transform: capitalize;
+  white-space: nowrap;
+  scroll-snap-align: start;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+@media (--bp-md) {
+  .tab {
+    white-space: normal;
+  }
+}
+
+@media (--hover) {
+  .tab:hover {
+    border-color: var(--color-brand-primary);
+  }
+}
+
+/* Active tab: solid yellow with the arrow flipped, as in the design. */
+.tab[aria-selected='true'] {
+  border-color: var(--color-brand-accent);
+  background-color: var(--color-brand-accent);
+  color: var(--color-text-on-accent);
+  font-weight: var(--font-weight-semibold);
+}
+
+.arrow {
+  transition: rotate var(--duration-base) var(--ease-standard);
+}
+
+.tab[aria-selected='true'] .arrow {
+  rotate: 180deg;
+}
+
+.panel {
+  min-inline-size: 0;
+}
+
+.panel:focus-visible {
+  outline-offset: 4px;
+}
+
+/* Windows high contrast removes the yellow fill: use the system highlight for the selection. */
+@media (forced-colors: active) {
+  .tab[aria-selected='true'] {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}

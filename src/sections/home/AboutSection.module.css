@@ -1,0 +1,77 @@
+@import '../../styles/media.css';
+
+/* Phones/tablets: photo, then text. */
+.layout {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.media {
+  position: relative;
+  overflow: hidden;
+  /*
+   * The About image (home_AboutGulf.svg) has the desktop notch cut into it. Below 1280px only its
+   * photo part is shown: the left 882 of its 1500px, at the photo's own proportions.
+   */
+  aspect-ratio: 882 / 937;
+  border-radius: var(--radius-lg);
+}
+
+.media img {
+  object-position: left top;
+}
+
+.panel {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--space-md);
+}
+
+.heading {
+  margin-block-end: var(--space-2xs);
+}
+
+.paragraph {
+  max-inline-size: 60ch;
+  color: var(--color-text-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-snug);
+  text-transform: capitalize;
+}
+
+.link {
+  margin-block-start: var(--space-xl);
+}
+
+/*
+ * ≥1280px, as designed: the photo spans ~87% of the width; the white panel sits over its
+ * top-right part with a large curved bottom-left corner, leaving a strip of photo below it.
+ */
+@media (--bp-lg) {
+  .layout {
+    --notch-radius: clamp(6rem, 2rem + 6vw, 9.5rem);
+    --photo-strip: clamp(5rem, 1rem + 5vw, 7.75rem);
+
+    position: relative;
+    grid-template-columns: minmax(0, 51fr) minmax(0, 49fr);
+    gap: 0;
+  }
+
+  .media {
+    grid-area: 1 / 1 / 2 / 3;
+    inline-size: 87%;
+    aspect-ratio: auto;
+    border-radius: 0; /* the image brings its own rounded corners and notch */
+    min-block-size: clamp(36rem, 20rem + 32.2vw, 58.625rem); /* 938px at 1920, as designed */
+  }
+
+  .panel {
+    grid-area: 1 / 2;
+    z-index: var(--z-raised);
+    margin-block-end: var(--photo-strip);
+    padding: var(--space-xl) 0 var(--space-xl) clamp(2rem, 1rem + 3vw, 5.5rem);
+    border-end-start-radius: var(--notch-radius);
+    background-color: var(--color-surface-page);
+  }
+}

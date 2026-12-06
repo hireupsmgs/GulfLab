@@ -1,0 +1,86 @@
+@import '../../../styles/media.css';
+
+.header {
+  position: sticky;
+  /* The blue top bar scrolls away; the floating bar below it stays pinned. */
+  inset-block-start: calc(-1 * var(--topbar-height));
+  z-index: var(--z-header);
+  pointer-events: none; /* the transparent gap above the bar never blocks the page */
+}
+
+/* Gap between the top bar (or the window, once scrolled) and the floating bar. */
+.barRow {
+  padding-block-start: calc(var(--safe-top) + var(--header-offset));
+}
+
+.skeletonTopBar {
+  display: block;
+  block-size: var(--topbar-height);
+  background-color: var(--color-surface-brand);
+}
+
+/* Narrower side margins than the page content, so the bar spans more of the hero card. */
+.container {
+  --gutter: var(--header-side-gap);
+}
+
+/* The design's floating white pill. */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-block-size: var(--header-bar-height);
+  padding-inline: clamp(1rem, 0.5rem + 2vw, 4.5rem) clamp(0.5rem, 0.25rem + 1vw, 2rem);
+  border: 2px solid rgb(255 255 255 / 54%);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-page);
+  box-shadow: var(--shadow-header);
+  backdrop-filter: blur(var(--blur-sm));
+  pointer-events: auto;
+}
+
+.logo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-block-size: var(--touch-target); /* the phone logo is only 32px tall */
+  /* 160px on phones, 200px at 1536, 308px (design) at 1920. */
+  inline-size: clamp(10rem, -14.5rem + 28.125vw, 19.25rem);
+  border-radius: var(--radius-sm);
+}
+
+.nav {
+  margin-inline-start: auto;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin-inline-start: auto;
+}
+
+@media (--bp-lg) {
+  .actions {
+    margin-inline-start: 0;
+  }
+}
+
+/* Below 480px the toggle lives inside the site menu to keep the bar uncluttered. */
+.language {
+  display: none;
+}
+
+@media (--bp-xs) {
+  .language {
+    display: inline-flex;
+  }
+}
+
+.skeletonLogo {
+  display: block;
+  inline-size: clamp(10rem, -14.5rem + 28.125vw, 19.25rem);
+  aspect-ratio: 308 / 61;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-muted);
+}

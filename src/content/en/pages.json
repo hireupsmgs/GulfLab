@@ -1,0 +1,77 @@
+{
+  "titleTemplate": "{title} | Gulf Laboratories",
+  "routes": {
+    "home": {
+      "title": "Gulf Laboratories",
+      "description": "Geotechnical, geological and materials testing services in Qatar: ground investigation, borehole drilling and laboratory testing.",
+      "heading": "Gulf Laboratories"
+    },
+    "groundInvestigation": {
+      "title": "Ground investigation",
+      "description": "Ground investigation services in Qatar by Gulf Laboratories Co. WLL.",
+      "heading": "Ground investigation"
+    },
+    "laboratoryTesting": {
+      "title": "Laboratory testing",
+      "description": "Laboratory testing services in Qatar by Gulf Laboratories Co. WLL.",
+      "heading": "Laboratory testing"
+    },
+    "drilling": {
+      "title": "Drilling",
+      "description": "Borehole drilling services in Qatar by Gulf Laboratories Co. WLL.",
+      "heading": "Drilling"
+    },
+    "executiveTeam": {
+      "title": "Executive team",
+      "description": "Meet the executive team of Gulf Laboratories Co. WLL.",
+      "heading": "Executive team"
+    },
+    "news": {
+      "title": "News",
+      "description": "News and updates from Gulf Laboratories Co. WLL.",
+      "heading": "News"
+    },
+    "customerFeedback": {
+      "title": "Customer feedback",
+      "description": "What our clients say about Gulf Laboratories Co. WLL.",
+      "heading": "Customer feedback"
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Contact Gulf Laboratories Co. WLL in Salwa Industrial Area, Doha, Qatar.",
+      "heading": "Contact"
+    },
+    "whoWeAre": {
+      "title": "Who we are",
+      "description": "About Gulf Laboratories Co. WLL, part of Mannai Corporation.",
+      "heading": "Who we are"
+    },
+    "environmentalAnalyses": {
+      "title": "Environmental analyses",
+      "description": "Environmental analysis services in Qatar by Gulf Laboratories Co. WLL.",
+      "heading": "Environmental analyses"
+    },
+    "petroleumTesting": {
+      "title": "Petroleum testing",
+      "description": "Petroleum testing services in Qatar by Gulf Laboratories Co. WLL.",
+      "heading": "Petroleum testing"
+    },
+    "foodAnalysis": {
+      "title": "Food analysis",
+      "description": "Food analysis services in Qatar by Gulf Laboratories Co. WLL.",
+      "heading": "Food analysis"
+    },
+    "notFound": {
+      "title": "Page not found",
+      "description": "The page you are looking for doesn’t exist or has moved.",
+      "heading": "Page not found"
+    }
+  },
+  "placeholder": {
+    "message": "We’re preparing this page. In the meantime, our team is happy to help with any enquiry.",
+    "links": [
+      { "label": "Back to home", "href": "/" },
+      { "label": "Contact us", "href": "/contact" }
+    ]
+  }
+}

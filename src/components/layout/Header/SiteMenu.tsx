@@ -1,0 +1,96 @@
+import { useEffect, useId, useRef, useState } from 'react';
+import { useLocation } from 'react-router';
+import { Icon } from '@/components/common/Icon/Icon';
+import { SmartLink } from '@/components/common/SmartLink/SmartLink';
+import { VisuallyHidden } from '@/components/common/VisuallyHidden/VisuallyHidden';
+import type { CommonContent, LinkContent } from '@/types/content';
+import { LanguageToggle } from './LanguageToggle';
+import styles from './SiteMenu.module.css';
+
+export interface SiteMenuProps {
+  nav: LinkContent[];
+  language: CommonContent['header']['language'];
+  labels: { menu: string; open: string; close: string };
+}
+
+/**
+ * Grid button + modal menu built on native <dialog>: the browser traps focus, makes the page
+ * inert and closes on Esc. Also closes on backdrop click and link selection; focus returns
+ * to the trigger.
+ */
+export function SiteMenu({ nav, language, labels }: SiteMenuProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const [isOpen, setIsOpen] = useState(false);
+  const dialogId = useId();
+
+  const close = () => dialogRef.current?.close();
+  const { pathname } = useLocation();
+
+  // Close if the route changes while open (e.g. browser back/forward).
+  useEffect(() => {
+    dialogRef.current?.close();
+  }, [pathname]);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    // Clicks on the ::backdrop target the <dialog> itself; clicks inside hit the panel.
+    const onBackdropClick = (event: MouseEvent) => {
+      if (event.target === dialog) dialog.close();
+    };
+    const onClose = () => {
+      setIsOpen(false);
+      triggerRef.current?.focus();
+    };
+    dialog.addEventListener('click', onBackdropClick);
+    dialog.addEventListener('close', onClose);
+    return () => {
+      dialog.removeEventListener('click', onBackdropClick);
+      dialog.removeEventListener('close', onClose);
+    };
+  }, []);
+
+  return (
+    <>
+      <button
+        ref={triggerRef}
+        type="button"
+        className={styles.trigger}
+        aria-haspopup="dialog"
+        aria-expanded={isOpen}
+        aria-controls={dialogId}
+        onClick={() => {
+          dialogRef.current?.showModal();
+          setIsOpen(true);
+        }}
+      >
+        <Icon name="menu-grid" size="lg" />
+        <VisuallyHidden>{labels.open}</VisuallyHidden>
+      </button>
+
+      <dialog ref={dialogRef} id={dialogId} aria-label={labels.menu} className={styles.dialog}>
+        <div className={styles.panel}>
+          <button type="button" className={styles.close} onClick={close}>
+            <Icon name="close" size="lg" />
+            <VisuallyHidden>{labels.close}</VisuallyHidden>
+          </button>
+          {/* Named after the menu, so it never duplicates the header's "Main" navigation. */}
+          <nav aria-label={labels.menu}>
+            <ul className={styles.list}>
+              {nav.map((link) => (
+                <li key={link.href}>
+                  <SmartLink href={link.href} className={styles.link} onClick={close} nav>
+                    {link.label}
+                    <Icon name="arrow-forward" size="md" className={styles.arrow} />
+                  </SmartLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <LanguageToggle language={language} variant="menu" className={styles.language} />
+        </div>
+      </dialog>
+    </>
+  );
+}

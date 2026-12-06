@@ -1,0 +1,32 @@
+.card {
+  margin: 0;
+  gap: var(--space-md);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.heading {
+  color: var(--color-text-heading);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: normal;
+  text-transform: capitalize;
+}
+
+.quote {
+  margin: 0;
+  color: var(--color-text-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-snug);
+  text-transform: capitalize;
+}
+
+/* The design's thin divider above the person, pinned to the card bottom. */
+.person {
+  margin-block-start: auto;
+  padding-block-start: var(--space-md);
+  border-block-start: 1px solid var(--color-border-subtle);
+}

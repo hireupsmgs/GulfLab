@@ -1,0 +1,22 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-inline-size: 0;
+  /* Invisible normally; becomes the card's outline in Windows high contrast (shadows vanish). */
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-card);
+  color: var(--color-text-body);
+  box-shadow: var(--shadow-xs), var(--shadow-sm);
+  list-style: none;
+}
+
+.md {
+  padding: clamp(1rem, 0.85rem + 0.6vw, 1.5rem);
+  border-radius: var(--radius-md);
+}
+
+.lg {
+  padding: clamp(1.5rem, 1.35rem + 0.6vw, 2rem);
+}

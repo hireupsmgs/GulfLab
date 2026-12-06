@@ -1,0 +1,100 @@
+@import '../../styles/media.css';
+
+/*
+ * White above the card's middle, so it straddles white and the textured band behind it.
+ * Card middle = 50% of the section + half its top padding.
+ */
+.section {
+  padding-block-start: var(--section-padding-block);
+  background: linear-gradient(
+    to bottom,
+    var(--color-surface-page) 0 calc(50% + var(--section-padding-block) / 2),
+    transparent 0
+  );
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-earth);
+  box-shadow: var(--shadow-sm);
+}
+
+/*
+ * The image (homeContactTeam.svg) has this section's text drawn into its right side, so only its
+ * photo part is shown (from the left, up to ~60% of its width); the real text sits beside it.
+ */
+.media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+
+.media img {
+  object-position: left center;
+}
+
+.text {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-md);
+  padding: clamp(1.5rem, 1rem + 2vw, 3rem);
+  color: var(--color-text-on-dark);
+}
+
+.heading {
+  margin-block-end: 0;
+}
+
+/* The design's eyebrow here is white, not the usual light blue. */
+.heading :global(.text-eyebrow) {
+  color: var(--color-text-on-dark);
+}
+
+.paragraph {
+  max-inline-size: 60ch;
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-snug);
+  text-transform: capitalize;
+}
+
+.link {
+  margin-block-start: var(--space-md);
+}
+
+/* ≥1280px: photo fills the card (1720×772 at 1920); text sits on a warm gradient at the right. */
+@media (--bp-lg) {
+  .card {
+    grid-template-columns: minmax(0, 64fr) minmax(0, 36fr); /* text starts at x≈1188 at 1920 */
+    align-items: center;
+    min-block-size: clamp(36rem, 15rem + 27.75vw, 48.25rem); /* 772px at 1920 */
+  }
+
+  .media {
+    position: absolute;
+    inset: 0 40% 0 0;
+    z-index: -2;
+    aspect-ratio: auto;
+  }
+
+  /* Keeps the white text at AA contrast over the photo. */
+  .card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      90deg,
+      transparent 40%,
+      rgb(75 58 40 / 88%) 62%,
+      rgb(75 58 40 / 96%) 100%
+    );
+  }
+
+  .text {
+    grid-column: 2;
+    padding-inline: 0 clamp(2rem, 1rem + 2.5vw, 4rem);
+  }
+}

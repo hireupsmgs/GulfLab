@@ -1,0 +1,10 @@
+/* Main grows so the footer sits at the bottom on short pages. */
+.main {
+  flex: 1 0 auto;
+}
+
+/* The heading/main receive programmatic focus after navigation; no ring for that. */
+.main:focus,
+.main :global(h1:focus) {
+  outline: none;
+}

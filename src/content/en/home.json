@@ -1,0 +1,419 @@
+{
+  "hero": {
+    "title": "Gulf Laboratories",
+    "intro": "Specializes in delivering comprehensive geotechnical, geological, and materials testing services to local and international clients across Qatar, ensuring quality, reliability, and technical excellence.",
+    "image": {
+      "src": "/images/homeBanner.svg",
+      "alt": "",
+      "width": 1860,
+      "height": 1080
+    },
+    "ai": {
+      "placeholder": "Ask anything AI can assist you.",
+      "note": "Content is generated with AI assistance",
+      "suggestions": [
+        {
+          "label": "Accelerate with Gulf Labs",
+          "href": "/contact"
+        },
+        {
+          "label": "Know more about Gulf Labs",
+          "href": "/who-we-are"
+        }
+      ]
+    }
+  },
+  "news": {
+    "label": "Latest news",
+    "tag": "News",
+    "metaTemplate": "{date} | Company: {source}",
+    "readMoreTemplate": "Read more: {title}",
+    "items": [
+      {
+        "id": "q1-2026-results",
+        "title": "Mannai corporation reports strong results for first quarter 2026 net profit increased by 22%, gross profit QR 188 million on consolidated revenue of 1.3 billion",
+        "date": "2026-04-30",
+        "source": "Mannai Corporation",
+        "href": "/news"
+      },
+      {
+        "id": "h1-2026-results",
+        "title": "Mannai corporation reports strong results for first half 2026 net profit increased by 44%, gross profit QR 422 million on consolidated revenue of 2.7 billion",
+        "date": "2026-08-12",
+        "source": "Mannai Corporation",
+        "href": "/news"
+      },
+      {
+        "id": "mit-riyadh-hq",
+        "title": "Mannai Information Technology inaugurates Saudi Arabia headquarters in Riyadh, reinforcing commitment to the Kingdom’s digital transformation journey",
+        "date": "2026-06-14",
+        "source": "Mannai Corporation",
+        "href": "/news"
+      },
+      {
+        "id": "dividends-notice",
+        "title": "Notice to shareholders of Mannai Corporation QPSC distribution of dividends",
+        "date": "2026-04-30",
+        "source": "Mannai Corporation",
+        "href": "/news"
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "About Gulf Labs",
+    "title": "Your Trusted Partner in Testing and Engineering",
+    "paragraphs": [
+      "Gulf Laboratories is committed to supporting the built environment through dependable laboratory and field testing services. We work with clients across the construction and infrastructure sectors to provide valuable technical insights that contribute to safer, stronger, and more sustainable developments.",
+      "From initial site investigations to material performance assessments, our focus is on delivering accurate results, professional service, and solutions tailored to each project's requirements."
+    ],
+    "link": {
+      "label": "Know more about Gulf Labs",
+      "href": "/who-we-are"
+    },
+    "image": {
+      "src": "/images/home_AboutGulf.svg",
+      "alt": "Gulf Labs technician pouring a sample in the laboratory",
+      "width": 1500,
+      "height": 937
+    }
+  },
+  "services": {
+    "eyebrow": "Our Core Services",
+    "title": "Specialized Services. Proven Excellence.",
+    "description": "Delivering precision, quality, and reliability in testing & engineering solutions",
+    "tabsLabel": "Our core services",
+    "moreLabel": "Know more",
+    "items": [
+      {
+        "id": "ground-investigation",
+        "label": "Ground investigation",
+        "description": "Evaluating soil conditions and subsurface characteristics to support foundation design, site development, and infrastructure planning.",
+        "href": "/ground-investigation",
+        "image": {
+          "src": "/images/homeGroundInvestingation.svg",
+          "alt": "Drilling rig at a ground investigation site",
+          "width": 1279,
+          "height": 720
+        }
+      },
+      {
+        "id": "laboratory-testing",
+        "label": "Laboratory testing",
+        "description": "Laboratory testing of soil, rock and construction materials to confirm quality and support design decisions.",
+        "href": "/laboratory-testing",
+        "image": {
+          "src": "/images/homeGroundInvestingation.svg",
+          "alt": "Drilling rig at a ground investigation site",
+          "width": 1279,
+          "height": 720
+        },
+        "reviewPending": true
+      },
+      {
+        "id": "drilling-services",
+        "label": "Drilling services",
+        "description": "Borehole drilling and sampling to obtain reliable subsurface information for engineering projects.",
+        "href": "/drilling",
+        "image": {
+          "src": "/images/homeGroundInvestingation.svg",
+          "alt": "Drilling rig at a ground investigation site",
+          "width": 1279,
+          "height": 720
+        },
+        "reviewPending": true
+      },
+      {
+        "id": "environmental-analyses",
+        "label": "Environmental analyses",
+        "description": "Environmental testing and analysis to help projects understand site conditions and meet regulatory requirements.",
+        "href": "/environmental-analyses",
+        "image": {
+          "src": "/images/homeGroundInvestingation.svg",
+          "alt": "Drilling rig at a ground investigation site",
+          "width": 1279,
+          "height": 720
+        },
+        "reviewPending": true
+      },
+      {
+        "id": "petroleum-testing",
+        "label": "Petroleum testing",
+        "description": "Testing of petroleum products to check quality, performance and conformity with specifications.",
+        "href": "/petroleum-testing",
+        "image": {
+          "src": "/images/homeGroundInvestingation.svg",
+          "alt": "Drilling rig at a ground investigation site",
+          "width": 1279,
+          "height": 720
+        },
+        "reviewPending": true
+      },
+      {
+        "id": "food-analysis",
+        "label": "Food analysis",
+        "description": "Food testing and analysis to support product quality and safety.",
+        "href": "/food-analysis",
+        "image": {
+          "src": "/images/homeGroundInvestingation.svg",
+          "alt": "Drilling rig at a ground investigation site",
+          "width": 1279,
+          "height": 720
+        },
+        "reviewPending": true
+      }
+    ]
+  },
+  "values": {
+    "eyebrow": "Our Core Services",
+    "title": "Our Mission, Vision & Values",
+    "description": "We operate across key industries, delivering innovative solutions and creating long-term value through our trade and services businesses.",
+    "items": [
+      {
+        "id": "mission",
+        "title": "Our mission",
+        "description": "To deliver reliable, accurate, and timely testing services that support engineering excellence, quality assurance, and informed decision-making across construction and infrastructure projects.",
+        "icon": {
+          "src": "/images/icon-mission.svg",
+          "alt": "",
+          "width": 72,
+          "height": 72
+        }
+      },
+      {
+        "id": "vision",
+        "title": "Our vision",
+        "description": "To be a trusted partner in geotechnical, geological, and materials testing, recognized for technical expertise, dependable service, and our contribution to Qatar's evolving built environment.",
+        "icon": {
+          "src": "/images/icon-vision.svg",
+          "alt": "",
+          "width": 72,
+          "height": 72
+        }
+      },
+      {
+        "id": "values",
+        "title": "Our core values",
+        "description": "Integrity, accuracy, quality, safety, professionalism, and continuous improvement guide our work and shape the relationships we build with our clients.",
+        "icon": {
+          "src": "/images/icon-values.svg",
+          "alt": "",
+          "width": 72,
+          "height": 72
+        }
+      }
+    ]
+  },
+  "whyChoose": {
+    "eyebrow": "The Mannai Way",
+    "title": "Why Choose Gulf Labs?",
+    "items": [
+      {
+        "id": "precision",
+        "title": "Precision & reliability",
+        "description": "A focused approach to testing, analysis, and dependable reporting.",
+        "icon": {
+          "src": "/images/icon-crosshair.svg",
+          "alt": "",
+          "width": 72,
+          "height": 72
+        }
+      },
+      {
+        "id": "client-focused",
+        "title": "Client-focused solutions",
+        "description": "Services tailored to project requirements, technical specifications, and client objectives.",
+        "icon": {
+          "src": "/images/icon-service.svg",
+          "alt": "",
+          "width": 72,
+          "height": 72
+        }
+      },
+      {
+        "id": "expertise",
+        "title": "Technical expertise",
+        "description": "Scientific testing and engineering-focused insights to support informed decisions.",
+        "icon": {
+          "src": "/images/icon-web-service.svg",
+          "alt": "",
+          "width": 72,
+          "height": 72
+        }
+      },
+      {
+        "id": "quality",
+        "title": "Commitment to quality",
+        "description": "A commitment to professional service, consistency, and quality-focused processes.",
+        "icon": {
+          "src": "/images/icon-achievement.svg",
+          "alt": "",
+          "width": 72,
+          "height": 72
+        }
+      }
+    ]
+  },
+  "commitment": {
+    "eyebrow": "Our Commitment",
+    "title": "Quality You Can Build On",
+    "paragraphs": [
+      "At Gulf Laboratories, we understand that dependable testing and accurate technical information are essential to successful engineering projects. We are committed to supporting our clients with professional service, reliable results, and a quality-focused approach at every stage.",
+      "Our goal is to help build confidence in materials, ground conditions, and engineering decisions—contributing to projects designed for long-term performance and reliability."
+    ],
+    "link": {
+      "label": "Contact with our team",
+      "href": "/contact"
+    },
+    "image": {
+      "src": "/images/homeContactTeam.svg",
+      "alt": "Gulf Laboratories team members on a project site",
+      "width": 1720,
+      "height": 771
+    }
+  },
+  "testimonials": {
+    "status": "draft",
+    "eyebrow": "Client Feedback",
+    "title": "What they say after using our Services",
+    "carouselLabel": "Client feedback",
+    "items": [
+      {
+        "id": "t1",
+        "rating": 5,
+        "heading": "Lorem ipsum is simply dummy text",
+        "quote": "I was blown away by how complete this UI kit is. It has everything I need, from assets to components.",
+        "name": "Mirana Marci",
+        "subtitle": "Client 04",
+        "avatar": {
+          "src": "/images/avatar-1-144.webp",
+          "srcSet": [
+            {
+              "src": "/images/avatar-1-72.webp",
+              "width": 72
+            },
+            {
+              "src": "/images/avatar-1-144.webp",
+              "width": 144
+            }
+          ],
+          "alt": "",
+          "width": 72,
+          "height": 72
+        }
+      },
+      {
+        "id": "t2",
+        "rating": 5,
+        "heading": "Lorem ipsum is simply dummy text",
+        "quote": "The quality of the design is top-notch, and I love how organized the files are. It’s easy to find what I need.",
+        "name": "Crystal Maiden",
+        "subtitle": "Client 04",
+        "avatar": {
+          "src": "/images/avatar-2-360.webp",
+          "srcSet": [
+            {
+              "src": "/images/avatar-2-180.webp",
+              "width": 180
+            },
+            {
+              "src": "/images/avatar-2-360.webp",
+              "width": 360
+            }
+          ],
+          "alt": "",
+          "width": 72,
+          "height": 72
+        }
+      },
+      {
+        "id": "t3",
+        "rating": 5,
+        "heading": "Lorem ipsum is simply dummy text",
+        "quote": "This kit exceeded my expectations! The components are versatile and make implementation much easier.",
+        "name": "Dazzle Healer",
+        "subtitle": "Client 04",
+        "avatar": {
+          "src": "/images/avatar-1-144.webp",
+          "srcSet": [
+            {
+              "src": "/images/avatar-1-72.webp",
+              "width": 72
+            },
+            {
+              "src": "/images/avatar-1-144.webp",
+              "width": 144
+            }
+          ],
+          "alt": "",
+          "width": 72,
+          "height": 72
+        }
+      },
+      {
+        "id": "t4",
+        "rating": 5,
+        "heading": "Lorem ipsum is simply dummy text",
+        "quote": "This kit exceeded my expectations! The components are versatile and make implementation much easier.",
+        "name": "Dazzle Healer",
+        "subtitle": "Client 04",
+        "avatar": {
+          "src": "/images/avatar-2-360.webp",
+          "srcSet": [
+            {
+              "src": "/images/avatar-2-180.webp",
+              "width": 180
+            },
+            {
+              "src": "/images/avatar-2-360.webp",
+              "width": 360
+            }
+          ],
+          "alt": "",
+          "width": 72,
+          "height": 72
+        }
+      }
+    ]
+  },
+  "faq": {
+    "status": "draft",
+    "eyebrow": "FAQs",
+    "title": "Questions? We Have Answers.",
+    "description": "Explore our FAQs to learn more about what we do and how we can help.",
+    "items": [
+      {
+        "id": "faq-1",
+        "question": "Lorem ipsum is simply dummy text",
+        "answer": "Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book."
+      },
+      {
+        "id": "faq-2",
+        "question": "Lorem ipsum is simply dummy text",
+        "answer": "Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book."
+      },
+      {
+        "id": "faq-3",
+        "question": "Lorem ipsum is simply dummy text",
+        "answer": "Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book."
+      },
+      {
+        "id": "faq-4",
+        "question": "Lorem ipsum is simply dummy text",
+        "answer": "Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book."
+      },
+      {
+        "id": "faq-5",
+        "question": "Lorem ipsum is simply dummy text",
+        "answer": "Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Let's Build with Confidence",
+    "description": "Looking for dependable geotechnical, geological, or materials testing services in Qatar? Connect with Gulf Laboratories to discuss your project requirements.",
+    "link": {
+      "label": "Contact with us",
+      "href": "/contact"
+    }
+  }
+}

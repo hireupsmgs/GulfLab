@@ -1,0 +1,32 @@
+.skeleton {
+  padding-block: var(--space-3xl);
+}
+
+.skeleton > div {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.heading,
+.line,
+.lineShort {
+  display: block;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-muted);
+}
+
+.heading {
+  inline-size: min(36rem, 80%);
+  block-size: var(--font-size-display);
+  margin-block-end: var(--space-md);
+}
+
+.line {
+  inline-size: min(48rem, 100%);
+  block-size: 1em;
+}
+
+.lineShort {
+  inline-size: min(28rem, 60%);
+  block-size: 1em;
+}

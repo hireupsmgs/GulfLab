@@ -1,0 +1,151 @@
+@import '../../../styles/media.css';
+
+/* Dark navy base with the brown glow photo; the solid colour shows before the image loads. */
+.footer {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--color-surface-dark);
+  background-image: url('/images/footer-bg-960.webp');
+  background-position: center;
+  background-size: cover;
+  color: var(--color-text-on-dark-muted);
+}
+
+@media (--bp-md) {
+  .footer {
+    background-image: url('/images/footer-bg-1920.webp');
+  }
+}
+
+@media (--bp-2xl) {
+  .footer {
+    background-image: url('/images/footer-bg-2560.webp');
+  }
+}
+
+/* Splash texture from the design: multiplied at 25% over the photo. */
+.footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url('/images/footer-splash-mask-1920.webp');
+  background-position: center;
+  background-size: cover;
+  mix-blend-mode: multiply;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+/*
+ * Mobile-first grid areas; the desktop layout (≥1280px) follows the Figma frame.
+ * The trailing `top` column holds the Go to Top button.
+ */
+.main {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'brand top'
+    'links links'
+    'location location'
+    'contact contact'
+    'social social'
+    'parent parent';
+  gap: var(--space-xl) var(--space-lg);
+  padding-block: var(--space-3xl) var(--space-2xl);
+}
+
+@media (--bp-sm) {
+  .main {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    grid-template-areas:
+      'brand brand top'
+      'links links links'
+      'location contact contact'
+      'social social social'
+      'parent parent parent';
+  }
+}
+
+@media (--bp-lg) {
+  .main {
+    /* Proportions measured from the Figma frame: brand 26 / links 38 / contact 36. */
+    grid-template-columns: minmax(0, 26fr) minmax(0, 38fr) minmax(0, 36fr) auto;
+    grid-template-areas:
+      'brand links location top'
+      'brand links contact contact'
+      'social . contact contact'
+      'parent parent parent parent';
+    row-gap: var(--space-lg);
+  }
+}
+
+.main > :global(*) {
+  min-inline-size: 0;
+}
+
+.top {
+  grid-area: top;
+  align-self: start;
+}
+
+.brand {
+  grid-area: brand;
+}
+
+.links {
+  grid-area: links;
+}
+
+.location {
+  grid-area: location;
+}
+
+.contact {
+  grid-area: contact;
+}
+
+.social {
+  grid-area: social;
+  align-self: end;
+}
+
+.parent {
+  grid-area: parent;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-lg);
+}
+
+@media (--bp-lg) {
+  .parent {
+    justify-content: center;
+  }
+}
+
+.title,
+.parentTitle {
+  color: var(--color-text-on-dark);
+  font-size: var(--font-size-title-sm);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: normal;
+  text-transform: capitalize;
+}
+
+.title {
+  margin-block-end: var(--space-md);
+}
+
+/* Sits behind the lower rows, spanning the full content width. */
+.watermark {
+  position: absolute;
+  inset-inline: max(var(--gutter), var(--safe-left)) max(var(--gutter), var(--safe-right));
+  inset-block-end: var(--space-2xl);
+  z-index: -1;
+}
+
+.skeleton {
+  min-block-size: 40rem;
+}

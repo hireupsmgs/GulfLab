@@ -1,0 +1,97 @@
+@import '../../../styles/media.css';
+
+/*
+ * Textured variants set --texture-sm/lg/xl; the solid background colour always renders first,
+ * so sections look right before (or without) the texture image. The texture sits on its own
+ * layer behind the content so its strength can be set with --texture-opacity.
+ */
+.section {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--section-bg, transparent);
+}
+
+.section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--texture-sm, none);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: var(--texture-opacity, 1);
+  pointer-events: none;
+}
+
+@media (--bp-md) {
+  .section::before {
+    background-image: var(--texture-lg, none);
+  }
+}
+
+@media (--bp-2xl) {
+  .section::before {
+    background-image: var(--texture-xl, none);
+  }
+}
+
+.spacing-default {
+  padding-block: var(--section-padding-block);
+}
+
+.spacing-compact {
+  padding-block: var(--space-2xl);
+}
+
+.spacing-none {
+  padding-block: 0;
+}
+
+.plain {
+  --section-bg: var(--color-surface-page);
+}
+
+.cream {
+  --section-bg: var(--color-surface-cream);
+  --texture-sm: url('/images/topo-cream-960.webp');
+  --texture-lg: url('/images/topo-cream-1920.webp');
+  /* The export is 1920px wide; it is a soft texture, so it scales up cleanly on wider screens. */
+  --texture-xl: url('/images/topo-cream-1920.webp');
+  --texture-opacity: var(--texture-cream-opacity);
+}
+
+.tint {
+  --section-bg: var(--color-surface-tint);
+  --texture-sm: url('/images/topo-cream-960.webp');
+  --texture-lg: url('/images/topo-cream-1920.webp');
+  --texture-xl: url('/images/topo-cream-1920.webp');
+  --texture-opacity: var(--texture-cream-opacity);
+}
+
+.grey {
+  --section-bg: var(--color-surface-muted);
+  --texture-sm: url('/images/topo-cream-960.webp');
+  --texture-lg: url('/images/topo-cream-1920.webp');
+  --texture-xl: url('/images/topo-cream-1920.webp');
+  --texture-opacity: var(--texture-cream-opacity);
+}
+
+.brand {
+  --section-bg: var(--color-surface-brand);
+  --texture-sm: url('/images/topo-blue-960.webp');
+  --texture-lg: url('/images/topo-blue-1920.webp');
+  --texture-xl: url('/images/topo-blue-2560.webp');
+}
+
+.testimonials {
+  --section-bg: var(--color-surface-tint-alt);
+  --texture-sm: url('/images/topo-cream-960.webp');
+  --texture-lg: url('/images/topo-cream-1920.webp');
+  --texture-xl: url('/images/topo-cream-1920.webp');
+  --texture-opacity: var(--texture-cream-opacity);
+}
+
+.dark {
+  --section-bg: var(--color-surface-dark);
+}

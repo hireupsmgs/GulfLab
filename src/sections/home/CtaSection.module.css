@@ -1,0 +1,62 @@
+@import '../../styles/media.css';
+
+/*
+ * The card hangs over the top of the footer (≈60px at 1920, as designed). The footer's own top
+ * padding (≥48px) is always larger than this overlap, so nothing in the footer is covered.
+ */
+.section {
+  --cta-overlap: clamp(1.25rem, 0.64rem + 2.59vw, 3.75rem); /* 20px on phones → 60px at 1920 */
+
+  position: relative;
+  z-index: var(--z-raised);
+  margin-block-end: calc(-1 * var(--cta-overlap));
+  padding-block-start: var(--space-xl);
+}
+
+.card {
+  display: grid;
+  gap: var(--space-lg);
+  padding: clamp(1.5rem, 1rem + 2vw, 3rem) clamp(1.5rem, 0.8rem + 2.6vw, 4.5rem);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-brand);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (--bp-md) {
+  .card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--space-2xl);
+  }
+}
+
+.text {
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.title {
+  color: var(--color-text-on-dark);
+  font-size: var(--font-size-h2);
+}
+
+.description {
+  max-inline-size: 48rem;
+  color: var(--color-text-on-dark);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-snug);
+  text-transform: capitalize;
+}
+
+/* Full width on phones; the design's ~324px button from 1024px. */
+.button {
+  inline-size: 100%;
+}
+
+@media (--bp-md) {
+  .button {
+    inline-size: auto;
+    min-inline-size: clamp(14rem, 10rem + 8.55vw, 20.25rem); /* 324px at 1920 */
+    min-block-size: max(44px, clamp(2.75rem, 2.4rem + 1.28vw, 3.9rem)); /* 63px at 1920 */
+  }
+}

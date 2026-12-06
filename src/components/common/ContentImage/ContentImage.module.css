@@ -1,0 +1,69 @@
+@import '../../../styles/media.css';
+
+.frame {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  block-size: 100%;
+}
+
+.image {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+
+/* Placeholder: neutral block (with a soft shimmer when motion is allowed) until loaded. */
+.loading {
+  background-color: var(--color-surface-muted);
+}
+
+/* On dark backgrounds a light grey block would glare; use a faint translucent tone. */
+:global([data-theme='dark']) .loading {
+  background-color: rgb(255 255 255 / 8%);
+}
+
+/* An image whose file is missing leaves empty space (no grey block, no broken-image icon). */
+.error {
+  background-color: transparent;
+}
+
+.loading .image {
+  opacity: 0;
+}
+
+@media (--motion-ok) {
+  .loading {
+    background-image: linear-gradient(
+      100deg,
+      transparent 20%,
+      rgb(255 255 255 / 60%) 50%,
+      transparent 80%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+  }
+}
+
+.fallback {
+  position: absolute;
+  inset: 0;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 150% 0;
+  }
+
+  to {
+    background-position: -50% 0;
+  }
+}

@@ -1,0 +1,80 @@
+@import '../../styles/media.css';
+
+/* Frosted cream panel from the design (1210px wide at 1920). */
+.box {
+  display: grid;
+  gap: var(--space-sm);
+  inline-size: min(100%, 75.625rem);
+  margin-inline: auto;
+  padding: clamp(0.75rem, 0.6rem + 0.6vw, 1.25rem);
+  border-radius: var(--radius-sm);
+  background-color: rgb(255 251 237 / 88%);
+  backdrop-filter: blur(var(--blur-md));
+  box-shadow: var(--shadow-sm);
+  text-align: start;
+}
+
+.input {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-sm);
+  min-block-size: clamp(5rem, 4rem + 3vw, 8rem);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-page);
+}
+
+.placeholder {
+  align-self: flex-start;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body);
+  text-transform: capitalize;
+}
+
+.mic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2.25rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--color-brand-accent);
+  border-radius: var(--radius-sm);
+  color: var(--color-brand-accent);
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.send {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--touch-target);
+  aspect-ratio: 1;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-brand-accent);
+  color: var(--color-text-on-accent);
+}
+
+.note {
+  margin-block-start: calc(-1 * var(--space-2xs));
+  color: var(--color-text-heading);
+  font-size: var(--font-size-small);
+  font-style: italic;
+  font-weight: var(--font-weight-medium);
+  text-transform: capitalize;
+}

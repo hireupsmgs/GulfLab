@@ -1,0 +1,31 @@
+.badge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Design avatar: 72px circle at 1920, 56px on phones. */
+.avatar {
+  flex: none;
+  inline-size: clamp(3.5rem, 3.3rem + 0.6vw, 4.5rem);
+  aspect-ratio: 1;
+  border-radius: var(--radius-pill);
+}
+
+.text {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.name {
+  color: var(--color-text-heading);
+  font-size: var(--font-size-title-sm);
+  font-weight: var(--font-weight-semibold);
+  text-transform: capitalize;
+}
+
+.subtitle {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  text-transform: capitalize;
+}

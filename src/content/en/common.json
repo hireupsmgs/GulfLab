@@ -1,0 +1,315 @@
+{
+  "site": {
+    "name": "Gulf Laboratories Co. WLL",
+    "shortName": "Gulf Labs"
+  },
+  "a11y": {
+    "skipToContent": "Skip to main content",
+    "homeLink": "Gulf Laboratories home",
+    "primaryNav": "Main",
+    "menu": "Site menu",
+    "footerNav": "Footer",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "opensInNewTab": "opens in a new tab",
+    "ratingLabel": "Rated {value} out of {max}",
+    "carouselPagination": "Choose page",
+    "carouselPage": "Go to page {page} of {total}"
+  },
+  "header": {
+    "topBar": {
+      "followUs": "Follow us on:",
+      "customerService": {
+        "label": "Customer service:",
+        "value": "800 1808",
+        "href": "tel:8001808"
+      },
+      "desk": {
+        "open": "Doha desk open now",
+        "closed": "Doha desk closed now",
+        "timeZone": "Asia/Qatar",
+        "hours": [
+          {
+            "day": "sun",
+            "open": "07:00",
+            "close": "17:00"
+          },
+          {
+            "day": "mon",
+            "open": "07:00",
+            "close": "17:00"
+          },
+          {
+            "day": "tue",
+            "open": "07:00",
+            "close": "17:00"
+          },
+          {
+            "day": "wed",
+            "open": "07:00",
+            "close": "17:00"
+          },
+          {
+            "day": "thu",
+            "open": "07:00",
+            "close": "17:00"
+          }
+        ]
+      }
+    },
+    "logo": {
+      "src": "/images/gulflabsHomeHeaderLogo.svg",
+      "alt": "Gulf Laboratories Co. WLL",
+      "width": 308,
+      "height": 61
+    },
+    "nav": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Ground investigation",
+        "href": "/ground-investigation"
+      },
+      {
+        "label": "Laboratory testing",
+        "href": "/laboratory-testing"
+      },
+      {
+        "label": "Drilling",
+        "href": "/drilling"
+      },
+      {
+        "label": "Executive team",
+        "href": "/executive-team"
+      },
+      {
+        "label": "News",
+        "href": "/news"
+      },
+      {
+        "label": "Customer feedback",
+        "href": "/customer-feedback"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
+      }
+    ],
+    "language": {
+      "label": "Language",
+      "comingSoon": "Coming soon",
+      "options": [
+        {
+          "locale": "en",
+          "label": "En",
+          "available": true
+        },
+        {
+          "locale": "ar",
+          "label": "عربي",
+          "available": false
+        }
+      ]
+    }
+  },
+  "footer": {
+    "logo": {
+      "src": "/images/gulflabsHomeFooterlogo.svg",
+      "alt": "Gulf Laboratories Co. WLL",
+      "width": 357,
+      "height": 70
+    },
+    "description": "Gulf Laboratories Co. WLL offers ground investigation, borehole drilling, and a variety of laboratory testing services to both foreign and local clients in the State of Qatar.",
+    "social": {
+      "title": "Follow us on",
+      "links": [
+        {
+          "network": "linkedin",
+          "label": "Gulf Laboratories on LinkedIn",
+          "href": "#"
+        }
+      ]
+    },
+    "columns": [
+      {
+        "title": "Site map",
+        "links": [
+          {
+            "label": "Home",
+            "href": "/"
+          },
+          {
+            "label": "Who we are",
+            "href": "/who-we-are"
+          },
+          {
+            "label": "Mannai Corporation",
+            "href": "https://www.mannai.com"
+          },
+          {
+            "label": "Customer feedback",
+            "href": "/customer-feedback"
+          },
+          {
+            "label": "News",
+            "href": "/news"
+          },
+          {
+            "label": "Contact",
+            "href": "/contact"
+          }
+        ]
+      },
+      {
+        "title": "Activity",
+        "links": [
+          {
+            "label": "Ground investigation",
+            "href": "/ground-investigation"
+          },
+          {
+            "label": "Laboratory testing",
+            "href": "/laboratory-testing"
+          },
+          {
+            "label": "Drilling",
+            "href": "/drilling"
+          },
+          {
+            "label": "Environmental analyses",
+            "href": "/environmental-analyses"
+          },
+          {
+            "label": "Petroleum testing",
+            "href": "/petroleum-testing"
+          },
+          {
+            "label": "Food analysis",
+            "href": "/food-analysis"
+          }
+        ]
+      }
+    ],
+    "location": {
+      "title": "Contact us",
+      "address": "St 13, Salwa Industrial Area, Post Box 4024, Doha-Qatar",
+      "directions": {
+        "label": "Get direction",
+        "href": "https://www.google.com/maps/search/?api=1&query=St+13+Salwa+Industrial+Area+Doha+Qatar"
+      }
+    },
+    "contact": {
+      "title": "Contact us",
+      "items": [
+        {
+          "type": "phone",
+          "label": "Phone",
+          "value": "(+974) 4407 6187",
+          "href": "tel:+97444076187"
+        },
+        {
+          "type": "fax",
+          "label": "Fax",
+          "value": "(+974) 4407 6445"
+        },
+        {
+          "type": "email",
+          "label": "Email",
+          "value": "gulflabs@mannai.com.qa",
+          "href": "mailto:gulflabs@mannai.com.qa"
+        },
+        {
+          "type": "website",
+          "label": "Website",
+          "value": "https://gulflaboratories.com/",
+          "href": "https://gulflaboratories.com/"
+        }
+      ]
+    },
+    "parent": {
+      "title": "Part of Mannai Corporation:",
+      "items": [
+        {
+          "type": "phone",
+          "label": "Phone",
+          "value": "(+974) 4455 8888",
+          "href": "tel:+97444558888"
+        },
+        {
+          "type": "fax",
+          "label": "Fax",
+          "value": "(+974) 4455 8880"
+        },
+        {
+          "type": "email",
+          "label": "Email",
+          "value": "info@mannai.com.qa",
+          "href": "mailto:info@mannai.com.qa"
+        },
+        {
+          "type": "website",
+          "label": "Web",
+          "value": "www.mannai.com",
+          "href": "https://www.mannai.com"
+        }
+      ]
+    },
+    "backToTop": "Go to top",
+    "watermark": "GulfLab",
+    "bottomBar": {
+      "copyright": "© Gulf Laboratories WLL All Rights Reserved {year}",
+      "usefulLinksLabel": "Useful links:",
+      "usefulLinks": [
+        {
+          "label": "Mannai Corporation",
+          "href": "https://www.mannai.com"
+        },
+        {
+          "label": "Land Labs",
+          "href": "#"
+        }
+      ],
+      "credit": {
+        "label": "Powered by TDH",
+        "href": "#"
+      },
+      "poweredBy": {
+        "label": "Powered by:",
+        "href": "https://www.mannai.com",
+        "logo": {
+          "src": "/images/logo-mannai-252.webp",
+          "srcSet": [
+            {
+              "src": "/images/logo-mannai-126.webp",
+              "width": 126
+            },
+            {
+              "src": "/images/logo-mannai-252.webp",
+              "width": 252
+            }
+          ],
+          "alt": "Mannai Corporation",
+          "width": 126,
+          "height": 49
+        }
+      }
+    }
+  },
+  "states": {
+    "loading": "Loading…",
+    "errorTitle": "Something went wrong",
+    "error": "Something went wrong while loading this content.",
+    "retry": "Try again",
+    "empty": "Nothing to show yet."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "message": "The page you are looking for doesn’t exist or has moved.",
+    "cta": {
+      "label": "Back to home",
+      "href": "/"
+    }
+  }
+}

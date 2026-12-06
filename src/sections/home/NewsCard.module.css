@@ -1,0 +1,57 @@
+@import '../../styles/media.css';
+
+.card {
+  gap: var(--space-sm);
+}
+
+.tag {
+  align-self: flex-start;
+}
+
+.title {
+  color: var(--color-text-body);
+  font-size: var(--font-size-title-sm);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: normal;
+  line-height: var(--line-height-snug);
+  text-transform: capitalize;
+}
+
+/* Pinned to the bottom so cards with shorter headlines line up. */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-sm);
+  margin-block-start: auto;
+  padding-block-start: var(--space-sm);
+}
+
+.meta {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-snug);
+  text-transform: capitalize;
+}
+
+/* The design's outlined circle with ↗ (44px tap target). */
+.link {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--touch-target);
+  aspect-ratio: 1;
+  border: 1px solid var(--color-text-heading);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-heading);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+@media (--hover) {
+  .link:hover {
+    border-color: var(--color-brand-accent);
+    background-color: var(--color-brand-accent);
+  }
+}

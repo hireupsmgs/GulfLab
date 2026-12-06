@@ -1,0 +1,54 @@
+@import '../../../styles/media.css';
+
+.list {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-on-dark-muted);
+}
+
+/* Gulf Labs block: phone/fax in the first column, email/web in the second (grid flows by column). */
+@media (--bp-sm) {
+  .grid {
+    grid-template-rows: repeat(2, auto);
+    grid-auto-flow: column;
+    column-gap: var(--space-xl);
+  }
+}
+
+.inline {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-lg);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-block-size: var(--touch-target);
+  overflow-wrap: anywhere;
+}
+
+.icon {
+  color: var(--color-brand-accent);
+}
+
+.value {
+  color: inherit;
+}
+
+/* Links fill the row's 44px height so the whole line is the tap target, not just the text. */
+a.value {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--touch-target);
+  text-decoration: none;
+}
+
+a.value:is(:hover, :focus-visible) {
+  color: var(--color-text-on-dark);
+  text-decoration: underline;
+}

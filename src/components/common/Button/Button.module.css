@@ -1,0 +1,89 @@
+@import '../../../styles/media.css';
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-block-size: var(--touch-target);
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-title-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-snug);
+  text-decoration: none;
+  text-transform: capitalize;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.icon {
+  transition: translate var(--duration-fast) var(--ease-standard);
+}
+
+@media (--hover) {
+  .button:hover .icon {
+    translate: 2px -2px;
+  }
+}
+
+/* "Contact With Us": solid yellow with dark text (13:1 contrast). */
+.primary {
+  background-color: var(--color-brand-accent);
+  color: var(--color-text-on-accent);
+  box-shadow: var(--shadow-xs);
+}
+
+@media (--hover) {
+  .primary:hover {
+    background-color: color-mix(in srgb, var(--color-brand-accent), black 8%);
+  }
+}
+
+/* "Get Direction": neutral border on light backgrounds, yellow on dark ones. */
+.outline {
+  border-color: var(--color-border-control);
+  background-color: transparent;
+  color: var(--color-text-heading);
+  font-size: var(--font-size-lead);
+}
+
+:global([data-theme='dark']) .outline {
+  border-color: var(--color-brand-accent);
+  color: var(--color-brand-accent);
+}
+
+.outline:is(:hover, :focus-visible) {
+  background-color: rgb(255 204 0 / 10%);
+}
+
+/* Hero suggestions ("Accelerate With Gulf Labs"): small rounded pills. */
+.chip {
+  gap: var(--space-2xs);
+  padding: var(--space-3xs) var(--space-sm);
+  border-color: var(--color-border-control);
+  border-radius: var(--radius-pill);
+  background-color: rgb(255 255 255 / 50%);
+  color: var(--color-text-body);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-regular);
+}
+
+.chip:is(:hover, :focus-visible) {
+  border-color: var(--color-brand-primary);
+  color: var(--color-brand-primary);
+}
+
+.fullWidth {
+  inline-size: 100%;
+}

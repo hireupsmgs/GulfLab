@@ -1,0 +1,104 @@
+@import '../../../styles/media.css';
+
+.carousel {
+  --per-view: var(--per-view-base);
+  --gap: var(--space-md);
+
+  display: grid;
+  gap: var(--space-lg);
+  min-inline-size: 0;
+}
+
+@media (--bp-sm) {
+  .carousel {
+    --per-view: var(--per-view-sm);
+  }
+}
+
+@media (--bp-lg) {
+  .carousel {
+    --per-view: var(--per-view-lg);
+  }
+}
+
+@media (--bp-xl) {
+  .carousel {
+    --per-view: var(--per-view-xl);
+  }
+}
+
+.track {
+  display: flex;
+  gap: var(--gap);
+  margin: 0;
+  /* Room for card shadows and focus rings, which overflow:auto would otherwise clip. */
+  padding: var(--space-2xs) var(--space-3xs) var(--space-md);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (--motion-ok) {
+  .track {
+    scroll-behavior: smooth;
+  }
+}
+
+.slide {
+  display: flex;
+  flex: 0 0 calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
+  min-inline-size: 0;
+  scroll-snap-align: start;
+}
+
+/* Let the card inside fill the slide's height so rows line up. */
+.slide > :global(*) {
+  flex: 1;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+}
+
+/* 44px tap target around the design's small dot. */
+.dot {
+  display: grid;
+  place-items: center;
+  inline-size: var(--touch-target);
+  block-size: var(--touch-target);
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.dot::before {
+  content: '';
+  inline-size: 0.625rem;
+  aspect-ratio: 1;
+  /* Darkened yellow so the dots reach 3:1 against white, as UI graphics must. */
+  border: 1.5px solid color-mix(in srgb, var(--color-brand-accent), black 35%);
+  border-radius: var(--radius-pill);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    scale var(--duration-fast) var(--ease-standard);
+}
+
+.dot[aria-current='true']::before {
+  background-color: color-mix(in srgb, var(--color-brand-accent), black 35%);
+  scale: 1.15;
+}
+
+/* Windows high contrast removes background fills: draw the current dot filled with text colour. */
+@media (forced-colors: active) {
+  .dot[aria-current='true']::before {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+}

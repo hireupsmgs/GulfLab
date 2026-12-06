@@ -1,0 +1,89 @@
+@import '../../../styles/media.css';
+
+/* The design's pill: blue outline on light blue, current language in a filled circle. */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3xs);
+  padding: 0.1875rem var(--space-xs) 0.1875rem 0.1875rem;
+  border: 2px solid var(--color-brand-primary);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-tint);
+  color: var(--color-text-heading);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+.bar {
+  font-size: var(--font-size-title-sm);
+}
+
+.menu {
+  align-self: flex-start;
+  font-size: var(--font-size-title-sm);
+}
+
+.current {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 2.25rem;
+  block-size: 2.25rem;
+  padding-inline: var(--space-2xs);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-brand-primary);
+  color: var(--color-text-on-dark);
+}
+
+.pending {
+  position: relative;
+  display: inline-flex;
+}
+
+.option {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: var(--touch-target);
+  min-block-size: var(--touch-target);
+  margin-block: calc((2.25rem - var(--touch-target)) / 2); /* 44px target inside a slimmer pill */
+  padding-inline: var(--space-2xs);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: inherit;
+}
+
+.option[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+/* "Coming soon" note: announced via aria-describedby, shown on hover and keyboard focus. */
+.tooltip {
+  position: absolute;
+  inset-block-start: calc(100% + var(--space-2xs));
+  inset-inline-end: 0;
+  z-index: var(--z-raised);
+  padding: var(--space-3xs) var(--space-xs);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-dark);
+  color: var(--color-text-on-dark);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--duration-fast) var(--ease-standard),
+    visibility var(--duration-fast);
+}
+
+.option:is(:hover, :focus-visible) + .tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Windows high contrast removes backgrounds: mark the current language with a ring instead. */
+@media (forced-colors: active) {
+  .current {
+    border: 2px solid CanvasText;
+  }
+}

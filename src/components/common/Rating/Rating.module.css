@@ -1,0 +1,12 @@
+.rating {
+  display: inline-flex;
+  gap: 0.125rem;
+}
+
+.filled {
+  color: var(--color-rating);
+}
+
+.empty {
+  color: var(--color-border-subtle);
+}

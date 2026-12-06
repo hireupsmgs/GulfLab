@@ -1,0 +1,96 @@
+@import '../../../styles/media.css';
+
+.accordion {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.item {
+  overflow: hidden;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-card);
+  box-shadow: var(--shadow-xs);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-block-size: var(--touch-target);
+  padding: clamp(1rem, 0.85rem + 0.6vw, 1.5rem) clamp(1rem, 0.6rem + 1.25vw, 2rem);
+  color: var(--color-text-heading);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+  list-style: none;
+  cursor: pointer;
+}
+
+/* Hide the browser's default triangle (Safari still uses the -webkit marker). */
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.question {
+  text-transform: capitalize;
+}
+
+/* Closed: grey circle with a right-pointing chevron. Open: yellow circle, chevron down. */
+.indicator {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1.75rem;
+  aspect-ratio: 1;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-muted);
+  color: var(--palette-neutral-600);
+  rotate: -90deg;
+  transition:
+    rotate var(--duration-base) var(--ease-standard),
+    background-color var(--duration-base) var(--ease-standard);
+}
+
+:global([dir='rtl']) .indicator {
+  rotate: 90deg;
+}
+
+.item[open] .summary {
+  box-shadow: var(--shadow-sm);
+}
+
+.item[open] .indicator {
+  rotate: 0deg;
+  background-color: var(--color-brand-accent);
+  color: var(--color-text-on-accent);
+}
+
+.answer {
+  padding: var(--space-lg) clamp(1rem, 0.6rem + 1.25vw, 2rem) var(--space-xl);
+  background-color: var(--color-surface-tint);
+  color: var(--color-text-body);
+}
+
+.answer p {
+  max-inline-size: 70ch;
+}
+
+/* Smooth open/close where supported (progressive enhancement; skipped for reduced motion). */
+@media (--motion-ok) {
+  .item {
+    interpolate-size: allow-keywords;
+  }
+
+  .item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size var(--duration-base) var(--ease-standard),
+      content-visibility var(--duration-base) allow-discrete;
+  }
+
+  .item[open]::details-content {
+    block-size: auto;
+  }
+}

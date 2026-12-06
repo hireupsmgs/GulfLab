@@ -1,0 +1,48 @@
+@import '../../styles/media.css';
+
+/* Photo card (1278×720 at 1920) with text over a bottom gradient. */
+.panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-items: end;
+  min-block-size: clamp(24rem, 18rem + 22.5vw, 45rem); /* 720px at 1920 */
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-dark);
+  box-shadow: var(--shadow-sm);
+}
+
+.panel > :first-child {
+  z-index: -2;
+}
+
+/* Gradient keeps white text at AA contrast over any part of the photo. */
+.panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent 25%, rgb(15 17 37 / 80%) 100%);
+}
+
+.text {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-sm);
+  max-inline-size: 52rem;
+  padding: clamp(1.25rem, 0.8rem + 1.8vw, 2.75rem);
+  color: var(--color-text-on-dark);
+}
+
+.title {
+  color: var(--color-text-on-dark);
+  font-size: var(--font-size-h3);
+  text-transform: capitalize;
+}
+
+.description {
+  font-size: var(--font-size-title-sm);
+  line-height: var(--line-height-snug);
+  text-transform: capitalize;
+}

@@ -1,0 +1,17 @@
+/* Shared by the hero (bottom padding) and the news row (negative margin). */
+.top {
+  --news-overlap: clamp(2.5rem, 2rem + 2vw, 4rem);
+  /* As in Figma: the contour texture sits on white here, not on the cream used elsewhere. */
+  --section-bg: var(--color-surface-page);
+}
+
+/*
+ * Off-screen sections skip style, layout and paint until they approach the viewport, which
+ * cuts the main-thread work of the first load on phones. Content stays in the accessibility
+ * tree and find-in-page. `auto` remembers each block's real size once rendered; the length is
+ * only a first estimate so the scrollbar is roughly right before then.
+ */
+.deferred {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1800px;
+}

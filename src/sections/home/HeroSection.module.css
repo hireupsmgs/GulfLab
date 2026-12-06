@@ -1,0 +1,69 @@
+@import '../../styles/media.css';
+
+/* Space the news cards overlap at the bottom of the hero card (≈65px at 1920). */
+.hero {
+  /* Card gap from the window edge: 5px on phones → 30px (design) at 1920. */
+  --hero-inset: clamp(0.25rem, 1.5625vw, 1.875rem);
+
+  /*
+   * Slide up under the sticky header so it floats over the photo, as designed. The whole header
+   * height is pulled up and the inset added back as padding, so the textured band behind the
+   * hero starts at the very top of the window (a margin here would leave a plain strip above it).
+   */
+  margin-block-start: calc(-1 * var(--header-height));
+  padding: var(--hero-inset) var(--hero-inset) 0;
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  min-block-size: clamp(38rem, 30rem + 31.25vw, 67.5rem); /* 1080px at 1920, as designed */
+  padding-block: calc(var(--header-height) + var(--space-xl))
+    calc(var(--space-3xl) + var(--news-overlap, 4rem));
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-dark);
+}
+
+.photo {
+  z-index: -2;
+}
+
+/*
+ * No extra overlay: the banner (homeBanner.svg) is already darkened in the design, which keeps
+ * the yellow title at ≥4.6:1 and the white intro at ≥7:1 on every screen size (WCAG AA).
+ */
+
+.content {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-md);
+  text-align: center;
+}
+
+.title {
+  color: var(--color-brand-accent);
+  font-size: calc(var(--font-size-display) + 2px);
+  font-weight: var(--font-weight-bold);
+  text-shadow: 0 2px 12px rgb(0 0 0 / 30%);
+}
+
+.intro {
+  max-inline-size: 50rem;
+  text-wrap: balance;
+  margin-block-end: var(--space-lg);
+  color: var(--color-text-on-dark);
+  font-size: var(--font-size-title-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-snug);
+  text-shadow: 0 1px 8px rgb(0 0 0 / 35%);
+}
+
+/* From 1280px the intro runs in exactly two balanced lines, as in the design. */
+@media (--bp-lg) {
+  .intro {
+    max-inline-size: 72rem;
+  }
+}

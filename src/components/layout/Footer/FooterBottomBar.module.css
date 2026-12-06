@@ -1,0 +1,98 @@
+@import '../../../styles/media.css';
+
+.bar {
+  padding-block: var(--space-lg) calc(var(--space-lg) + var(--safe-bottom));
+  background-color: var(--color-surface-darkest);
+  color: var(--color-text-on-dark);
+  font-size: var(--font-size-small);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  text-align: center;
+}
+
+@media (--bp-md) {
+  .inner {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: start;
+  }
+}
+
+/* Phones: copyright, then the links on their own line. From 1024px: one row joined by "|". */
+.legal {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3xs);
+  text-transform: capitalize;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  column-gap: var(--space-md);
+}
+
+/* Phones: the links wrap, so space them instead of "|", which would dangle at a line end. */
+.links > .separator,
+.joiner {
+  display: none;
+}
+
+@media (--bp-md) {
+  .legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--space-2xs);
+  }
+
+  .links {
+    justify-content: flex-start;
+    column-gap: var(--space-2xs);
+  }
+
+  .links > .separator,
+  .joiner {
+    display: inline;
+  }
+}
+
+.separator {
+  color: var(--color-text-on-dark-muted);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--touch-target);
+  min-inline-size: var(--touch-target); /* short labels like "News" */
+  color: inherit;
+  text-decoration: none;
+}
+
+.link:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
+.powered {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-md);
+  text-transform: capitalize;
+}
+
+.partner {
+  display: flex;
+  align-items: center;
+  inline-size: 7.875rem; /* 126px, design size */
+  min-block-size: var(--touch-target);
+  border-radius: var(--radius-sm);
+}

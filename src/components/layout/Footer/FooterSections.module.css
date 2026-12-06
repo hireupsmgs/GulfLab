@@ -1,0 +1,110 @@
+@import '../../../styles/media.css';
+
+.title,
+.inlineTitle {
+  color: var(--color-text-on-dark);
+  font-size: var(--font-size-title-sm);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: normal;
+  text-transform: capitalize;
+}
+
+.title {
+  margin-block-end: var(--space-md);
+}
+
+/* Brand */
+.brand {
+  display: grid;
+  gap: var(--space-lg);
+  max-inline-size: 28rem;
+}
+
+.logo {
+  inline-size: clamp(15rem, 12rem + 5vw, 22.3125rem);
+  border-radius: var(--radius-sm);
+}
+
+.description {
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--font-size-body);
+  line-height: 2;
+  text-transform: capitalize;
+}
+
+/* Social */
+.social {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.socialList {
+  display: flex;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.socialLink {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: var(--touch-target);
+  min-block-size: var(--touch-target);
+  color: var(--color-text-on-dark);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+  text-transform: capitalize;
+}
+
+/* Link columns */
+.links {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+@media (--bp-xs) {
+  .links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-lg);
+  }
+}
+
+.linkList {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--touch-target);
+  min-inline-size: var(--touch-target); /* short labels like "News" */
+  color: var(--color-text-on-dark-muted);
+  text-decoration: none;
+  text-transform: capitalize;
+}
+
+.link:is(:hover, :focus-visible) {
+  color: var(--color-text-on-dark);
+  text-decoration: underline;
+}
+
+/* Location */
+.location {
+  display: grid;
+  justify-items: start;
+}
+
+.address {
+  margin-block-end: var(--space-lg);
+  color: var(--color-text-on-dark-muted);
+  font-style: normal;
+}
+
+.directions {
+  min-inline-size: min(20rem, 100%);
+}

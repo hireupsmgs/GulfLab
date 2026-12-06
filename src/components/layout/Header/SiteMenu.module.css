@@ -1,0 +1,133 @@
+@import '../../../styles/media.css';
+
+.trigger,
+.close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--touch-target);
+  block-size: var(--touch-target);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-text-heading);
+}
+
+/* The design's menu button: yellow-outlined rounded square on cream (44px → 52px). */
+.trigger {
+  inline-size: max(44px, clamp(2.75rem, 2.75rem + 0.42vw, 3.25rem));
+  block-size: max(44px, clamp(2.75rem, 2.75rem + 0.42vw, 3.25rem));
+  border: 2px solid var(--color-brand-accent);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-cream);
+}
+
+@media (--hover) {
+  .trigger:hover {
+    background-color: color-mix(in srgb, var(--color-brand-accent), white 70%);
+  }
+
+  .close:hover {
+    background-color: var(--color-surface-muted);
+  }
+}
+
+/* Full screen on phones; a side panel from 768px. */
+.dialog {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: var(--color-surface-page);
+  color: var(--color-text-body);
+}
+
+@media (--bp-sm) {
+  .dialog {
+    inline-size: min(28rem, 100%);
+    margin-inline-start: auto;
+    box-shadow: var(--shadow-header);
+  }
+}
+
+.dialog::backdrop {
+  background-color: rgb(15 17 37 / 55%);
+  backdrop-filter: blur(var(--blur-sm));
+}
+
+@media (--motion-ok) {
+  .dialog[open] {
+    transition:
+      translate var(--duration-base) var(--ease-standard),
+      opacity var(--duration-base) var(--ease-standard);
+
+    @starting-style {
+      translate: 100% 0;
+      opacity: 0;
+    }
+  }
+}
+
+/* Prevent the page behind the open menu from scrolling. */
+:global(html:has(dialog[open])) {
+  overflow: hidden;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  min-block-size: 100%;
+  padding-block: calc(var(--safe-top) + var(--space-md)) calc(var(--safe-bottom) + var(--space-lg));
+  padding-inline: max(var(--space-lg), var(--safe-left)) max(var(--space-lg), var(--safe-right));
+}
+
+.close {
+  align-self: flex-end;
+}
+
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-block-size: calc(var(--touch-target) + var(--space-xs));
+  padding-block: var(--space-xs);
+  border-block-end: 1px solid var(--color-border-subtle);
+  color: var(--color-text-heading);
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  text-transform: capitalize;
+}
+
+.link[aria-current='page'] {
+  color: var(--color-brand-primary);
+}
+
+.arrow {
+  color: var(--color-brand-primary);
+  transition: translate var(--duration-fast) var(--ease-standard);
+}
+
+@media (--hover) {
+  .link:hover .arrow {
+    translate: var(--space-3xs) 0;
+  }
+}
+
+.language {
+  margin-block-start: auto;
+}

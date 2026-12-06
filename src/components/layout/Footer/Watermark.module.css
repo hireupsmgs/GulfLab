@@ -1,0 +1,13 @@
+/* Letters are spread edge to edge like the design's "G U L F L A B". */
+.watermark {
+  display: flex;
+  justify-content: space-between;
+  overflow: hidden;
+  color: var(--color-watermark);
+  font-size: var(--font-size-watermark);
+  font-weight: var(--font-weight-black);
+  line-height: 1;
+  text-transform: uppercase;
+  user-select: none;
+  pointer-events: none;
+}
