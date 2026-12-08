@@ -77,6 +77,21 @@
   }
 }
 
+/* From 1280px the bar has room for Customer Login and download; below that they live in the menu. */
+.wideOnly {
+  display: none;
+}
+
+@media (--bp-lg) {
+  .wideOnly {
+    display: inline-flex;
+  }
+
+  .narrowOnly {
+    display: none;
+  }
+}
+
 .skeletonLogo {
   display: block;
   inline-size: clamp(10rem, -14.5rem + 28.125vw, 19.25rem);

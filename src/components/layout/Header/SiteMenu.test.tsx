@@ -68,4 +68,20 @@ describe('SiteMenu', () => {
     await userEvent.click(dialog);
     expect(dialog).not.toHaveAttribute('open');
   });
+
+  it('shows Customer Login and download in the menu, and closes when one is chosen', async () => {
+    const actions = {
+      login: { label: 'Customer login', href: '/customer-login' },
+      download: { label: 'Download profile', href: '/downloads/profile.pdf' },
+    };
+    renderWithProviders(
+      <SiteMenu nav={nav} actions={actions} language={language} labels={labels} />,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Open menu' }));
+    const dialog = screen.getByRole('dialog', { name: 'Site menu' });
+
+    expect(screen.getByRole('link', { name: 'Download profile' })).toHaveAttribute('download');
+    await userEvent.click(screen.getByRole('link', { name: 'Customer login' }));
+    expect(dialog).not.toHaveAttribute('open');
+  });
 });

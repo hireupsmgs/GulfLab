@@ -23,8 +23,10 @@ describe('Header', () => {
 
     const nav = within(banner).getByRole('navigation', { name: 'Main' });
     const links = within(nav).getAllByRole('link');
-    expect(links).toHaveLength(8);
-    expect(links[0]).toHaveTextContent('Home');
+    // Home and News are menu-only: the bar shows the design's 6 links.
+    expect(links).toHaveLength(6);
+    expect(links[0]).toHaveTextContent('Ground investigation');
+    expect(within(nav).queryByRole('link', { name: 'News' })).not.toBeInTheDocument();
   });
 
   it('places the skip link before the header in tab order', async () => {
@@ -41,5 +43,18 @@ describe('Header', () => {
 
     expect(within(banner).getByRole('group', { name: 'Language' })).toBeInTheDocument();
     expect(within(banner).getByRole('button', { name: 'Open menu' })).toBeInTheDocument();
+  });
+
+  it('has the Customer Login and download links', async () => {
+    renderWithProviders(<Header />);
+    const banner = await screen.findByRole('banner');
+
+    expect(within(banner).getByRole('link', { name: 'Customer login' })).toHaveAttribute(
+      'href',
+      '/customer-login',
+    );
+    const download = within(banner).getByRole('link', { name: 'Download company profile (PDF)' });
+    expect(download).toHaveAttribute('href', '/downloads/company-profile.pdf');
+    expect(download).toHaveAttribute('download');
   });
 });

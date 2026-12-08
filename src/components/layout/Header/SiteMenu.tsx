@@ -4,13 +4,19 @@ import { Icon } from '@/components/common/Icon/Icon';
 import { SmartLink } from '@/components/common/SmartLink/SmartLink';
 import { VisuallyHidden } from '@/components/common/VisuallyHidden/VisuallyHidden';
 import type { CommonContent, LinkContent } from '@/types/content';
+import { cx } from '@/utils/cx';
+import { DownloadLink, LoginLink } from './HeaderActionLinks';
 import { LanguageToggle } from './LanguageToggle';
 import styles from './SiteMenu.module.css';
 
 export interface SiteMenuProps {
   nav: LinkContent[];
+  /** Customer Login and download: shown in the menu because the bar hides them below 1280px. */
+  actions?: CommonContent['header']['actions'];
   language: CommonContent['header']['language'];
   labels: { menu: string; open: string; close: string };
+  /** Applied to the trigger button. */
+  className?: string;
 }
 
 /**
@@ -18,7 +24,7 @@ export interface SiteMenuProps {
  * inert and closes on Esc. Also closes on backdrop click and link selection; focus returns
  * to the trigger.
  */
-export function SiteMenu({ nav, language, labels }: SiteMenuProps) {
+export function SiteMenu({ nav, actions, language, labels, className }: SiteMenuProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -56,7 +62,7 @@ export function SiteMenu({ nav, language, labels }: SiteMenuProps) {
       <button
         ref={triggerRef}
         type="button"
-        className={styles.trigger}
+        className={cx(styles.trigger, className)}
         aria-haspopup="dialog"
         aria-expanded={isOpen}
         aria-controls={dialogId}
@@ -88,6 +94,12 @@ export function SiteMenu({ nav, language, labels }: SiteMenuProps) {
               ))}
             </ul>
           </nav>
+          {actions && (
+            <div className={styles.actions}>
+              <LoginLink link={actions.login} variant="menu" onClick={close} />
+              <DownloadLink link={actions.download} variant="menu" onClick={close} />
+            </div>
+          )}
           <LanguageToggle language={language} variant="menu" className={styles.language} />
         </div>
       </dialog>

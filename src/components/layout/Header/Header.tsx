@@ -4,6 +4,7 @@ import { SmartLink } from '@/components/common/SmartLink/SmartLink';
 import { Container } from '@/components/layout/Container/Container';
 import { useContent } from '@/hooks/useContent';
 import { cx } from '@/utils/cx';
+import { DownloadLink, LoginLink } from './HeaderActionLinks';
 import { LanguageToggle } from './LanguageToggle';
 import { PrimaryNav } from './PrimaryNav';
 import { SiteMenu } from './SiteMenu';
@@ -27,7 +28,10 @@ function HeaderSkeleton() {
   );
 }
 
-/** Sticky floating header: logo, inline nav (≥1280px), language toggle and menu button. */
+/**
+ * Sticky floating header. From 1280px: logo, inline nav, Customer Login, language toggle and
+ * download. Below that: logo, language toggle and the menu button (the menu holds the rest).
+ */
 export function Header() {
   const header = useContent('common.header');
   const footer = useContent('common.footer');
@@ -35,7 +39,8 @@ export function Header() {
 
   if (!header.data || !footer.data || !a11y.data) return <HeaderSkeleton />;
 
-  const { logo, nav, language } = header.data;
+  const { logo, nav, language, actions } = header.data;
+  const barNav = nav.filter((link) => !link.menuOnly);
   const labels = a11y.data;
 
   return (
@@ -48,12 +53,16 @@ export function Header() {
             <SmartLink href="/" className={styles.logo} aria-label={labels.homeLink}>
               <ContentImage image={logo} sizes={LOGO_SIZES} priority />
             </SmartLink>
-            <PrimaryNav links={nav} label={labels.primaryNav} className={styles.nav} />
+            <PrimaryNav links={barNav} label={labels.primaryNav} className={styles.nav} />
             <div className={styles.actions}>
+              <LoginLink link={actions.login} className={styles.wideOnly} />
               <LanguageToggle language={language} className={styles.language} />
+              <DownloadLink link={actions.download} className={styles.wideOnly} />
               <SiteMenu
                 nav={nav}
+                actions={actions}
                 language={language}
+                className={styles.narrowOnly}
                 labels={{
                   menu: labels.menu,
                   open: labels.openMenu,

@@ -63,9 +63,20 @@
       "width": 308,
       "height": 61
     },
+    "actions": {
+      "login": {
+        "label": "Customer login",
+        "href": "/customer-login"
+      },
+      "download": {
+        "label": "Download company profile (PDF)",
+        "href": "/downloads/company-profile.pdf"
+      }
+    },
     "nav": [
       {
         "label": "Home",
+        "menuOnly": true,
         "href": "/"
       },
       {
@@ -86,6 +97,7 @@
       },
       {
         "label": "News",
+        "menuOnly": true,
         "href": "/news"
       },
       {

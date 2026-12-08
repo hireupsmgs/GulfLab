@@ -1,0 +1,83 @@
+@import '../../../styles/media.css';
+
+.login,
+.download {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-block-size: var(--touch-target);
+  color: var(--color-text-heading);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Same pill as the language toggle: blue outline on light blue, icon in a filled circle. */
+.login {
+  gap: var(--space-2xs);
+  padding: 0.1875rem var(--space-sm) 0.1875rem 0.1875rem;
+  border: 2px solid var(--color-brand-primary);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-tint);
+  text-transform: capitalize;
+}
+
+.loginIcon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: max(30px, 2.25rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--color-brand-primary);
+  color: var(--color-text-on-dark);
+}
+
+/* Same yellow-outlined rounded square as the menu button (44px → 52px). */
+.downloadIcon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: max(44px, clamp(2.75rem, 2.75rem + 0.42vw, 3.25rem));
+  aspect-ratio: 1;
+  border: 2px solid var(--color-brand-accent);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-cream);
+}
+
+.download {
+  gap: var(--space-sm);
+}
+
+.bar {
+  font-size: var(--font-size-small);
+}
+
+.menu {
+  font-size: var(--font-size-title-sm);
+}
+
+.menu.login {
+  align-self: flex-start;
+}
+
+@media (--hover) {
+  .login:hover {
+    background-color: color-mix(in srgb, var(--color-brand-primary), white 85%);
+  }
+
+  .download:hover .downloadIcon {
+    background-color: color-mix(in srgb, var(--color-brand-accent), white 70%);
+  }
+
+  .download.menu:hover {
+    text-decoration: underline;
+  }
+}
+
+/* Windows high contrast removes backgrounds: keep the icon circle visible with a ring. */
+@media (forced-colors: active) {
+  .loginIcon {
+    border: 2px solid CanvasText;
+  }
+}

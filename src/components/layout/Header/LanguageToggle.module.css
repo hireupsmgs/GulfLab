@@ -14,7 +14,10 @@
   white-space: nowrap;
 }
 
+/* Same height as the Customer Login pill beside it, as in the design. */
 .bar {
+  box-sizing: border-box;
+  min-block-size: var(--touch-target);
   font-size: var(--font-size-title-sm);
 }
 

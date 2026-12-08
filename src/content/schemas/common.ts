@@ -69,10 +69,15 @@ const topBarSchema = z.object({
   desk: deskSchema,
 });
 
+/** A header link; `menuOnly` keeps it out of the inline bar (it still shows in the site menu). */
+const headerNavLinkSchema = linkSchema.extend({ menuOnly: z.boolean().optional() });
+
 const headerSchema = z.object({
   topBar: topBarSchema,
   logo: imageSchema,
-  nav: z.array(linkSchema).min(1),
+  nav: z.array(headerNavLinkSchema).min(1),
+  /** Customer Login button and the download button (icon only, so `label` is its accessible name). */
+  actions: z.object({ login: linkSchema, download: linkSchema }),
   language: z.object({
     label: nonEmptyText,
     comingSoon: nonEmptyText,
