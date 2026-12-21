@@ -53,7 +53,7 @@ export function GalleryPage() {
             <FeatureItem
               key={f.id}
               as="li"
-              accent
+              boxed
               icon={pendingIcon}
               title={f.title}
               description={f.text}

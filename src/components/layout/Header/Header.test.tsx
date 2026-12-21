@@ -1,4 +1,5 @@
 import { screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { renderWithProviders } from '@/tests/renderWithProviders';
 import { Header } from './Header';
@@ -21,12 +22,53 @@ describe('Header', () => {
       '/',
     );
 
+    // The design's bar: the "Activity" dropdown and "Who we are".
     const nav = within(banner).getByRole('navigation', { name: 'Main' });
-    const links = within(nav).getAllByRole('link');
-    // Home and News are menu-only: the bar shows the design's 6 links.
-    expect(links).toHaveLength(6);
-    expect(links[0]).toHaveTextContent('Ground investigation');
-    expect(within(nav).queryByRole('link', { name: 'News' })).not.toBeInTheDocument();
+    expect(within(nav).getByRole('button', { name: 'Activity' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
+    expect(within(nav).getByRole('link', { name: 'Who we are' })).toHaveAttribute(
+      'href',
+      '/who-we-are',
+    );
+  });
+
+  it('opens the Activity dropdown with every service, and closes it with Escape', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Header />);
+    const banner = await screen.findByRole('banner');
+    const activity = within(banner).getByRole('button', { name: 'Activity' });
+
+    await user.click(activity);
+    expect(activity).toHaveAttribute('aria-expanded', 'true');
+    expect(within(banner).getByRole('link', { name: 'Food analysis' })).toHaveAttribute(
+      'href',
+      '/food-analysis',
+    );
+
+    await user.keyboard('{Escape}');
+    expect(activity).toHaveAttribute('aria-expanded', 'false');
+    expect(activity).toHaveFocus();
+  });
+
+  it('has the Request a quote link and finds pages with the search dialog', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Header />);
+    const banner = await screen.findByRole('banner');
+
+    expect(within(banner).getByRole('link', { name: 'Request a quote' })).toHaveAttribute(
+      'href',
+      '/contact',
+    );
+
+    await user.click(within(banner).getByRole('button', { name: 'Search' }));
+    await user.type(screen.getByRole('searchbox', { name: 'Search' }), 'testing');
+    const results = screen.getAllByRole('link', { name: /testing/i });
+    expect(results.map((link) => link.getAttribute('href'))).toEqual([
+      '/laboratory-testing',
+      '/petroleum-testing',
+    ]);
   });
 
   it('places the skip link before the header in tab order', async () => {
@@ -45,15 +87,20 @@ describe('Header', () => {
     expect(within(banner).getByRole('button', { name: 'Open menu' })).toBeInTheDocument();
   });
 
-  it('has the Customer Login and download links', async () => {
+  it('has the Log in dropdown (Customer login) and, in the menu, the download link', async () => {
+    const user = userEvent.setup();
     renderWithProviders(<Header />);
     const banner = await screen.findByRole('banner');
 
-    expect(within(banner).getByRole('link', { name: 'Customer login' })).toHaveAttribute(
+    await user.click(within(banner).getByRole('button', { name: 'Log in' }));
+    expect(within(banner).getAllByRole('link', { name: 'Customer login' })[0]).toHaveAttribute(
       'href',
       '/customer-login',
     );
-    const download = within(banner).getByRole('link', { name: 'Download company profile (PDF)' });
+    await user.keyboard('{Escape}');
+    await user.click(within(banner).getByRole('button', { name: 'Open menu' }));
+    const menu = screen.getByRole('dialog', { name: 'Site menu' });
+    const download = within(menu).getByRole('link', { name: 'Download company profile (PDF)' });
     expect(download).toHaveAttribute('href', '/downloads/company-profile.pdf');
     expect(download).toHaveAttribute('download');
   });

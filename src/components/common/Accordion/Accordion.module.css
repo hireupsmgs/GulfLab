@@ -1,27 +1,30 @@
 @import '../../../styles/media.css';
 
+/* Redesign FAQ: full-width rows (100px tall at 1920), 24px apart. */
 .accordion {
   display: grid;
-  gap: var(--space-sm);
+  gap: clamp(0.75rem, 0.5rem + 0.8vw, 1.5rem);
 }
 
 .item {
   overflow: hidden;
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-surface-card);
-  box-shadow: var(--shadow-xs);
+  background-color: transparent;
 }
 
+/* Header row: white, 1px #d9dbe9 border, soft navy shadow. Medium 18 #191930. */
 .summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-md);
-  min-block-size: var(--touch-target);
-  padding: clamp(1rem, 0.85rem + 0.6vw, 1.5rem) clamp(1rem, 0.6rem + 1.25vw, 2rem);
-  color: var(--color-text-heading);
-  font-size: var(--font-size-body);
+  min-block-size: clamp(3.5rem, 2.75rem + 2.5vw, 6.25rem);
+  padding: var(--space-xs) clamp(1rem, 0.6rem + 1.25vw, 2rem);
+  border: 1px solid #d9dbe9;
+  border-radius: var(--gl-radius);
+  background-color: var(--color-surface-page);
+  box-shadow: var(--gl-shadow-faq);
+  color: #191930;
+  font-size: var(--fs-text-sm);
   font-weight: var(--font-weight-medium);
   list-style: none;
   cursor: pointer;
@@ -36,16 +39,17 @@
   text-transform: capitalize;
 }
 
-/* Closed: grey circle with a right-pointing chevron. Open: yellow circle, chevron down. */
+/* 42px square toggle. Closed: white with a grey-violet chevron pointing right. Open: dark, down. */
 .indicator {
   display: inline-grid;
   flex: none;
   place-items: center;
-  inline-size: 1.75rem;
+  inline-size: max(32px, 2.625rem);
   aspect-ratio: 1;
-  border-radius: var(--radius-pill);
-  background-color: var(--color-surface-muted);
-  color: var(--palette-neutral-600);
+  border: 1px solid #d9dbe9;
+  border-radius: var(--gl-radius);
+  background-color: var(--color-surface-page);
+  color: #6f6c8f;
   rotate: -90deg;
   transition:
     rotate var(--duration-base) var(--ease-standard),
@@ -56,24 +60,28 @@
   rotate: 90deg;
 }
 
-.item[open] .summary {
-  box-shadow: var(--shadow-sm);
-}
-
 .item[open] .indicator {
   rotate: 0deg;
-  background-color: var(--color-brand-accent);
-  color: var(--color-text-on-accent);
+  border-color: var(--gl-ink-tab);
+  background-color: var(--gl-ink-tab);
+  color: var(--color-text-on-dark);
 }
 
+/* Answer panel: #fefbef, 1px #a4a4a4 at 50%. Regular 20 #384556. */
 .answer {
-  padding: var(--space-lg) clamp(1rem, 0.6rem + 1.25vw, 2rem) var(--space-xl);
-  background-color: var(--color-surface-tint);
-  color: var(--color-text-body);
+  margin-block-start: -1px;
+  padding: clamp(1rem, 0.8rem + 0.8vw, 2rem) clamp(1rem, 0.6rem + 1.25vw, 2rem);
+  border: 1px solid rgb(164 164 164 / 50%);
+  border-block-start: 0;
+  background-color: var(--gl-faq-open);
+  color: var(--gl-slate);
+  font-size: var(--fs-text);
+  line-height: 1.4;
 }
 
 .answer p {
-  max-inline-size: 70ch;
+  max-inline-size: 90ch;
+  margin: 0;
 }
 
 /* Smooth open/close where supported (progressive enhancement; skipped for reduced motion). */

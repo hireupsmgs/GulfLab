@@ -85,7 +85,7 @@ export function Tabs({ items, label, defaultSelectedId, onChange, className }: T
               }}
             >
               <span>{item.label}</span>
-              <Icon name="arrow-forward" size="sm" className={styles.arrow} />
+              <Icon name="arrow-forward" size="md" className={styles.arrow} />
             </button>
           );
         })}

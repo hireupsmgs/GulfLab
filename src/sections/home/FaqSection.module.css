@@ -1,0 +1,40 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(0.5rem, 0.4rem + 0.5vw, 1rem);
+  margin-block-end: clamp(1.5rem, 1rem + 2vw, 3rem);
+}
+
+/* 151×60 chips: active yellow; others #f7f7f7, 1px #dde7f5, soft shadow. Regular 20. */
+.chip {
+  min-inline-size: clamp(6.5rem, 5rem + 4vw, 9.4375rem);
+  min-block-size: var(--gl-button-lg);
+  padding-inline: var(--space-md);
+  border: 1px solid var(--gl-border);
+  border-radius: var(--gl-radius);
+  background-color: var(--gl-chip);
+  box-shadow: var(--gl-shadow-tab);
+  color: var(--gl-slate);
+  font: inherit;
+  font-size: var(--fs-text);
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--gl-ink);
+}
+
+.chip[aria-pressed='true'] {
+  border-color: var(--color-brand-accent);
+  background-color: var(--color-brand-accent);
+  color: var(--gl-ink);
+}
+
+@media (forced-colors: active) {
+  .chip[aria-pressed='true'] {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}

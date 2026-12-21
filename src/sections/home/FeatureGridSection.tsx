@@ -1,3 +1,4 @@
+import { DecoLetter } from '@/components/common/DecoLetter/DecoLetter';
 import { FeatureItem } from '@/components/common/FeatureItem/FeatureItem';
 import { Section } from '@/components/layout/Section/Section';
 import type { SectionVariant } from '@/components/layout/Section/sectionVariants';
@@ -13,8 +14,10 @@ export interface FeatureGridSectionProps {
   variant?: SectionVariant;
   /** 3 columns (Mission/Vision/Values) or 4 (Why choose) on wide screens. */
   columns?: 3 | 4;
-  /** Yellow dot behind each icon, when it isn't part of the exported icon. */
-  accent?: boolean;
+  /** Icons in grey boxes ("Why choose"); see FeatureItem's `boxed`. */
+  boxed?: boolean;
+  /** The big faded letter behind the section ("L" for values, "F" for why choose). */
+  letter?: { char: string; from: string; to: string; opacity: number; side: 'start' | 'end' };
 }
 
 /** Centred heading + grid of icon features: "Our Mission, Vision & Values" and "Why Choose…". */
@@ -23,11 +26,21 @@ export function FeatureGridSection({
   content,
   variant = 'plain',
   columns = 3,
-  accent = false,
+  boxed = false,
+  letter,
 }: FeatureGridSectionProps) {
   const titleId = `${id}-title`;
   return (
-    <Section variant={variant} labelledBy={titleId}>
+    <Section variant={variant} labelledBy={titleId} className={styles.section}>
+      {letter && (
+        <DecoLetter
+          letter={letter.char}
+          from={letter.from}
+          to={letter.to}
+          opacity={letter.opacity}
+          className={letter.side === 'start' ? styles.letterStart : styles.letterEnd}
+        />
+      )}
       <SectionHeading
         id={titleId}
         align="center"
@@ -43,7 +56,7 @@ export function FeatureGridSection({
             icon={item.icon}
             title={item.title}
             description={item.description}
-            accent={accent}
+            boxed={boxed}
           />
         ))}
       </ul>

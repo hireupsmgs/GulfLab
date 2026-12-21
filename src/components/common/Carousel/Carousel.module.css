@@ -80,19 +80,18 @@
 
 .dot::before {
   content: '';
-  inline-size: 0.625rem;
+  inline-size: max(12px, 1.125rem); /* 18px, as designed */
   aspect-ratio: 1;
-  /* Darkened yellow so the dots reach 3:1 against white, as UI graphics must. */
-  border: 1.5px solid color-mix(in srgb, var(--color-brand-accent), black 35%);
+  border: 1px solid var(--gl-ink);
   border-radius: var(--radius-pill);
+  background-color: var(--gl-dot-idle);
   transition:
     background-color var(--duration-fast) var(--ease-standard),
     scale var(--duration-fast) var(--ease-standard);
 }
 
 .dot[aria-current='true']::before {
-  background-color: color-mix(in srgb, var(--color-brand-accent), black 35%);
-  scale: 1.15;
+  background-color: var(--color-brand-accent);
 }
 
 /* Windows high contrast removes background fills: draw the current dot filled with text colour. */

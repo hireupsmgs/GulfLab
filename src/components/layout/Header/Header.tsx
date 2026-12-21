@@ -1,63 +1,96 @@
+import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router';
 import { ContentImage } from '@/components/common/ContentImage/ContentImage';
+import { Icon } from '@/components/common/Icon/Icon';
 import { SkipLink } from '@/components/common/SkipLink/SkipLink';
 import { SmartLink } from '@/components/common/SmartLink/SmartLink';
 import { Container } from '@/components/layout/Container/Container';
 import { useContent } from '@/hooks/useContent';
 import { cx } from '@/utils/cx';
-import { DownloadLink, LoginLink } from './HeaderActionLinks';
-import { LanguageToggle } from './LanguageToggle';
+import { NavDropdown } from './NavDropdown';
 import { PrimaryNav } from './PrimaryNav';
+import { SearchDialog } from './SearchDialog';
 import { SiteMenu } from './SiteMenu';
 import { TopBar } from './TopBar';
 import styles from './Header.module.css';
 
-/** Logo width hint for srcset: ~160px on phones up to the design's 308px at 1920. */
-const LOGO_SIZES = '(min-width: 120em) 308px, (min-width: 96em) 220px, 160px';
-
-/** Same footprint as the real bar so nothing shifts when content arrives. */
+/** Same footprint as the real header so nothing shifts when content arrives. */
 function HeaderSkeleton() {
   return (
     <header className={styles.header} aria-hidden="true" data-testid="header-skeleton">
       <span className={styles.skeletonTopBar} />
-      <Container className={cx(styles.container, styles.barRow)}>
-        <div className={styles.bar}>
+      <div className={styles.bar} data-solid="true">
+        <Container className={styles.inner}>
           <span className={styles.skeletonLogo} />
-        </div>
-      </Container>
+        </Container>
+      </div>
     </header>
   );
 }
 
+/** True once the page has scrolled past the top bar, so the glass bar turns solid. */
+function useScrolledPastTop() {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const update = () => {
+      setScrolled(window.scrollY > 48);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', update);
+    };
+  }, []);
+  return scrolled;
+}
+
 /**
- * Sticky floating header. From 1280px: logo, inline nav, Customer Login, language toggle and
- * download. Below that: logo, language toggle and the menu button (the menu holds the rest).
+ * Sticky header from the design: the dark top bar (scrolls away), then a full-width glass bar
+ * that floats over the home hero and turns solid once scrolled (or on pages without a hero).
+ * From 1280px: logo, Activity and Who we are, Log in, search and Request a quote. Below that:
+ * logo, search, Request a quote (from 768px) and the menu button (the menu holds every page).
  */
 export function Header() {
   const header = useContent('common.header');
-  const footer = useContent('common.footer');
   const a11y = useContent('common.a11y');
+  const { pathname } = useLocation();
+  const scrolled = useScrolledPastTop();
 
-  if (!header.data || !footer.data || !a11y.data) return <HeaderSkeleton />;
+  if (!header.data || !a11y.data) return <HeaderSkeleton />;
 
-  const { logo, nav, language, actions } = header.data;
-  const barNav = nav.filter((link) => !link.menuOnly);
+  const { logo, primary, login, search, quote, nav, language, actions, topBar } = header.data;
   const labels = a11y.data;
+  const overHero = pathname === '/' && !scrolled;
+  // Every page of the site menu plus the Activity (service) pages, for site search.
+  const searchPages = [
+    ...nav,
+    ...primary.flatMap((item) => ('children' in item ? item.children : [])),
+  ];
 
   return (
     <>
       <SkipLink label={labels.skipToContent} />
       <header className={styles.header}>
-        <TopBar topBar={header.data.topBar} social={footer.data.social.links} />
-        <Container className={cx(styles.container, styles.barRow)}>
-          <div className={styles.bar}>
+        <TopBar topBar={topBar} language={language} />
+        <div className={styles.bar} data-solid={!overHero} data-theme="dark">
+          <Container className={styles.inner}>
             <SmartLink href="/" className={styles.logo} aria-label={labels.homeLink}>
-              <ContentImage image={logo} sizes={LOGO_SIZES} priority />
+              <ContentImage image={logo} sizes="(min-width: 120em) 357px, 240px" priority />
             </SmartLink>
-            <PrimaryNav links={barNav} label={labels.primaryNav} className={styles.nav} />
+            <PrimaryNav items={primary} label={labels.primaryNav} className={styles.nav} />
             <div className={styles.actions}>
-              <LoginLink link={actions.login} className={styles.wideOnly} />
-              <LanguageToggle language={language} className={styles.language} />
-              <DownloadLink link={actions.download} className={styles.wideOnly} />
+              <NavDropdown
+                label={login.label}
+                items={login.items}
+                align="end"
+                className={cx(styles.login, styles.wideOnly)}
+                icon={<Icon name="person" size="md" />}
+              />
+              <SearchDialog search={search} pages={searchPages} />
+              <SmartLink href={quote.href} className={styles.quote}>
+                {quote.label}
+                <Icon name="arrow-forward" size="md" className={styles.quoteArrow} />
+              </SmartLink>
               <SiteMenu
                 nav={nav}
                 actions={actions}
@@ -70,8 +103,8 @@ export function Header() {
                 }}
               />
             </div>
-          </div>
-        </Container>
+          </Container>
+        </div>
       </header>
     </>
   );

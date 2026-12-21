@@ -1,0 +1,119 @@
+@import '../../styles/media.css';
+
+.card {
+  display: grid;
+  align-content: start;
+  gap: clamp(0.5rem, 0.4rem + 0.4vw, 0.875rem);
+  block-size: 100%;
+}
+
+/* 666×469 dark panel, 2px white border at 11%, certificate (524×415) centred. */
+.media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 666 / 469;
+  margin-block-end: clamp(1.25rem, 1rem + 1vw, 2.25rem);
+  border: 2px solid rgb(255 255 255 / 11%);
+  background-color: #393f44;
+}
+
+.cert {
+  inline-size: 78.7%;
+  block-size: auto;
+}
+
+/* Yellow "AWARDS" tag (103×60) over the panel's bottom-left edge. */
+.tag {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-end: 0;
+  display: grid;
+  place-items: center;
+  min-block-size: var(--gl-button-lg);
+  padding-inline: clamp(0.75rem, 0.6rem + 0.5vw, 1.25rem);
+  background-color: var(--color-brand-accent);
+  color: var(--gl-ink);
+  font-size: var(--fs-ui);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  translate: 0 50%;
+}
+
+/* Regular 18 slate (darker than the design's on the grey band, for 4.5:1). */
+.meta {
+  margin: 0;
+  color: var(--gl-slate);
+  font-size: var(--fs-text-sm);
+}
+
+/* Bold 20 #191930. */
+.title {
+  margin: 0;
+  color: #191930;
+  font-size: var(--fs-text);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.3;
+}
+
+.titleLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.titleLink:hover {
+  text-decoration: underline;
+}
+
+.description {
+  margin: 0;
+  color: var(--gl-slate);
+  font-size: var(--fs-text-sm);
+  line-height: 1.4;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-block-start: var(--space-2xs);
+}
+
+/* 52px outlined circles, 1px #65758b. */
+.action {
+  display: grid;
+  place-items: center;
+  inline-size: var(--gl-button-md);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid var(--gl-meta);
+  border-radius: 50%;
+  background: none;
+  color: var(--gl-slate);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.action[aria-pressed='true'] {
+  border-color: #d92d20;
+  background-color: #d92d20;
+  color: var(--color-text-on-dark);
+}
+
+@media (--hover) {
+  .action:hover {
+    border-color: var(--gl-ink);
+    color: var(--gl-ink);
+  }
+
+  .action[aria-pressed='true']:hover {
+    color: var(--color-text-on-dark);
+  }
+}
+
+.status {
+  color: var(--gl-slate);
+  font-size: var(--fs-caption);
+}

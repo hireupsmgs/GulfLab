@@ -7,6 +7,10 @@ export const SECTION_VARIANTS = [
   'brand',
   'testimonials',
   'dark',
+  /* Redesign (frame 350:108) */
+  'mission',
+  'greyTopo',
+  'charcoal',
 ] as const;
 
 export type SectionVariant = (typeof SECTION_VARIANTS)[number];

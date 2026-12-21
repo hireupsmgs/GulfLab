@@ -2,15 +2,16 @@
 
 .title,
 .inlineTitle {
+  margin: 0;
   color: var(--color-text-on-dark);
-  font-size: var(--font-size-title-sm);
+  font-size: var(--fs-text);
   font-weight: var(--font-weight-bold);
   letter-spacing: normal;
   text-transform: capitalize;
 }
 
 .title {
-  margin-block-end: var(--space-md);
+  margin-block-end: var(--space-sm);
 }
 
 /* Brand */
@@ -21,13 +22,14 @@
 }
 
 .logo {
-  inline-size: clamp(15rem, 12rem + 5vw, 22.3125rem);
-  border-radius: var(--radius-sm);
+  inline-size: clamp(15rem, 5rem + 14.5vw, 22.3125rem);
+  block-size: auto;
 }
 
 .description {
-  color: var(--color-text-on-dark-muted);
-  font-size: var(--font-size-body);
+  margin: 0;
+  color: var(--color-text-on-dark);
+  font-size: var(--fs-text-sm);
   line-height: 2;
   text-transform: capitalize;
 }
@@ -83,7 +85,8 @@
   align-items: center;
   min-block-size: var(--touch-target);
   min-inline-size: var(--touch-target); /* short labels like "News" */
-  color: var(--color-text-on-dark-muted);
+  color: var(--gl-on-dark-link);
+  font-size: var(--fs-text-sm);
   text-decoration: none;
   text-transform: capitalize;
 }
@@ -100,11 +103,32 @@
 }
 
 .address {
-  margin-block-end: var(--space-lg);
-  color: var(--color-text-on-dark-muted);
+  margin-block-end: var(--space-md);
+  color: var(--gl-on-dark-link);
+  font-size: var(--fs-text-sm);
   font-style: normal;
+  line-height: 2;
 }
 
+/* "Get Direction": 324×62, 1px yellow outline, Medium 22 yellow, distance icon. */
 .directions {
-  min-inline-size: min(20rem, 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  min-inline-size: min(20.25rem, 100%);
+  min-block-size: max(44px, clamp(2.75rem, 2.4rem + 1vw, 3.875rem));
+  padding-inline: var(--space-md);
+  border: 1px solid var(--color-brand-accent);
+  border-radius: var(--gl-radius);
+  color: var(--color-brand-accent);
+  font-size: var(--fs-link-lg);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  text-transform: capitalize;
+}
+
+.directions:hover {
+  background-color: var(--color-brand-accent);
+  color: var(--gl-ink);
 }

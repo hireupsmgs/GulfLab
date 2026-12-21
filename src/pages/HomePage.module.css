@@ -1,8 +1,31 @@
-/* Shared by the hero (bottom padding) and the news row (negative margin). */
+/* Hero + news: the cards overlap the bottom of the hero photo by this much (181px at 1920). */
 .top {
-  --news-overlap: clamp(2.5rem, 2rem + 2vw, 4rem);
-  /* As in Figma: the contour texture sits on white here, not on the cream used elsewhere. */
-  --section-bg: var(--color-surface-page);
+  --news-overlap: clamp(3rem, 1.5rem + 8.5vw, 11.3125rem);
+}
+
+/*
+ * The design's faint vertical guide lines (#a4a4a4 at 20%) on the white parts of the page: on
+ * the content edges and the two card-column lines. Sections inside go transparent to show them.
+ */
+.guides {
+  --guide: var(--gl-grid-line);
+  --left: max(var(--gutter), (100% - var(--content-max)) / 2);
+  --span: calc(100% - 2 * var(--left));
+
+  background:
+    linear-gradient(var(--guide), var(--guide)) var(--left) 0 / 1px 100% no-repeat,
+    linear-gradient(var(--guide), var(--guide)) calc(var(--left) + var(--span) * 0.3243) 0 / 1px
+      100% no-repeat,
+    linear-gradient(var(--guide), var(--guide)) calc(var(--left) + var(--span) * 0.6625) 0 / 1px
+      100% no-repeat,
+    linear-gradient(var(--guide), var(--guide)) calc(var(--left) + var(--span) - 1px) 0 / 1px 100%
+      no-repeat,
+    var(--color-surface-page);
+}
+
+.guides > :is(section, div),
+.guides > div > section {
+  --section-bg: transparent;
 }
 
 /*

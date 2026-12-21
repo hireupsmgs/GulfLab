@@ -1,5 +1,6 @@
-import { ArrowLink } from '@/components/common/ArrowLink/ArrowLink';
 import { ContentImage } from '@/components/common/ContentImage/ContentImage';
+import { CtaLink } from '@/components/common/CtaLink/CtaLink';
+import { DecoLetter } from '@/components/common/DecoLetter/DecoLetter';
 import { Container } from '@/components/layout/Container/Container';
 import { SectionHeading } from '@/components/layout/SectionHeading/SectionHeading';
 import type { HomeContent } from '@/types/content';
@@ -10,18 +11,21 @@ export interface CommitmentSectionProps {
 }
 
 /**
- * "Quality You Can Build On": team photo card with text over a warm gradient on its right
- * (≥1280px); photo above a brown text block on smaller screens. Straddles the white page and
- * the testimonials texture below, as in the design.
+ * "Quality You Can Build On": team photo (1520×770 at 1920, dark fade on its right) with the
+ * text over that fade from 1024px; photo above a dark text block on smaller screens. The card
+ * straddles the white page and the grey band below it, as in the design.
  */
 export function CommitmentSection({ commitment }: CommitmentSectionProps) {
   return (
     <section aria-labelledby="commitment-title" className={styles.section}>
+      <DecoLetter letter="L" from="#efe0b0" to="#6d6767" opacity={0.12} className={styles.letter} />
       <Container>
         <div className={styles.card} data-theme="dark">
-          <div className={styles.media}>
-            <ContentImage image={commitment.image} fill sizes="(min-width: 80em) 90vw, 100vw" />
-          </div>
+          <ContentImage
+            image={commitment.image}
+            sizes="(min-width: 64em) 80vw, 100vw"
+            className={styles.photo}
+          />
           <div className={styles.text}>
             <SectionHeading
               id="commitment-title"
@@ -34,9 +38,9 @@ export function CommitmentSection({ commitment }: CommitmentSectionProps) {
                 {paragraph}
               </p>
             ))}
-            <ArrowLink href={commitment.link.href} tone="onDark" className={styles.link}>
+            <CtaLink href={commitment.link.href} variant="text" className={styles.link}>
               {commitment.link.label}
-            </ArrowLink>
+            </CtaLink>
           </div>
         </div>
       </Container>

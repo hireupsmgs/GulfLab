@@ -59,16 +59,19 @@ describe('app routes', () => {
     expect(screen.getByRole('link', { name: 'Back to home' })).toHaveAttribute('href', '/');
   });
 
-  it('marks the current page in the main navigation', async () => {
+  it('marks the current page in the main navigation, including inside Activity', async () => {
     renderApp('/drilling');
     const banner = await screen.findByRole('banner', {}, LAZY);
     const nav = within(banner).getByRole('navigation', { name: 'Main' });
 
+    await userEvent.click(within(nav).getByRole('button', { name: 'Activity' }));
     expect(within(nav).getByRole('link', { name: 'Drilling' })).toHaveAttribute(
       'aria-current',
       'page',
     );
-    expect(within(nav).getByRole('link', { name: 'Home' })).not.toHaveAttribute('aria-current');
+    expect(within(nav).getByRole('link', { name: 'Who we are' })).not.toHaveAttribute(
+      'aria-current',
+    );
   });
 
   it('moves focus to the new page heading after navigating', async () => {
@@ -76,10 +79,10 @@ describe('app routes', () => {
     await screen.findByRole('heading', { level: 1, name: 'Gulf Laboratories' }, LAZY);
     const nav = within(screen.getByRole('banner')).getByRole('navigation', { name: 'Main' });
 
-    await userEvent.click(within(nav).getByRole('link', { name: 'News' }));
+    await userEvent.click(within(nav).getByRole('link', { name: 'Who we are' }));
 
-    const heading = await screen.findByRole('heading', { level: 1, name: 'News' }, LAZY);
-    expect(router.state.location.pathname).toBe('/news');
+    const heading = await screen.findByRole('heading', { level: 1, name: /who we are/i }, LAZY);
+    expect(router.state.location.pathname).toBe('/who-we-are');
     await waitFor(() => {
       expect(heading).toHaveFocus();
     });

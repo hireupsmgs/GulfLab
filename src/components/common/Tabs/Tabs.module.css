@@ -7,19 +7,20 @@
 }
 
 /*
- * From 1024px: list beside the panel (415px list at 1920), but only while the panel keeps at
- * least 28rem. With large text (e.g. 200% text zoom) the panel wraps below instead of being
- * squeezed, so nothing is clipped (WCAG 1.4.4).
+ * From 1024px: list beside the panel (306px list + 36px gap at 1920), but only while the panel
+ * keeps at least 28rem. With large text (e.g. 200% text zoom) the panel wraps below instead of
+ * being squeezed, so nothing is clipped (WCAG 1.4.4).
  */
 @media (--bp-md) {
   .tabs {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
+    gap: clamp(1.25rem, 0.5rem + 1.2vw, 2.25rem);
   }
 
   .list {
-    flex: 0 0 min(26rem, 100%);
+    flex: 0 0 min(19.125rem, 100%);
   }
 
   .panel {
@@ -33,32 +34,34 @@
   overflow-x: auto;
   scroll-snap-type: x proximity;
   scrollbar-width: thin;
-  padding-block: var(--space-3xs); /* room for focus rings */
+  padding-block: var(--space-3xs) var(--space-2xs); /* room for focus rings and shadows */
 }
 
 @media (--bp-md) {
   .list {
     flex-direction: column;
-    gap: var(--space-sm);
+    align-items: flex-start;
+    gap: clamp(0.75rem, 0.5rem + 0.4vw, 1.3125rem);
     overflow: visible;
   }
 }
 
+/* Inactive: white, 1px #dde7f5, soft shadow, Regular 20 #384556, blue arrow (290×60 at 1920). */
 .tab {
   display: flex;
   flex: none;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-md);
-  min-block-size: clamp(3rem, 2.5rem + 1.667vw, 4.5rem); /* 48px → 72px (design) */
-  padding: var(--space-xs) var(--space-md);
-  border: 1px solid var(--color-border-control);
-  border-radius: var(--radius-sm);
-  background-color: rgb(255 255 255 / 60%);
-  box-shadow: var(--shadow-tab);
-  color: var(--color-text-body);
-  font-size: var(--font-size-title-sm);
-  font-weight: var(--font-weight-medium);
+  min-block-size: var(--gl-button-lg);
+  padding: var(--space-2xs) var(--space-sm);
+  border: 1px solid var(--gl-border);
+  border-radius: var(--gl-radius);
+  background-color: var(--color-surface-page);
+  box-shadow: var(--gl-shadow-tab);
+  color: var(--gl-slate);
+  font-size: var(--fs-text);
+  font-weight: var(--font-weight-regular);
   text-align: start;
   text-transform: capitalize;
   white-space: nowrap;
@@ -70,30 +73,38 @@
 
 @media (--bp-md) {
   .tab {
+    inline-size: calc(100% - 1rem); /* 290 of 306 */
     white-space: normal;
   }
 }
 
 @media (--hover) {
   .tab:hover {
-    border-color: var(--color-brand-primary);
+    border-color: var(--gl-ink);
   }
 }
 
-/* Active tab: solid yellow with the arrow flipped, as in the design. */
+/* Active: #1e1e1e, Semi Bold white, yellow arrow, a little wider (306px). */
 .tab[aria-selected='true'] {
-  border-color: var(--color-brand-accent);
-  background-color: var(--color-brand-accent);
-  color: var(--color-text-on-accent);
+  border-color: var(--gl-ink-tab);
+  background-color: var(--gl-ink-tab);
+  color: var(--color-text-on-dark);
   font-weight: var(--font-weight-semibold);
 }
 
+@media (--bp-md) {
+  .tab[aria-selected='true'] {
+    inline-size: 100%;
+  }
+}
+
 .arrow {
-  transition: rotate var(--duration-base) var(--ease-standard);
+  flex: none;
+  color: var(--gl-blue);
 }
 
 .tab[aria-selected='true'] .arrow {
-  rotate: 180deg;
+  color: var(--color-brand-accent);
 }
 
 .panel {

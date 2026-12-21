@@ -15,18 +15,18 @@
   color: var(--color-text-heading);
 }
 
-/* The design's menu button: yellow-outlined rounded square on cream (44px → 52px). */
+/* Menu button: yellow square, same size and radius as the header's other buttons (44 → 52px). */
 .trigger {
-  inline-size: max(44px, clamp(2.75rem, 2.75rem + 0.42vw, 3.25rem));
-  block-size: max(44px, clamp(2.75rem, 2.75rem + 0.42vw, 3.25rem));
-  border: 2px solid var(--color-brand-accent);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-surface-cream);
+  inline-size: var(--gl-button-md);
+  block-size: var(--gl-button-md);
+  border-radius: var(--gl-radius);
+  background-color: var(--color-brand-accent);
+  color: var(--gl-ink);
 }
 
 @media (--hover) {
   .trigger:hover {
-    background-color: color-mix(in srgb, var(--color-brand-accent), white 70%);
+    background-color: color-mix(in srgb, var(--color-brand-accent), white 25%);
   }
 
   .close:hover {

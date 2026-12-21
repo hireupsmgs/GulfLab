@@ -14,7 +14,7 @@ export interface NewsCardProps {
   linkLabel: string;
 }
 
-/** News item: tag, headline, date/source line and the outlined ↗ circle link. */
+/** News item: tag, headline, date/source line and the outlined arrow button. */
 export function NewsCard({ tag, title, meta, href, linkLabel }: NewsCardProps) {
   return (
     <Card as="article" className={styles.card}>
@@ -23,7 +23,7 @@ export function NewsCard({ tag, title, meta, href, linkLabel }: NewsCardProps) {
       <div className={styles.footer}>
         <p className={styles.meta}>{meta}</p>
         <SmartLink href={href} aria-label={linkLabel} className={styles.link}>
-          <Icon name="arrow-outward" size="md" />
+          <Icon name="arrow-forward" size="md" />
         </SmartLink>
       </div>
     </Card>

@@ -1,32 +1,45 @@
+/* White card, radius 4, 1px #8893a2, padding 32, gap 24 (491×292 at 1920). */
 .card {
   margin: 0;
-  gap: var(--space-md);
+  gap: clamp(1rem, 0.8rem + 0.6vw, 1.5rem);
+  padding: clamp(1.25rem, 1rem + 0.8vw, 2rem);
+  border: 1px solid var(--gl-border-card);
+  border-radius: var(--gl-radius);
+  background-color: var(--color-surface-page);
+  box-shadow: none;
+}
+
+.card {
+  --color-rating: #ff7f22;
 }
 
 .body {
   display: grid;
-  gap: var(--space-xs);
+  gap: var(--space-2xs);
 }
 
+/* Bold 18 #1c1c1c. */
 .heading {
-  color: var(--color-text-heading);
-  font-size: var(--font-size-body);
+  margin: 0;
+  color: var(--gl-ink);
+  font-size: var(--fs-text-sm);
   font-weight: var(--font-weight-bold);
   letter-spacing: normal;
   text-transform: capitalize;
 }
 
+/* Medium 16 #666. */
 .quote {
   margin: 0;
-  color: var(--color-text-body);
-  font-size: var(--font-size-body);
-  line-height: var(--line-height-snug);
-  text-transform: capitalize;
+  color: var(--gl-quote);
+  font-size: var(--fs-ui);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.4;
 }
 
-/* The design's thin divider above the person, pinned to the card bottom. */
+/* Divider #e9eff5 above the person, pinned to the card bottom. */
 .person {
   margin-block-start: auto;
   padding-block-start: var(--space-md);
-  border-block-start: 1px solid var(--color-border-subtle);
+  border-block-start: 1px solid #e9eff5;
 }

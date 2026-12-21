@@ -1,77 +1,72 @@
 @import '../../styles/media.css';
 
-/* Phones/tablets: photo, then text. */
+/* Phones/tablets: photo, then text. From 1024px: photo (45%) and text side by side. */
 .layout {
   display: grid;
   gap: var(--space-xl);
+  align-items: center;
 }
 
+/* The design's photo (690×807 at 1920) with its own notch; the arc sits over that corner. */
 .media {
   position: relative;
-  overflow: hidden;
-  /*
-   * The About image (home_AboutGulf.svg) has the desktop notch cut into it. Below 1280px only its
-   * photo part is shown: the left 882 of its 1500px, at the photo's own proportions.
-   */
-  aspect-ratio: 882 / 937;
-  border-radius: var(--radius-lg);
+  inline-size: 100%;
+  max-inline-size: 43.125rem;
 }
 
-.media img {
-  object-position: left top;
+.photo {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+/* White arc at 40% with its shadow (in the SVG), over the photo's bottom-right notch. */
+.arc {
+  position: absolute;
+  inset-inline-start: 42%;
+  inset-block-start: 49.1%;
+  inline-size: 58.3%;
+  block-size: auto;
+  pointer-events: none;
 }
 
 .panel {
   display: grid;
-  align-content: center;
   justify-items: start;
-  gap: var(--space-md);
+  gap: clamp(1rem, 0.8rem + 0.8vw, 1.5rem);
 }
 
 .heading {
-  margin-block-end: var(--space-2xs);
+  margin-block-end: 0;
 }
 
+/* Regular 20 #384556, title case, 683px wide at 1920. */
 .paragraph {
-  max-inline-size: 60ch;
-  color: var(--color-text-body);
-  font-size: var(--font-size-body);
-  line-height: var(--line-height-snug);
+  max-inline-size: 42.6875rem;
+  margin: 0;
+  color: var(--gl-slate);
+  font-size: var(--fs-text);
+  line-height: 1.2;
   text-transform: capitalize;
 }
 
 .link {
-  margin-block-start: var(--space-xl);
+  min-inline-size: min(100%, 18.625rem); /* 298px at 1920 */
+  margin-block-start: clamp(1rem, 0.5rem + 2vw, 2.625rem);
 }
 
-/*
- * ≥1280px, as designed: the photo spans ~87% of the width; the white panel sits over its
- * top-right part with a large curved bottom-left corner, leaving a strip of photo below it.
- */
-@media (--bp-lg) {
+@media (--bp-md) {
   .layout {
-    --notch-radius: clamp(6rem, 2rem + 6vw, 9.5rem);
-    --photo-strip: clamp(5rem, 1rem + 5vw, 7.75rem);
-
-    position: relative;
-    grid-template-columns: minmax(0, 51fr) minmax(0, 49fr);
+    grid-template-columns: 45.4fr 54.6fr;
     gap: 0;
   }
 
   .media {
-    grid-area: 1 / 1 / 2 / 3;
-    inline-size: 87%;
-    aspect-ratio: auto;
-    border-radius: 0; /* the image brings its own rounded corners and notch */
-    min-block-size: clamp(36rem, 20rem + 32.2vw, 58.625rem); /* 938px at 1920, as designed */
+    margin-inline-start: 0.5%;
   }
 
+  /* Text column starts 790px into the content at 1920 (52%). */
   .panel {
-    grid-area: 1 / 2;
-    z-index: var(--z-raised);
-    margin-block-end: var(--photo-strip);
-    padding: var(--space-xl) 0 var(--space-xl) clamp(2rem, 1rem + 3vw, 5.5rem);
-    border-end-start-radius: var(--notch-radius);
-    background-color: var(--color-surface-page);
+    padding-inline-start: clamp(2rem, -2rem + 6vw, 6.25rem);
   }
 }

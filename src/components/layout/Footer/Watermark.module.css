@@ -3,8 +3,8 @@
   display: flex;
   justify-content: space-between;
   overflow: hidden;
-  color: var(--color-watermark);
-  font-size: var(--font-size-watermark);
+  color: rgb(74 65 59 / 21%);
+  font-size: var(--fs-footer-watermark);
   font-weight: var(--font-weight-black);
   line-height: 1;
   text-transform: uppercase;

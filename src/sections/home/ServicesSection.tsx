@@ -8,10 +8,10 @@ export interface ServicesSectionProps {
   services: HomeContent['services'];
 }
 
-/** "Specialized Services. Proven Excellence.": vertical tabs beside a photo panel (grey texture). */
+/** "Specialized Services. Proven Excellence.": vertical tabs beside a photo panel. */
 export function ServicesSection({ services }: ServicesSectionProps) {
   return (
-    <Section variant="grey" labelledBy="services-title">
+    <Section labelledBy="services-title">
       <SectionHeading
         id="services-title"
         align="center"
@@ -24,7 +24,7 @@ export function ServicesSection({ services }: ServicesSectionProps) {
         items={services.items.map((service) => ({
           id: service.id,
           label: service.label,
-          panel: <ServicePanel service={service} moreLabel={services.moreLabel} />,
+          panel: <ServicePanel service={service} moreTemplate={services.moreTemplate} />,
         }))}
       />
     </Section>

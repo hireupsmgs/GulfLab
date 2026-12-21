@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { SUPPORTED_LOCALES } from '@/config/constants';
 import {
   contactItemSchema,
+  hrefSchema,
   imageSchema,
   linkSchema,
   nonEmptyText,
@@ -31,53 +32,39 @@ const a11ySchema = z.object({
   }),
 });
 
-const timeOfDay = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, { error: 'must be HH:MM (24h)' });
-
-/** Opening hours of the Doha desk, in the desk's own time zone. Days without an entry are closed. */
-const deskSchema = z.object({
-  open: nonEmptyText,
-  closed: nonEmptyText,
-  timeZone: nonEmptyText.refine(
-    (zone) => {
-      try {
-        new Intl.DateTimeFormat('en', { timeZone: zone });
-        return true;
-      } catch {
-        return false;
-      }
-    },
-    { error: 'must be an IANA time zone, e.g. Asia/Qatar' },
-  ),
-  hours: z.array(
-    z
-      .object({
-        day: z.enum(['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat']),
-        open: timeOfDay,
-        close: timeOfDay,
-      })
-      .refine((slot) => slot.open < slot.close, { error: 'open must be before close' }),
-  ),
-});
-
 const topBarSchema = z.object({
-  followUs: nonEmptyText,
-  customerService: z.object({
-    label: nonEmptyText,
-    value: nonEmptyText,
-    href: linkSchema.shape.href,
-  }),
-  desk: deskSchema,
+  address: z.object({ label: nonEmptyText, value: nonEmptyText, href: hrefSchema }),
+  /** Phone, fax and WhatsApp, in the order shown. */
+  contacts: z.array(contactItemSchema).min(1),
 });
 
-/** A header link; `menuOnly` keeps it out of the inline bar (it still shows in the site menu). */
-const headerNavLinkSchema = linkSchema.extend({ menuOnly: z.boolean().optional() });
+const headerNavItemSchema = z.union([
+  linkSchema,
+  /** A dropdown (e.g. "Activity"): the label opens a list of links. */
+  z.object({ label: nonEmptyText, children: z.array(linkSchema).min(1) }),
+]);
 
 const headerSchema = z.object({
   topBar: topBarSchema,
   logo: imageSchema,
-  nav: z.array(headerNavLinkSchema).min(1),
-  /** Customer Login button and the download button (icon only, so `label` is its accessible name). */
+  /** The inline desktop navigation (from 1280px). */
+  primary: z.array(headerNavItemSchema).min(1),
+  /** "Log in" dropdown. */
+  login: z.object({ label: nonEmptyText, items: z.array(linkSchema).min(1) }),
+  search: z.object({
+    label: nonEmptyText,
+    placeholder: nonEmptyText,
+    /** Shown when nothing matches; {query} is replaced with what the visitor typed. */
+    empty: nonEmptyText.refine((value) => value.includes('{query}'), {
+      error: 'must contain {query}',
+    }),
+    close: nonEmptyText,
+  }),
+  quote: linkSchema,
+  /** Customer Login and the company profile download, listed in the site menu. */
   actions: z.object({ login: linkSchema, download: linkSchema }),
+  /** Every page, for the site menu (below 1280px) and site search. */
+  nav: z.array(linkSchema).min(1),
   language: z.object({
     label: nonEmptyText,
     comingSoon: nonEmptyText,

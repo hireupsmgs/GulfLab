@@ -19,6 +19,7 @@ export function mapHomeContent(
 ): HomeContent {
   return {
     ...dto,
+    awards: visibleOrNull(dto.awards, showDrafts),
     testimonials: visibleOrNull(dto.testimonials, showDrafts),
     faq: visibleOrNull(dto.faq, showDrafts),
   };

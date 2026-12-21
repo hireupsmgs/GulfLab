@@ -22,7 +22,8 @@ export type PageMeta = PagesContent['routes'][string];
 
 export type HomeContentDto = z.infer<typeof homeContentSchema>;
 /** View model: draft sections are already removed for production by the mapper (null = hidden). */
-export type HomeContent = Omit<HomeContentDto, 'testimonials' | 'faq'> & {
+export type HomeContent = Omit<HomeContentDto, 'awards' | 'testimonials' | 'faq'> & {
+  awards: NonNullable<HomeContentDto['awards']> | null;
   testimonials: NonNullable<HomeContentDto['testimonials']> | null;
   faq: NonNullable<HomeContentDto['faq']> | null;
 };

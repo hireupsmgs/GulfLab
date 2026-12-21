@@ -19,13 +19,13 @@ describe('FeatureItem', () => {
     expect(container.querySelector('img')).toHaveAttribute('alt', '');
   });
 
-  it('supports h4 headings, list items and the yellow accent', () => {
+  it('supports h4 headings, list items and the boxed icon', () => {
     const { container } = render(
       <ul>
         <FeatureItem
           as="li"
           headingLevel={4}
-          accent
+          boxed
           icon={icon}
           title="Technical expertise"
           description="x"
@@ -35,7 +35,7 @@ describe('FeatureItem', () => {
 
     expect(screen.getByRole('listitem')).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 4 })).toBeInTheDocument();
-    expect(container.querySelector('.accent')).toBeInTheDocument();
+    expect(container.querySelector('.boxed')).toBeInTheDocument();
   });
 });
 

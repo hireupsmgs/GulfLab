@@ -7,17 +7,17 @@ import styles from './LanguageToggle.module.css';
 
 export interface LanguageToggleProps {
   language: CommonContent['header']['language'];
-  /** 'bar' = compact header style; 'menu' = larger, inside the site menu. */
-  variant?: 'bar' | 'menu';
+  /** 'box' = the top bar's outlined "EN / عربي" box; 'menu' = larger, inside the site menu. */
+  variant?: 'box' | 'menu';
   className?: string;
 }
 
 /**
- * The design's pill: "En" in a filled circle, then "عربي". The current language is marked with aria-current; languages not yet
+ * The design's "EN / عربي" box: current language in bold white, the others in olive. The current language is marked with aria-current; languages not yet
  * available stay focusable (so keyboard users can discover them) but are aria-disabled and
  * announce the "Coming soon" note. Switching arrives with the Arabic content.
  */
-export function LanguageToggle({ language, variant = 'bar', className }: LanguageToggleProps) {
+export function LanguageToggle({ language, variant = 'box', className }: LanguageToggleProps) {
   const tooltipId = useId();
   const current = env.defaultLocale;
 
@@ -27,8 +27,13 @@ export function LanguageToggle({ language, variant = 'bar', className }: Languag
       aria-label={language.label}
       className={cx(styles.toggle, styles[variant], className)}
     >
-      {language.options.map((option) => (
+      {language.options.map((option, index) => (
         <Fragment key={option.locale}>
+          {index > 0 && (
+            <span className={styles.separator} aria-hidden="true">
+              /
+            </span>
+          )}
           {option.locale === current ? (
             <span aria-current="true" lang={option.locale} className={styles.current}>
               {option.label}

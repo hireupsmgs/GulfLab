@@ -18,50 +18,90 @@
   },
   "header": {
     "topBar": {
-      "followUs": "Follow us on:",
-      "customerService": {
-        "label": "Customer service:",
-        "value": "800 1808",
-        "href": "tel:8001808"
+      "address": {
+        "label": "Address",
+        "value": "St 13, Salwa Industrial Area, Post Box 4024, Doha-Qatar",
+        "href": "https://www.google.com/maps/search/?api=1&query=St+13+Salwa+Industrial+Area+Doha+Qatar"
       },
-      "desk": {
-        "open": "Doha desk open now",
-        "closed": "Doha desk closed now",
-        "timeZone": "Asia/Qatar",
-        "hours": [
-          {
-            "day": "sun",
-            "open": "07:00",
-            "close": "17:00"
-          },
-          {
-            "day": "mon",
-            "open": "07:00",
-            "close": "17:00"
-          },
-          {
-            "day": "tue",
-            "open": "07:00",
-            "close": "17:00"
-          },
-          {
-            "day": "wed",
-            "open": "07:00",
-            "close": "17:00"
-          },
-          {
-            "day": "thu",
-            "open": "07:00",
-            "close": "17:00"
-          }
-        ]
-      }
+      "contacts": [
+        {
+          "type": "phone",
+          "label": "Phone",
+          "value": "(+974) 4407 6187",
+          "href": "tel:+97444076187"
+        },
+        {
+          "type": "fax",
+          "label": "Fax",
+          "value": "(+974) 4407 6445"
+        },
+        {
+          "type": "whatsapp",
+          "label": "WhatsApp",
+          "value": "(+974) 4407 6445",
+          "href": "https://wa.me/97444076445"
+        }
+      ]
     },
     "logo": {
-      "src": "/images/gulflabsHomeHeaderLogo.svg",
+      "src": "/images/gl-logo.png",
       "alt": "Gulf Laboratories Co. WLL",
-      "width": 308,
-      "height": 61
+      "width": 357,
+      "height": 70
+    },
+    "primary": [
+      {
+        "label": "Activity",
+        "children": [
+          {
+            "label": "Ground investigation",
+            "href": "/ground-investigation"
+          },
+          {
+            "label": "Laboratory testing",
+            "href": "/laboratory-testing"
+          },
+          {
+            "label": "Drilling",
+            "href": "/drilling"
+          },
+          {
+            "label": "Environmental analyses",
+            "href": "/environmental-analyses"
+          },
+          {
+            "label": "Petroleum testing",
+            "href": "/petroleum-testing"
+          },
+          {
+            "label": "Food analysis",
+            "href": "/food-analysis"
+          }
+        ]
+      },
+      {
+        "label": "Who we are",
+        "href": "/who-we-are"
+      }
+    ],
+    "login": {
+      "label": "Log in",
+      "items": [
+        {
+          "label": "Customer login",
+          "href": "/customer-login"
+        }
+      ]
+    },
+    "search": {
+      "label": "Search",
+      "placeholder": "Search the site",
+      "empty": "No pages match “{query}”.",
+      "close": "Close search"
+    },
+    "quote": {
+      "label": "Request a quote",
+      "href": "/contact"
     },
     "actions": {
       "login": {
@@ -76,7 +116,6 @@
     "nav": [
       {
         "label": "Home",
-        "menuOnly": true,
         "href": "/"
       },
       {
@@ -97,7 +136,6 @@
       },
       {
         "label": "News",
-        "menuOnly": true,
         "href": "/news"
       },
       {
@@ -128,7 +166,7 @@
   },
   "footer": {
     "logo": {
-      "src": "/images/gulflabsHomeFooterlogo.svg",
+      "src": "/images/gl-logo.png",
       "alt": "Gulf Laboratories Co. WLL",
       "width": 357,
       "height": 70
@@ -291,17 +329,7 @@
         "label": "Powered by:",
         "href": "https://www.mannai.com",
         "logo": {
-          "src": "/images/logo-mannai-252.webp",
-          "srcSet": [
-            {
-              "src": "/images/logo-mannai-126.webp",
-              "width": 126
-            },
-            {
-              "src": "/images/logo-mannai-252.webp",
-              "width": 252
-            }
-          ],
+          "src": "/images/gl-mannai-logo.png",
           "alt": "Mannai Corporation",
           "width": 126,
           "height": 49

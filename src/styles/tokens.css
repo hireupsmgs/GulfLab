@@ -1,5 +1,6 @@
 /*
- * Design tokens from the approved Figma frame (2:588).
+ * Design tokens. Originally from Figma frame 2:588; the redesign values (frame 350:108) are in
+ * the "Redesign" block below and take precedence for the home page, header and footer.
  * Components use the semantic tokens (second half), never the raw palette directly.
  */
 :root {
@@ -141,9 +142,11 @@
   --blur-md: 15.5px;
 
   /* ---------- Layout ---------- */
-  --content-max: 107.5rem; /* 1720px */
+  /* Redesign: content runs x=200→1720 at 1920 (1520px), with 200px side margins. */
+  --content-max: 95rem; /* 1520px */
   --content-narrow: 60rem; /* 960px, for long-form text */
-  --gutter: clamp(1rem, 5.2vw, 6.25rem);
+  /* ≈27px on a 375px phone, ≈72px at 768, ≈136px at 1280, 200px at 1920. */
+  --gutter: clamp(1rem, -1rem + 11.5vw, 12.5rem);
   --touch-target: max(2.75rem, 44px); /* WCAG 2.5.5 target, never below 44px */
   /*
    * ---------- Header height: adjust here ----------
@@ -152,13 +155,13 @@
    * Keep --header-bar-min at 3.5 or more so the 44px buttons fit. (Design value: 6.75 = 108px.)
    */
   --header-bar-min: 3.5; /* 56px on phones */
-  --header-bar-max: 6.75; /* 108px at 1920, as designed */
+  --header-bar-max: 6.9375; /* 111px at 1920, as designed */
   /*
    * Gap between the top of the window and the floating bar, same idea (rem, phone → 1920px).
    * (Design value at 1920: about 3.625 = 58px from the window, ~30px below the hero card's top.)
    */
-  --header-top-min: 1; /* 16px on phones */
-  --header-top-max: 3.625; /* 58px at 1920, as designed (≈38px at 1280 after the root-size easing) */
+  --header-top-min: 0; /* the redesign's bar sits right under the top bar */
+  --header-top-max: 0;
   --header-top-margin: clamp(
     var(--header-top-min) * 1rem,
     var(--header-top-min) * 1rem + (var(--header-top-max) - var(--header-top-min)) *
@@ -173,8 +176,8 @@
     var(--header-bar-max) * 1rem
   );
   --header-height: calc(var(--header-offset) + var(--header-bar-height));
-  /* Blue "Follow us" strip above the header: 44px on phones → 50px at 1920 (never below 44px). */
-  --topbar-height: max(44px, clamp(2.75rem, 2.625rem + 0.625vw, 3.125rem));
+  /* Dark address/phone strip above the header: 44px on phones → 60px at 1920 (never below 44px). */
+  --topbar-height: max(44px, clamp(2.75rem, 2.4rem + 0.85vw, 3.75rem));
   /*
    * Space left and right of the header bar (the page content uses --gutter). Smaller = wider bar.
    * The hero card's own inset (1.5625vw) plus a little, so the bar sits just inside the card:
@@ -186,6 +189,71 @@
   --safe-right: env(safe-area-inset-right, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
+
+  /*
+   * ---------- Redesign (Figma frame 350:108, "MacBook Pro 16" - 5") ----------
+   * Sizes equal the design at 1920px and scale smoothly to a 320px phone (rem + vw, so the
+   * desktop root-size easing in global.css still applies on laptops). Floors keep text readable.
+   *   design px @1920 → phone px @320
+   */
+  --fs-hero: clamp(2.75rem, 2.15rem + 3vw, 5.75rem); /* 92 → 44 */
+  --fs-tagline: clamp(1.125rem, 0.95rem + 0.875vw, 2rem); /* 32 → 18 */
+  --fs-hero-intro: clamp(1.0625rem, 0.925rem + 0.6875vw, 1.75rem); /* 28 → 17 */
+  --fs-section-title: clamp(2rem, 1.625rem + 1.875vw, 3.875rem); /* 62 → 32 */
+  --fs-cta-title: clamp(1.75rem, 1.45rem + 1.5vw, 3.25rem); /* 52 → 28 */
+  --fs-why-title: clamp(1.75rem, 1.475rem + 1.375vw, 3.125rem); /* 50 → 28 */
+  --fs-panel-title: clamp(1.5rem, 1.275rem + 1.125vw, 2.625rem); /* 42 → 24 */
+  --fs-card-title: max(16px, clamp(1.25rem, 1.15rem + 0.5vw, 1.75rem)); /* 28 → 20 */
+  --fs-subtitle: max(15px, clamp(1.0625rem, 0.975rem + 0.4375vw, 1.5rem)); /* 24 → 17 */
+  --fs-link-lg: max(15px, clamp(1rem, 0.925rem + 0.375vw, 1.375rem)); /* 22 → 16 */
+  --fs-text: max(14px, clamp(0.9375rem, 0.875rem + 0.3125vw, 1.25rem)); /* 20 → 15 */
+  --fs-text-sm: max(13px, clamp(0.9375rem, 0.9rem + 0.1875vw, 1.125rem)); /* 18 → 15 */
+  --fs-ui: max(13px, clamp(0.875rem, 0.85rem + 0.125vw, 1rem)); /* 16 → 14 */
+  --fs-caption: max(12px, 0.875rem); /* 14 */
+  /* The large faded letters (U, L, F, A, B) behind sections: 520px at 1920. */
+  --fs-deco-letter: clamp(10rem, 27vw, 32.5rem);
+  /* Footer "GULFLAB" watermark: 197px at 1920, letter-spaced 68%. */
+  --fs-footer-watermark: clamp(3rem, 10.26vw, 12.3125rem);
+
+  --gl-ink: #1c1c1c;
+  --gl-ink-tab: #1e1e1e;
+  --gl-slate: #384556;
+  --gl-meta: #65758b;
+  /* #65758b is 3.98:1 on the grey band: this darker value is used there (≥4.9:1). */
+  --gl-meta-on-grey: var(--palette-slate-500);
+  --gl-gold: #a29a67; /* eyebrows on dark bands (≥5.3:1) */
+  /* Design #a29a67 is 2.4–2.9:1 on white/grey: eyebrows on light bands use this (≥4.5:1). */
+  --gl-gold-on-light: #6c653c;
+  --gl-arabic: #a69e1a;
+  --gl-blue: #144475;
+  --gl-blue-bright: #135ce7;
+  --gl-text-grey: #424242;
+  --gl-quote: #666666;
+  --gl-border: #dde7f5;
+  --gl-border-card: #8893a2;
+  --gl-chip: #f7f7f7;
+  --gl-faq-open: #fefbef;
+  --gl-on-dark-soft: #cfd8e5;
+  --gl-on-dark-sand: #d9d7cd;
+  --gl-on-dark-cream: #fffbef;
+  --gl-on-dark-link: #cfddef;
+  --gl-surface-topbar: #1c1c1c;
+  --gl-surface-mission: #171f29;
+  --gl-surface-grey: #ececec;
+  --gl-surface-testimonials: #252525;
+  --gl-surface-cta: #414141;
+  --gl-surface-bottom: #111011;
+  --gl-icon-box: #ebebeb;
+  --gl-dot-idle: #cfddef;
+  /* Faint page grid lines (#a4a4a4 at 20%) and the hero's white lines (10%). */
+  --gl-grid-line: rgb(164 164 164 / 20%);
+  --gl-grid-line-on-dark: rgb(255 255 255 / 10%);
+  --gl-radius: 4px;
+  --gl-shadow-tab: 0 4px 4px rgb(0 0 0 / 5%);
+  --gl-shadow-faq: 0 5px 15px rgb(25 33 61 / 6%);
+  /* Button heights: 60px (hero, about), 52px (header, CTA) at 1920; never below 44px. */
+  --gl-button-lg: max(44px, clamp(2.75rem, 2.4rem + 0.85vw, 3.75rem));
+  --gl-button-md: max(44px, clamp(2.75rem, 2.6rem + 0.42vw, 3.25rem));
 
   /* ---------- Motion ---------- */
   --duration-fast: 150ms;

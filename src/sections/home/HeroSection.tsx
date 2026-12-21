@@ -1,7 +1,8 @@
 import { ContentImage } from '@/components/common/ContentImage/ContentImage';
+import { Icon } from '@/components/common/Icon/Icon';
+import { SmartLink } from '@/components/common/SmartLink/SmartLink';
 import { Container } from '@/components/layout/Container/Container';
 import type { HomeContent } from '@/types/content';
-import { AiPromptPreview } from './AiPromptPreview';
 import styles from './HeroSection.module.css';
 
 export interface HeroSectionProps {
@@ -9,22 +10,42 @@ export interface HeroSectionProps {
 }
 
 /**
- * Rounded photo card that the sticky header floats over (as in the design), with the page's
- * <h1>, the intro and the AI prompt preview. The photo is decorative (alt "").
+ * Full-width photo the glass header floats over: "GULF Laboratories" (the page's <h1>), the
+ * outlined tagline joined to the title by the dotted line, the intro and Contact us. The photo
+ * and the decorations are presentational (alt "" / aria-hidden).
  */
 export function HeroSection({ hero }: HeroSectionProps) {
   return (
-    <section aria-labelledby="hero-title" className={styles.hero}>
-      <div className={styles.card}>
-        <ContentImage image={hero.image} fill priority sizes="100vw" className={styles.photo} />
-        <Container className={styles.content}>
-          <h1 id="hero-title" className={styles.title}>
-            {hero.title}
-          </h1>
-          <p className={styles.intro}>{hero.intro}</p>
-          <AiPromptPreview ai={hero.ai} />
-        </Container>
-      </div>
+    <section aria-labelledby="hero-title" className={styles.hero} data-theme="dark">
+      <ContentImage image={hero.image} fill priority sizes="100vw" className={styles.photo} />
+      <span className={styles.grid} aria-hidden="true" />
+      <Container className={styles.content}>
+        <h1 id="hero-title" className={styles.title}>
+          <span className={styles.titleLead}>{hero.titleLead}</span>{' '}
+          <span className={styles.titleAccent}>{hero.titleAccent}</span>
+        </h1>
+        <div className={styles.taglineRow}>
+          <p className={styles.tagline}>
+            <span className={styles.taglineText}>{hero.tagline}</span>
+          </p>
+          <img
+            src="/images/gl-hero-dotted.svg"
+            alt=""
+            width={369}
+            height={94}
+            className={styles.dotted}
+            decoding="async"
+          />
+        </div>
+        <p className={styles.intro}>{hero.intro}</p>
+        <SmartLink href={hero.cta.href} className={styles.cta}>
+          {hero.cta.label}
+          <Icon name="arrow-forward" size="md" className={styles.ctaArrow} />
+        </SmartLink>
+      </Container>
+      <span className={styles.glow} aria-hidden="true">
+        <img src="/images/gl-hero-glow-120.webp" alt="" width={120} height={120} decoding="async" />
+      </span>
     </section>
   );
 }

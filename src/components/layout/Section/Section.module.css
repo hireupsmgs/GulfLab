@@ -21,6 +21,7 @@
   background-size: cover;
   background-repeat: no-repeat;
   opacity: var(--texture-opacity, 1);
+  mix-blend-mode: var(--texture-blend, normal);
   pointer-events: none;
 }
 
@@ -94,4 +95,31 @@
 
 .dark {
   --section-bg: var(--color-surface-dark);
+}
+
+/* ---------- Redesign (Figma frame 350:108) ---------- */
+
+/* Mission, Vision & Values: navy-black with the topographic texture in luminosity (~48%). */
+.mission {
+  --section-bg: var(--gl-surface-mission);
+  --texture-sm: url('/images/gl-topo-960.webp');
+  --texture-lg: url('/images/gl-topo-1920.webp');
+  --texture-xl: url('/images/gl-topo-1920.webp');
+  --texture-opacity: 0.14;
+  --texture-blend: luminosity;
+}
+
+/* Commitment/awards band: #ececec with the same texture at 10%. */
+.greyTopo {
+  --section-bg: var(--gl-surface-grey);
+  --texture-sm: url('/images/gl-topo-960.webp');
+  --texture-lg: url('/images/gl-topo-1920.webp');
+  --texture-xl: url('/images/gl-topo-1920.webp');
+  --texture-opacity: 0.1;
+  --texture-blend: luminosity;
+}
+
+/* Testimonials band. */
+.charcoal {
+  --section-bg: var(--gl-surface-testimonials);
 }

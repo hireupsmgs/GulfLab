@@ -1,0 +1,126 @@
+@import '../../../styles/media.css';
+
+/* The design's 52px outlined square (white 1px border, radius 4). */
+.trigger {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--gl-button-md);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: var(--gl-radius);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.trigger:hover {
+  border-color: var(--color-brand-accent);
+  color: var(--color-brand-accent);
+}
+
+.dialog {
+  inline-size: min(100% - 2rem, 45rem);
+  max-inline-size: none;
+  max-block-size: min(100% - 4rem, 40rem);
+  margin-block-start: clamp(1rem, 10vh, 8rem);
+  padding: 0;
+  border: 0;
+  border-radius: var(--gl-radius);
+  background-color: var(--color-surface-page);
+  color: var(--gl-ink);
+}
+
+.dialog::backdrop {
+  background-color: rgb(0 0 0 / 60%);
+  backdrop-filter: blur(4px);
+}
+
+.panel {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+}
+
+.form {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding-inline-start: var(--space-sm);
+  border: 1px solid var(--gl-border);
+  border-radius: var(--gl-radius);
+}
+
+.form:focus-within {
+  border-color: var(--gl-ink);
+}
+
+.fieldIcon {
+  flex: none;
+  color: var(--gl-meta);
+}
+
+.input {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: var(--touch-target);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: max(16px, var(--fs-text)); /* 16px+ stops iOS zooming in */
+}
+
+.input:focus {
+  outline: none;
+}
+
+.close {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--touch-target);
+  aspect-ratio: 1;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.results {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-block-size: var(--touch-target);
+  padding: var(--space-xs) var(--space-sm);
+  border-block-end: 1px solid var(--gl-border);
+  color: var(--gl-slate);
+  font-size: var(--fs-text);
+  text-decoration: none;
+  text-transform: capitalize;
+}
+
+.result:is(:hover, :focus-visible) {
+  background-color: var(--gl-faq-open);
+  color: var(--gl-ink);
+}
+
+.arrow {
+  flex: none;
+  color: var(--gl-blue);
+}
+
+.empty {
+  margin: 0;
+  padding: var(--space-sm);
+  color: var(--gl-slate);
+}

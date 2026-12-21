@@ -5,7 +5,7 @@ import styles from './Section.module.css';
 import type { SectionVariant } from './sectionVariants';
 
 /** Variants with dark backgrounds switch text and focus colours via data-theme. */
-const DARK_VARIANTS: readonly SectionVariant[] = ['brand', 'dark'];
+const DARK_VARIANTS: readonly SectionVariant[] = ['brand', 'dark', 'mission', 'charcoal'];
 
 export interface SectionProps {
   children: ReactNode;

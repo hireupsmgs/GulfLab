@@ -2,51 +2,57 @@
 
 .header {
   position: sticky;
-  /* The blue top bar scrolls away; the floating bar below it stays pinned. */
+  /* The dark top bar scrolls away; the glass bar below it stays pinned. */
   inset-block-start: calc(-1 * var(--topbar-height));
   z-index: var(--z-header);
-  pointer-events: none; /* the transparent gap above the bar never blocks the page */
-}
-
-/* Gap between the top bar (or the window, once scrolled) and the floating bar. */
-.barRow {
-  padding-block-start: calc(var(--safe-top) + var(--header-offset));
 }
 
 .skeletonTopBar {
   display: block;
   block-size: var(--topbar-height);
-  background-color: var(--color-surface-brand);
+  background-color: var(--gl-surface-topbar);
 }
 
-/* Narrower side margins than the page content, so the bar spans more of the hero card. */
-.container {
-  --gutter: var(--header-side-gap);
-}
-
-/* The design's floating white pill. */
+/*
+ * The design's full-width glass bar (111px at 1920): black at 30% with a 20px blur and a soft
+ * shadow, over the hero photo. Over the page (scrolled, or pages without a hero) it turns a
+ * near-solid dark so the white links stay readable on any background.
+ */
 .bar {
+  position: relative;
+  padding-block-start: var(--safe-top);
+  background-color: rgb(0 0 0 / 30%);
+  box-shadow: 0 14px 12px rgb(0 0 0 / 32%);
+  backdrop-filter: blur(20px);
+  color: var(--color-text-on-dark);
+  font-size: var(--fs-text-sm);
+  font-weight: var(--font-weight-medium);
+  transition: background-color var(--duration-base) var(--ease-standard);
+}
+
+.bar[data-solid='true'] {
+  background-color: rgb(28 28 28 / 94%);
+}
+
+.inner {
   display: flex;
   align-items: center;
   gap: var(--space-md);
   min-block-size: var(--header-bar-height);
-  padding-inline: clamp(1rem, 0.5rem + 2vw, 4.5rem) clamp(0.5rem, 0.25rem + 1vw, 2rem);
-  border: 2px solid rgb(255 255 255 / 54%);
-  border-radius: var(--radius-pill);
-  background-color: var(--color-surface-page);
-  box-shadow: var(--shadow-header);
-  backdrop-filter: blur(var(--blur-sm));
-  pointer-events: auto;
 }
 
 .logo {
   display: flex;
   flex: none;
   align-items: center;
-  min-block-size: var(--touch-target); /* the phone logo is only 32px tall */
-  /* 160px on phones, 200px at 1536, 308px (design) at 1920. */
-  inline-size: clamp(10rem, -14.5rem + 28.125vw, 19.25rem);
-  border-radius: var(--radius-sm);
+  min-block-size: var(--touch-target);
+  /* 180px on phones → 357px (design) at 1920. */
+  inline-size: clamp(9.5rem, 7.5rem + 10vw, 22.3125rem);
+}
+
+.logo img {
+  inline-size: 100%;
+  block-size: auto;
 }
 
 .nav {
@@ -56,35 +62,66 @@
 .actions {
   display: flex;
   align-items: center;
-  gap: var(--space-2xs);
+  gap: clamp(0.5rem, 0.25rem + 1.25vw, 2.5rem);
   margin-inline-start: auto;
 }
 
 @media (--bp-lg) {
   .actions {
-    margin-inline-start: 0;
+    margin-inline-start: clamp(1.5rem, 0.5rem + 1.5vw, 2.5rem);
   }
 }
 
-/* Below 480px the toggle lives inside the site menu to keep the bar uncluttered. */
-.language {
-  display: none;
+.login {
+  font-size: var(--fs-ui);
 }
 
-@media (--bp-xs) {
-  .language {
+/* "Request a Quote": yellow, 196×52 at 1920, Bold 16 #1c1c1c with a dark arrow. */
+.quote {
+  display: none;
+  align-items: center;
+  gap: var(--space-sm);
+  min-block-size: var(--gl-button-md);
+  padding-inline: var(--space-md);
+  border-radius: var(--gl-radius);
+  background-color: var(--color-brand-accent);
+  color: var(--gl-ink);
+  font-size: var(--fs-ui);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.quoteArrow {
+  color: #191930;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+@media (--hover) {
+  .quote:hover {
+    background-color: color-mix(in srgb, var(--color-brand-accent), white 25%);
+  }
+
+  .quote:hover .quoteArrow {
+    transform: translateX(3px);
+  }
+}
+
+@media (--bp-sm) {
+  .quote {
     display: inline-flex;
   }
 }
 
-/* From 1280px the bar has room for Customer Login and download; below that they live in the menu. */
+/* From 1280px the bar has room for the nav and Log in; below that they live in the menu. */
 .wideOnly {
   display: none;
 }
 
 @media (--bp-lg) {
   .wideOnly {
-    display: inline-flex;
+    display: block;
   }
 
   .narrowOnly {
@@ -94,8 +131,7 @@
 
 .skeletonLogo {
   display: block;
-  inline-size: clamp(10rem, -14.5rem + 28.125vw, 19.25rem);
-  aspect-ratio: 308 / 61;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-surface-muted);
+  inline-size: clamp(9.5rem, 7.5rem + 10vw, 22.3125rem);
+  aspect-ratio: 357 / 70;
+  background-color: rgb(255 255 255 / 15%);
 }

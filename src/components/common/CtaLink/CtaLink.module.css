@@ -1,0 +1,85 @@
+@import '../../../styles/media.css';
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-md);
+  text-decoration: none;
+  text-transform: capitalize;
+}
+
+.solid,
+.outline {
+  justify-content: space-between;
+  padding-inline: var(--space-md);
+  border-radius: var(--gl-radius);
+}
+
+.lg {
+  min-block-size: var(--gl-button-lg);
+}
+
+.md {
+  min-block-size: var(--gl-button-md);
+}
+
+.solid {
+  background-color: var(--color-brand-accent);
+  color: var(--gl-ink);
+  font-size: var(--fs-ui);
+  font-weight: var(--font-weight-bold);
+}
+
+.solid .arrow {
+  color: #191930;
+}
+
+.outline {
+  border: 1px solid var(--gl-blue);
+  color: var(--gl-slate);
+  font-size: var(--fs-text-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.outline .arrow {
+  color: var(--gl-blue);
+}
+
+/* Bold 22 yellow, underlined (on dark photos and bands). */
+.text {
+  min-block-size: var(--touch-target);
+  gap: var(--space-xs);
+  color: var(--color-brand-accent);
+  font-size: var(--fs-link-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.text .label {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.arrow {
+  flex: none;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+@media (--hover) {
+  .solid:hover {
+    background-color: color-mix(in srgb, var(--color-brand-accent), white 25%);
+  }
+
+  .outline:hover {
+    background-color: var(--gl-blue);
+    color: var(--color-text-on-dark);
+  }
+
+  .outline:hover .arrow {
+    color: inherit;
+  }
+
+  .link:hover .arrow {
+    transform: translateX(3px);
+  }
+}

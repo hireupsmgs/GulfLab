@@ -63,7 +63,7 @@ export const imageSchema = z.object({
   height: positiveInt,
 });
 
-export const CONTACT_TYPES = ['phone', 'fax', 'email', 'website'] as const;
+export const CONTACT_TYPES = ['phone', 'fax', 'email', 'website', 'whatsapp'] as const;
 
 export const contactItemSchema = z.object({
   type: z.enum(CONTACT_TYPES),

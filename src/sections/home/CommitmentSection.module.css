@@ -1,100 +1,109 @@
 @import '../../styles/media.css';
 
 /*
- * White above the card's middle, so it straddles white and the textured band behind it.
- * Card middle = 50% of the section + half its top padding.
+ * White down to about two thirds of the card, then the grey band shows through (the section
+ * sits at the top of the grey band). Card width = content width; photo ratio 1520:771.
  */
 .section {
+  --card-width: min(100vw - 2 * var(--gutter), var(--content-max));
+
+  position: relative;
+  isolation: isolate;
   padding-block-start: var(--section-padding-block);
   background: linear-gradient(
     to bottom,
-    var(--color-surface-page) 0 calc(50% + var(--section-padding-block) / 2),
+    var(--color-surface-page) 0 calc(var(--section-padding-block) + var(--card-width) * 0.34),
     transparent 0
   );
+}
+
+.letter {
+  inset-inline-start: 0;
+  inset-block-end: -18%;
 }
 
 .card {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
   display: grid;
-  border-radius: var(--radius-lg);
-  background-color: var(--color-surface-earth);
-  box-shadow: var(--shadow-sm);
+  background-color: #241d1b;
 }
 
-/*
- * The image (homeContactTeam.svg) has this section's text drawn into its right side, so only its
- * photo part is shown (from the left, up to ~60% of its width); the real text sits beside it.
- */
-.media {
-  position: relative;
-  aspect-ratio: 4 / 3;
-}
-
-.media img {
-  object-position: left center;
+.photo {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
 }
 
 .text {
   display: grid;
   justify-items: start;
-  gap: var(--space-md);
+  gap: clamp(0.75rem, 0.6rem + 0.6vw, 1.25rem);
   padding: clamp(1.5rem, 1rem + 2vw, 3rem);
-  color: var(--color-text-on-dark);
+  color: var(--gl-on-dark-cream);
 }
 
 .heading {
   margin-block-end: 0;
 }
 
-/* The design's eyebrow here is white, not the usual light blue. */
-.heading :global(.text-eyebrow) {
+/* Semi Bold 20 white eyebrow here (not gold). */
+.text .heading :global(.text-eyebrow) {
   color: var(--color-text-on-dark);
+  font-weight: var(--font-weight-semibold);
 }
 
+/* Regular 20 #fffbef. */
 .paragraph {
   max-inline-size: 60ch;
-  font-size: var(--font-size-body);
-  line-height: var(--line-height-snug);
+  margin: 0;
+  font-size: var(--fs-text);
+  line-height: 1.25;
   text-transform: capitalize;
 }
 
 .link {
-  margin-block-start: var(--space-md);
+  margin-block-start: var(--space-xs);
 }
 
-/* ≥1280px: photo fills the card (1720×772 at 1920); text sits on a warm gradient at the right. */
-@media (--bp-lg) {
+/* From 1024px the text sits over the photo's dark right side (from x=955 of 1520). */
+@media (--bp-md) {
+  /* The photo covers the whole card (1520:771, taller when the text needs more room). */
   .card {
-    grid-template-columns: minmax(0, 64fr) minmax(0, 36fr); /* text starts at x≈1188 at 1920 */
+    grid-template-columns: 62.8fr 37.2fr;
     align-items: center;
-    min-block-size: clamp(36rem, 15rem + 27.75vw, 48.25rem); /* 772px at 1920 */
+    min-block-size: calc(var(--card-width) * 0.507);
   }
 
-  .media {
-    position: absolute;
-    inset: 0 40% 0 0;
-    z-index: -2;
-    aspect-ratio: auto;
-  }
-
-  /* Keeps the white text at AA contrast over the photo. */
-  .card::after {
-    content: '';
+  .photo {
     position: absolute;
     inset: 0;
-    z-index: -1;
-    background: linear-gradient(
-      90deg,
-      transparent 40%,
-      rgb(75 58 40 / 88%) 62%,
-      rgb(75 58 40 / 96%) 100%
-    );
+    block-size: 100%;
+  }
+
+  .photo img {
+    block-size: 100%;
+    object-fit: cover;
+    object-position: 30% center;
   }
 
   .text {
-    grid-column: 2;
-    padding-inline: 0 clamp(2rem, 1rem + 2.5vw, 4rem);
+    position: relative; /* paint above the photo frame (itself positioned) */
+    grid-area: 1 / 2;
+    padding: var(--space-md) clamp(1rem, 0.5rem + 2vw, 3.5rem) var(--space-md) 0;
+  }
+
+  .paragraph {
+    font-size: max(13px, clamp(0.8125rem, 0.5rem + 0.6vw, 1.25rem));
+  }
+}
+
+@media (width < 64em) {
+  .section {
+    background: linear-gradient(
+      to bottom,
+      var(--color-surface-page) 0 calc(var(--section-padding-block) + var(--card-width) * 0.25),
+      transparent 0
+    );
   }
 }

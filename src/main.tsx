@@ -1,6 +1,8 @@
 import { startTransition, StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/inter/wght.css';
+// Italic axis for the hero's "Laboratories" (latin subset only loads when used).
+import '@fontsource-variable/inter/wght-italic.css';
 import '@/styles/tokens.css';
 import '@/styles/reset.css';
 import '@/styles/global.css';

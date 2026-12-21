@@ -1,5 +1,5 @@
-import { ArrowLink } from '@/components/common/ArrowLink/ArrowLink';
 import { ContentImage } from '@/components/common/ContentImage/ContentImage';
+import { CtaLink } from '@/components/common/CtaLink/CtaLink';
 import { Section } from '@/components/layout/Section/Section';
 import { SectionHeading } from '@/components/layout/SectionHeading/SectionHeading';
 import type { HomeContent } from '@/types/content';
@@ -10,15 +10,27 @@ export interface AboutSectionProps {
 }
 
 /**
- * "Your Trusted Partner…": large rounded photo with the white text panel cutting into its
- * top-right corner (curved notch) from 1280px; photo above text on smaller screens.
+ * "Your Trusted Partner…": the notched lab photo with the translucent arc over its corner, and
+ * the text column (eyebrow, title, two paragraphs, yellow button). Side by side from 1024px.
  */
 export function AboutSection({ about }: AboutSectionProps) {
   return (
     <Section labelledBy="about-title">
       <div className={styles.layout}>
         <div className={styles.media}>
-          <ContentImage image={about.image} fill sizes="(min-width: 80em) 80vw, 100vw" />
+          <ContentImage
+            image={about.image}
+            sizes="(min-width: 64em) 45vw, 100vw"
+            className={styles.photo}
+          />
+          <img
+            src="/images/gl-about-arc.svg"
+            alt=""
+            width={402}
+            height={423}
+            className={styles.arc}
+            decoding="async"
+          />
         </div>
         <div className={styles.panel}>
           <SectionHeading
@@ -32,9 +44,9 @@ export function AboutSection({ about }: AboutSectionProps) {
               {paragraph}
             </p>
           ))}
-          <ArrowLink href={about.link.href} className={styles.link}>
+          <CtaLink href={about.link.href} className={styles.link}>
             {about.link.label}
-          </ArrowLink>
+          </CtaLink>
         </div>
       </div>
     </Section>

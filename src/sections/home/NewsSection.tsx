@@ -25,7 +25,7 @@ export function NewsSection({ news, a11y }: NewsSectionProps) {
         label={news.label}
         paginationLabel={a11y.carouselPagination}
         pageLabelTemplate={a11y.carouselPage}
-        perView={{ base: 1.1, sm: 2.1, lg: 3, xl: 4 }}
+        perView={{ base: 1.1, sm: 2.1, lg: 3, xl: 3 }}
         slides={news.items.map((item) => ({
           id: item.id,
           content: (

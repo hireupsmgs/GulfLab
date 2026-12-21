@@ -11,6 +11,7 @@ const CONTACT_ICONS: Readonly<Record<ContactItem['type'], IconName>> = {
   fax: 'fax',
   email: 'mail',
   website: 'globe',
+  whatsapp: 'phone',
 };
 
 /** In the inline (Mannai) style the design shows "Email:" and "Web:" as visible labels. */

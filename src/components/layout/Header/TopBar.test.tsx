@@ -1,50 +1,53 @@
-import { screen } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { screen, within } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
 import { renderWithProviders } from '@/tests/renderWithProviders';
 import { TopBar, type TopBarProps } from './TopBar';
 
 const topBar: TopBarProps['topBar'] = {
-  followUs: 'Follow us on:',
-  customerService: { label: 'Customer service:', value: '800 1808', href: 'tel:8001808' },
-  desk: {
-    open: 'Doha desk open now',
-    closed: 'Doha desk closed now',
-    timeZone: 'Asia/Qatar',
-    hours: [{ day: 'sun', open: '07:00', close: '17:00' }],
-  },
+  address: { label: 'Address', value: 'St 13, Doha', href: 'https://maps.example.com' },
+  contacts: [
+    { type: 'phone', label: 'Phone', value: '(+974) 1111', href: 'tel:+9741111' },
+    { type: 'fax', label: 'Fax', value: '(+974) 2222' },
+    { type: 'whatsapp', label: 'WhatsApp', value: '(+974) 3333', href: 'https://wa.me/9743333' },
+  ],
 };
-const social: TopBarProps['social'] = [
-  { network: 'linkedin', label: 'Gulf Laboratories on LinkedIn', href: 'https://example.com' },
-];
+const language: TopBarProps['language'] = {
+  label: 'Language',
+  comingSoon: 'Coming soon',
+  options: [
+    { locale: 'en', label: 'En', available: true },
+    { locale: 'ar', label: 'عربي', available: false },
+  ],
+};
 
 describe('TopBar', () => {
-  afterEach(() => {
-    vi.useRealTimers();
+  it('links the address, phone and WhatsApp; the fax number is plain text', () => {
+    renderWithProviders(<TopBar topBar={topBar} language={language} />);
+
+    expect(screen.getByRole('link', { name: /Address:\s*St 13, Doha/ })).toHaveAttribute(
+      'href',
+      'https://maps.example.com',
+    );
+    expect(screen.getByRole('link', { name: /Phone:\s*\(\+974\) 1111/ })).toHaveAttribute(
+      'href',
+      'tel:+9741111',
+    );
+    expect(screen.getByRole('link', { name: /WhatsApp:\s*\(\+974\) 3333/ })).toHaveAttribute(
+      'href',
+      'https://wa.me/9743333',
+    );
+    expect(screen.getByText('(+974) 2222').closest('a')).toBeNull();
   });
 
-  it('links to the social profile and the customer service number', () => {
-    renderWithProviders(<TopBar topBar={topBar} social={social} />);
+  it('holds the language toggle', () => {
+    renderWithProviders(<TopBar topBar={topBar} language={language} />);
+    const group = screen.getByRole('group', { name: 'Language' });
 
-    expect(screen.getByRole('link', { name: /Gulf Laboratories on LinkedIn/ })).toHaveAttribute(
-      'href',
-      'https://example.com',
+    expect(within(group).getByText('En')).toHaveAttribute('aria-current', 'true');
+    expect(within(group).getByRole('button', { name: 'عربي' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
     );
-    expect(screen.getByRole('link', { name: /Customer service:\s*800 1808/ })).toHaveAttribute(
-      'href',
-      'tel:8001808',
-    );
-  });
-
-  it('shows open during the desk hours and closed outside them', () => {
-    vi.useFakeTimers({ toFake: ['Date'] });
-    vi.setSystemTime(new Date('2025-12-07T06:30:00Z')); // Sunday 09:30 in Doha
-    const { unmount } = renderWithProviders(<TopBar topBar={topBar} social={social} />);
-    expect(screen.getByText('Doha desk open now')).toBeInTheDocument();
-    unmount();
-
-    vi.setSystemTime(new Date('2025-12-07T16:00:00Z')); // Sunday 19:00 in Doha
-    renderWithProviders(<TopBar topBar={topBar} social={social} />);
-    expect(screen.getByText('Doha desk closed now')).toBeInTheDocument();
   });
 
   it('is part of the page banner when rendered by the header', async () => {
@@ -52,6 +55,6 @@ describe('TopBar', () => {
     renderWithProviders(<Header />);
     const banner = await screen.findByRole('banner');
 
-    expect(banner).toHaveTextContent('800 1808');
+    expect(banner).toHaveTextContent('(+974) 4407 6187');
   });
 });

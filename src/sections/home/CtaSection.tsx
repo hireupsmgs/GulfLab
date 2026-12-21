@@ -1,4 +1,4 @@
-import { ButtonLink } from '@/components/common/Button/Button';
+import { CtaLink } from '@/components/common/CtaLink/CtaLink';
 import { Container } from '@/components/layout/Container/Container';
 import type { HomeContent } from '@/types/content';
 import styles from './CtaSection.module.css';
@@ -7,7 +7,7 @@ export interface CtaSectionProps {
   cta: HomeContent['cta'];
 }
 
-/** "Let's Build with Confidence": blue call-to-action card that overlaps the top of the footer. */
+/** "Let's Build with Confidence": dark call-to-action card that overlaps the top of the footer. */
 export function CtaSection({ cta }: CtaSectionProps) {
   return (
     <section aria-labelledby="cta-title" className={styles.section}>
@@ -19,14 +19,9 @@ export function CtaSection({ cta }: CtaSectionProps) {
             </h2>
             <p className={styles.description}>{cta.description}</p>
           </div>
-          <ButtonLink
-            href={cta.link.href}
-            variant="primary"
-            icon="arrow-outward"
-            className={styles.button}
-          >
+          <CtaLink href={cta.link.href} size="md" className={styles.button}>
             {cta.link.label}
-          </ButtonLink>
+          </CtaLink>
         </div>
       </Container>
     </section>

@@ -39,18 +39,18 @@ describe('FeatureGridSection', () => {
     expect(container.querySelector('section')).toHaveAttribute('data-theme', 'dark');
   });
 
-  it('applies the 4-column layout and icon accents when asked', () => {
+  it('applies the 4-column layout and boxed icons when asked', () => {
     const { container } = render(
       <FeatureGridSection
         id="why"
         content={{ ...values, title: 'Why choose?' }}
         columns={4}
-        accent
+        boxed
       />,
     );
 
     expect(container.querySelector('ul')).toHaveClass('grid', 'four');
-    expect(container.querySelectorAll('.accent')).toHaveLength(3);
+    expect(container.querySelectorAll('.boxed')).toHaveLength(3);
     expect(screen.getByRole('heading', { level: 2 })).toHaveAttribute('id', 'why-title');
   });
 });

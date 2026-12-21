@@ -1,6 +1,21 @@
 @import '../../styles/media.css';
 
+.section {
+  overflow: hidden;
+}
+
+.letterStart {
+  inset-block-start: 0;
+  inset-inline-start: 0;
+}
+
+.letterEnd {
+  inset-block-start: 5%;
+  inset-inline-end: -2%;
+}
+
 .grid {
+  position: relative;
   display: grid;
   gap: var(--space-2xl) var(--space-xl);
   margin: 0;

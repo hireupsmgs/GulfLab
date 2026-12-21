@@ -7,17 +7,12 @@ import { HeroSection } from './HeroSection';
 import { NewsSection } from './NewsSection';
 
 const hero: HomeContent['hero'] = {
-  title: 'Gulf Laboratories',
+  titleLead: 'Gulf',
+  titleAccent: 'Laboratories',
+  tagline: 'Precision you can trust',
   intro: 'Testing services across Qatar.',
+  cta: { label: 'Contact us', href: '/contact' },
   image: { src: '/images/hero.webp', alt: '', width: 1920, height: 1080 },
-  ai: {
-    placeholder: 'Ask anything AI can assist you.',
-    note: 'Content is generated with AI assistance',
-    suggestions: [
-      { label: 'Accelerate with Gulf Labs', href: '/contact' },
-      { label: 'Know more about Gulf Labs', href: '/who-we-are' },
-    ],
-  },
 };
 
 const news: HomeContent['news'] = {
@@ -57,31 +52,15 @@ describe('HeroSection', () => {
     expect(within(region).getByText('Testing services across Qatar.')).toBeInTheDocument();
   });
 
-  it('offers the AI suggestions as real links', () => {
-    renderWithProviders(<HeroSection hero={hero} />);
+  it('has the tagline and the Contact us link, and no decorative content for screen readers', () => {
+    const { container } = renderWithProviders(<HeroSection hero={hero} />);
 
-    expect(screen.getByRole('link', { name: 'Accelerate with Gulf Labs' })).toHaveAttribute(
-      'href',
-      '/contact',
-    );
-    expect(screen.getByRole('link', { name: 'Know more about Gulf Labs' })).toHaveAttribute(
-      'href',
-      '/who-we-are',
-    );
-  });
-
-  it('keeps the non-functional AI input out of reach of assistive tech and the keyboard', () => {
-    renderWithProviders(<HeroSection hero={hero} />);
-
-    expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
-    expect(screen.queryByRole('button')).not.toBeInTheDocument();
-    expect(
-      screen.getByText('Ask anything AI can assist you.').closest('[aria-hidden="true"]'),
-    ).not.toBeNull();
-    expect(screen.getByText('Content is generated with AI assistance')).toHaveAttribute(
-      'aria-hidden',
-      'true',
-    );
+    expect(screen.getByText('Precision you can trust')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Contact us' })).toHaveAttribute('href', '/contact');
+    // Dotted line and glow are presentational.
+    container.querySelectorAll('img').forEach((img) => {
+      expect(img).toHaveAttribute('alt', '');
+    });
   });
 });
 

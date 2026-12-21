@@ -1,105 +1,82 @@
 @import '../../../styles/media.css';
 
-/* The design's blue strip above the floating header bar (50px at 1920). */
+/* The design's dark strip (60px at 1920): address left, numbers and the language box right. */
 .topBar {
   block-size: var(--topbar-height);
-  background-color: var(--color-surface-brand);
+  background-color: var(--gl-surface-topbar);
   color: var(--color-text-on-dark);
-  font-size: var(--font-size-small);
-  font-weight: var(--font-weight-medium);
-  text-transform: capitalize;
+  font-size: var(--fs-ui);
   pointer-events: auto; /* the header around it ignores the pointer */
 }
 
 .inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-sm);
   block-size: 100%;
 }
 
-.follow,
-.info,
-.socialList {
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-block-size: var(--touch-target);
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+a.item:hover .value,
+.address:hover {
+  text-decoration: underline;
+}
+
+.icon {
+  flex: none;
+  color: var(--color-brand-accent);
+}
+
+.whatsapp {
+  flex: none;
+  inline-size: 1.5rem;
+  block-size: auto;
+}
+
+/* Address only from 1280px, where the strip has room for everything on one line. */
+.address {
+  display: none;
+}
+
+.contacts {
   display: flex;
   align-items: center;
-}
-
-.follow {
-  gap: var(--space-2xs);
-}
-
-.followLabel {
-  font-weight: var(--font-weight-bold);
-}
-
-.socialList {
-  gap: var(--space-3xs);
-  margin: 0;
+  margin: 0 0 0 auto;
   padding: 0;
   list-style: none;
 }
 
-.info {
-  gap: var(--space-md);
-  min-inline-size: 0;
+/* "|" separators between the numbers, as designed. */
+.contact + .contact::before {
+  content: '';
+  display: inline-block;
+  inline-size: 2px;
+  block-size: 1.25rem;
+  margin-inline: var(--space-sm);
+  vertical-align: middle;
+  background-color: currentColor;
 }
 
-.iconLink,
-.phone {
+.contact {
   display: inline-flex;
   align-items: center;
-  min-block-size: var(--touch-target);
-  color: inherit;
-  text-decoration: none;
 }
 
-.iconLink {
-  justify-content: center;
-  min-inline-size: var(--touch-target);
+/* Phones: phone number plus the WhatsApp icon; the fax number appears from 768px. */
+.contact[data-type='fax'] {
+  display: none;
 }
 
-.phone {
-  flex: none;
-  gap: var(--space-2xs);
-}
-
-.phone:hover .phoneLabel,
-.phone:hover span:last-child {
-  text-decoration: underline;
-}
-
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2xs);
-  min-inline-size: 0;
-  margin: 0;
-  white-space: nowrap;
-}
-
-/* On very narrow screens (below 320px) a long status is cut with "…" instead of overflowing. */
-.statusText {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.dot {
-  flex: none;
-  inline-size: 0.625rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background-color: var(--color-status-closed);
-}
-
-.status[data-open='true'] .dot {
-  background-color: var(--color-status-open);
-}
-
-/* Phones: the "Follow us on" and "Customer service" labels give way to their icons. */
-.followLabel,
-.phoneLabel {
+.contact[data-type='whatsapp'] .value {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;
@@ -108,13 +85,21 @@
   white-space: nowrap;
 }
 
+.contact[data-type='whatsapp'] .item {
+  min-inline-size: var(--touch-target);
+  justify-content: center;
+}
+
+.language {
+  flex: none;
+}
+
 @media (--bp-sm) {
-  .topBar {
-    font-size: var(--font-size-body);
+  .contact[data-type='fax'] {
+    display: inline-flex;
   }
 
-  .followLabel,
-  .phoneLabel {
+  .contact[data-type='whatsapp'] .value {
     position: static;
     inline-size: auto;
     block-size: auto;
@@ -122,7 +107,24 @@
     clip-path: none;
   }
 
-  .followLabel {
-    font-size: var(--font-size-title-sm);
+  .language {
+    margin-inline-start: var(--space-sm);
+  }
+}
+
+@media (--bp-lg) {
+  .address {
+    display: inline-flex;
+  }
+
+  .language {
+    margin-inline-start: var(--space-lg);
+  }
+}
+
+/* Below 360px the phone icon goes, so number, WhatsApp and the toggle still fit. */
+@media (width < 22.5em) {
+  .contact[data-type='phone'] .icon {
+    display: none;
   }
 }

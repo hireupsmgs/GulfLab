@@ -1,69 +1,187 @@
 @import '../../styles/media.css';
 
-/* Space the news cards overlap at the bottom of the hero card (≈65px at 1920). */
+/*
+ * Full-bleed photo, 1080px tall at 1920. It slides up under the sticky glass header (the whole
+ * bar height), so the bar floats over the photo as designed. The news cards overlap its bottom
+ * by --news-overlap (set on the wrapping section).
+ */
 .hero {
-  /* Card gap from the window edge: 5px on phones → 30px (design) at 1920. */
-  --hero-inset: clamp(0.25rem, 1.5625vw, 1.875rem);
-
-  /*
-   * Slide up under the sticky header so it floats over the photo, as designed. The whole header
-   * height is pulled up and the inset added back as padding, so the textured band behind the
-   * hero starts at the very top of the window (a margin here would leave a plain strip above it).
-   */
-  margin-block-start: calc(-1 * var(--header-height));
-  padding: var(--hero-inset) var(--hero-inset) 0;
-}
-
-.card {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   display: grid;
   align-items: center;
-  min-block-size: clamp(38rem, 30rem + 31.25vw, 67.5rem); /* 1080px at 1920, as designed */
-  padding-block: calc(var(--header-height) + var(--space-xl))
-    calc(var(--space-3xl) + var(--news-overlap, 4rem));
-  border-radius: var(--radius-lg);
-  background-color: var(--color-surface-dark);
+  min-block-size: clamp(36rem, 26rem + 33vw, 67.5rem);
+  margin-block-start: calc(-1 * var(--header-height));
+  padding-block: calc(var(--header-height) + clamp(2.5rem, 1rem + 6vw, 9rem))
+    calc(var(--news-overlap, 4rem) + clamp(2.5rem, 1.5rem + 4vw, 10rem));
+  background-color: var(--gl-ink);
+  color: var(--color-text-on-dark);
 }
 
 .photo {
   z-index: -2;
 }
 
-/*
- * No extra overlay: the banner (homeBanner.svg) is already darkened in the design, which keeps
- * the yellow title at ≥4.6:1 and the white intro at ≥7:1 on every screen size (WCAG AA).
- */
+/* The design's faint guide lines: white at 10%, on the content edges and the card columns. */
+.grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  --line: var(--gl-grid-line-on-dark);
+  --left: max(var(--gutter), (100% - var(--content-max)) / 2);
+  --span: calc(100% - 2 * var(--left));
+  background:
+    linear-gradient(var(--line), var(--line)) var(--left) 0 / 1px 100% no-repeat,
+    linear-gradient(var(--line), var(--line)) calc(var(--left) + var(--span) * 0.3243) 0 / 1px 100%
+      no-repeat,
+    linear-gradient(var(--line), var(--line)) calc(var(--left) + var(--span) * 0.6625) 0 / 1px 100%
+      no-repeat,
+    linear-gradient(var(--line), var(--line)) calc(var(--left) + var(--span) - 1px) 0 / 1px 100%
+      no-repeat,
+    linear-gradient(var(--line), var(--line)) 0 23.6% / 100% 1px no-repeat,
+    linear-gradient(var(--line), var(--line)) 0 38.7% / 100% 1px no-repeat,
+    linear-gradient(var(--line), var(--line)) 0 53.7% / 100% 1px no-repeat,
+    linear-gradient(var(--line), var(--line)) 0 68.2% / 100% 1px no-repeat;
+}
 
 .content {
   display: grid;
-  justify-items: center;
-  gap: var(--space-md);
-  text-align: center;
+  justify-items: start;
 }
 
+/* "GULF" Inter Black 92/94 white + "Laboratories" Light Italic 91 yellow. */
 .title {
-  color: var(--color-brand-accent);
-  font-size: calc(var(--font-size-display) + 2px);
-  font-weight: var(--font-weight-bold);
-  text-shadow: 0 2px 12px rgb(0 0 0 / 30%);
+  margin: 0;
+  font-size: var(--fs-hero);
+  line-height: 1.02;
+  letter-spacing: 0;
+  text-wrap: balance;
 }
 
-.intro {
-  max-inline-size: 50rem;
-  text-wrap: balance;
-  margin-block-end: var(--space-lg);
-  color: var(--color-text-on-dark);
-  font-size: var(--font-size-title-sm);
+.titleLead {
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.titleAccent {
+  color: var(--color-brand-accent);
+  font-style: italic;
+  font-weight: 300;
+}
+
+.taglineRow {
+  position: relative;
+  margin-block-start: clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
+}
+
+/* Outlined, blurred box: #1a1a1a at 37%, 1px yellow border (478×59 at 1920). */
+.tagline {
+  margin: 0;
+  padding: clamp(0.25rem, 0.2rem + 0.3vw, 0.5rem) clamp(0.5rem, 0.35rem + 0.6vw, 0.75rem);
+  border: 1px solid var(--color-brand-accent);
+  background-color: rgb(26 26 26 / 37%);
+  backdrop-filter: blur(14px);
+  font-size: var(--fs-tagline);
   font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-snug);
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.taglineText {
+  background: linear-gradient(180deg, #fff2bc, var(--color-brand-accent));
+  background-clip: text;
+  color: transparent;
+}
+
+/* Joins the tagline box to the end of the title (desktop layout only). */
+.dotted {
+  position: absolute;
+  inset-block-end: 50%;
+  inset-inline-start: 100%;
+  display: none;
+  inline-size: clamp(14rem, 19.22vw, 23.0625rem);
+  block-size: auto;
+}
+
+@media (--bp-md) {
+  .dotted {
+    display: block;
+  }
+}
+
+/* Bold 28 white, two lines at 1920 (1482px wide). */
+.intro {
+  max-inline-size: 58ch;
+  margin: clamp(1rem, 0.75rem + 1vw, 2.25rem) 0 0;
+  font-size: var(--fs-hero-intro);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.3;
   text-shadow: 0 1px 8px rgb(0 0 0 / 35%);
 }
 
-/* From 1280px the intro runs in exactly two balanced lines, as in the design. */
 @media (--bp-lg) {
   .intro {
-    max-inline-size: 72rem;
+    max-inline-size: 93rem;
+  }
+}
+
+/* Yellow 235×60 button, Bold 16, with an arrow. */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  min-inline-size: clamp(11rem, 9rem + 6vw, 14.6875rem);
+  min-block-size: var(--gl-button-lg);
+  margin-block-start: clamp(1.5rem, 1rem + 2.5vw, 4.125rem);
+  padding-inline: var(--space-md);
+  border-radius: var(--gl-radius);
+  background-color: var(--color-brand-accent);
+  color: var(--gl-ink);
+  font-size: var(--fs-ui);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+  text-transform: capitalize;
+}
+
+.ctaArrow {
+  color: #191930;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+@media (--hover) {
+  .cta:hover {
+    background-color: color-mix(in srgb, var(--color-brand-accent), white 25%);
+  }
+
+  .cta:hover .ctaArrow {
+    transform: translateX(3px);
+  }
+}
+
+/* The glowing orb at the bottom right (80px at 1920). Hidden when motion is reduced. */
+.glow {
+  position: absolute;
+  inset-inline-end: clamp(1rem, 5.2vw, 6.25rem);
+  inset-block-end: calc(var(--news-overlap, 4rem) + clamp(1rem, 2vw, 2.5rem));
+  display: none;
+  inline-size: clamp(3.5rem, 2.5rem + 2vw, 5rem);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  box-shadow: 0 0 12px 4px rgb(255 204 0 / 55%);
+}
+
+.glow img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+@media (--bp-sm) and (--motion-ok) {
+  .glow {
+    display: block;
   }
 }

@@ -9,14 +9,17 @@ export interface FeatureItemProps {
   title: string;
   description: string;
   headingLevel?: 3 | 4;
-  /** Yellow dot behind the icon's top corner, as in the design (if not baked into the image). */
-  accent?: boolean;
+  /**
+   * "Why choose" style: the icon in a 94px grey box, greyed by a luminosity blend, with the
+   * design's olive dot over its top-right corner. Off = the icon as exported (Mission/Vision).
+   */
+  boxed?: boolean;
   as?: 'div' | 'li';
   className?: string;
 }
 
 /**
- * Icon + title + text, centred: Mission/Vision/Values (on blue) and "Why choose Gulf Labs".
+ * Icon + title + text, centred: Mission/Vision/Values (dark band) and "Why choose Gulf Labs".
  * Colours follow the surrounding theme, so it works on light and dark sections unchanged.
  */
 export function FeatureItem({
@@ -24,14 +27,14 @@ export function FeatureItem({
   title,
   description,
   headingLevel = 3,
-  accent = false,
+  boxed = false,
   as: Tag = 'div',
   className,
 }: FeatureItemProps) {
   const Heading = headingLevel === 3 ? 'h3' : 'h4';
   return (
     <Tag className={cx(styles.item, className)}>
-      <span className={cx(styles.icon, accent && styles.accent)}>
+      <span className={cx(styles.icon, boxed && styles.boxed)}>
         <ContentImage image={icon} />
       </span>
       <Heading className={styles.title}>{title}</Heading>

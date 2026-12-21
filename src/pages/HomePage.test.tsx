@@ -30,6 +30,8 @@ describe('HomePage', () => {
       'values-title',
       'why-choose-title',
       'commitment-title',
+      'awards-title',
+      'Awards and recognition',
       'testimonials-title', // draft: present in development (tests), removed in production
       'Client feedback',
       'faq-title', // draft: present in development (tests), removed in production

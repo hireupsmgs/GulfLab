@@ -21,7 +21,7 @@ const services: HomeContent['services'] = {
   title: 'Specialized Services. Proven Excellence.',
   description: 'Delivering precision.',
   tabsLabel: 'Our core services',
-  moreLabel: 'Know more',
+  moreTemplate: 'Learn more {label}',
   items: [
     {
       id: 'gi',
@@ -70,15 +70,15 @@ describe('ServicesSection', () => {
     ).toBeInTheDocument();
   });
 
-  it('gives each "Know more" link a unique accessible name', async () => {
+  it('gives each "Learn more" link a unique accessible name', async () => {
     renderWithProviders(<ServicesSection services={services} />);
 
-    expect(screen.getByRole('link', { name: /Know more.*Ground investigation/ })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /Learn more Ground investigation/ })).toHaveAttribute(
       'href',
       '/ground-investigation',
     );
     await userEvent.click(screen.getByRole('tab', { name: 'Laboratory testing' }));
-    expect(screen.getByRole('link', { name: /Know more.*Laboratory testing/ })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /Learn more Laboratory testing/ })).toHaveAttribute(
       'href',
       '/laboratory-testing',
     );

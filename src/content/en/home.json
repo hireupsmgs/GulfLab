@@ -1,26 +1,28 @@
 {
   "hero": {
-    "title": "Gulf Laboratories",
+    "titleLead": "Gulf",
+    "titleAccent": "Laboratories",
+    "tagline": "Precision you can trust",
     "intro": "Specializes in delivering comprehensive geotechnical, geological, and materials testing services to local and international clients across Qatar, ensuring quality, reliability, and technical excellence.",
-    "image": {
-      "src": "/images/homeBanner.svg",
-      "alt": "",
-      "width": 1860,
-      "height": 1080
+    "cta": {
+      "label": "Contact us",
+      "href": "/contact"
     },
-    "ai": {
-      "placeholder": "Ask anything AI can assist you.",
-      "note": "Content is generated with AI assistance",
-      "suggestions": [
+    "image": {
+      "src": "/images/gl-hero-1920.webp",
+      "srcSet": [
         {
-          "label": "Accelerate with Gulf Labs",
-          "href": "/contact"
+          "src": "/images/gl-hero-960.webp",
+          "width": 960
         },
         {
-          "label": "Know more about Gulf Labs",
-          "href": "/who-we-are"
+          "src": "/images/gl-hero-1920.webp",
+          "width": 1920
         }
-      ]
+      ],
+      "alt": "",
+      "width": 1920,
+      "height": 1080
     }
   },
   "news": {
@@ -71,10 +73,20 @@
       "href": "/who-we-are"
     },
     "image": {
-      "src": "/images/home_AboutGulf.svg",
+      "src": "/images/gl-about-1036.webp",
+      "srcSet": [
+        {
+          "src": "/images/gl-about-518.webp",
+          "width": 518
+        },
+        {
+          "src": "/images/gl-about-1036.webp",
+          "width": 1036
+        }
+      ],
       "alt": "Gulf Labs technician pouring a sample in the laboratory",
-      "width": 1500,
-      "height": 937
+      "width": 1036,
+      "height": 1210
     }
   },
   "services": {
@@ -82,7 +94,6 @@
     "title": "Specialized Services. Proven Excellence.",
     "description": "Delivering precision, quality, and reliability in testing & engineering solutions",
     "tabsLabel": "Our core services",
-    "moreLabel": "Know more",
     "items": [
       {
         "id": "ground-investigation",
@@ -90,10 +101,10 @@
         "description": "Evaluating soil conditions and subsurface characteristics to support foundation design, site development, and infrastructure planning.",
         "href": "/ground-investigation",
         "image": {
-          "src": "/images/homeGroundInvestingation.svg",
+          "src": "/images/gl-service-ground-1024.webp",
           "alt": "Drilling rig at a ground investigation site",
-          "width": 1279,
-          "height": 720
+          "width": 1024,
+          "height": 434
         }
       },
       {
@@ -102,10 +113,10 @@
         "description": "Laboratory testing of soil, rock and construction materials to confirm quality and support design decisions.",
         "href": "/laboratory-testing",
         "image": {
-          "src": "/images/homeGroundInvestingation.svg",
+          "src": "/images/gl-service-ground-1024.webp",
           "alt": "Drilling rig at a ground investigation site",
-          "width": 1279,
-          "height": 720
+          "width": 1024,
+          "height": 434
         },
         "reviewPending": true
       },
@@ -115,10 +126,10 @@
         "description": "Borehole drilling and sampling to obtain reliable subsurface information for engineering projects.",
         "href": "/drilling",
         "image": {
-          "src": "/images/homeGroundInvestingation.svg",
+          "src": "/images/gl-service-ground-1024.webp",
           "alt": "Drilling rig at a ground investigation site",
-          "width": 1279,
-          "height": 720
+          "width": 1024,
+          "height": 434
         },
         "reviewPending": true
       },
@@ -128,10 +139,10 @@
         "description": "Environmental testing and analysis to help projects understand site conditions and meet regulatory requirements.",
         "href": "/environmental-analyses",
         "image": {
-          "src": "/images/homeGroundInvestingation.svg",
+          "src": "/images/gl-service-ground-1024.webp",
           "alt": "Drilling rig at a ground investigation site",
-          "width": 1279,
-          "height": 720
+          "width": 1024,
+          "height": 434
         },
         "reviewPending": true
       },
@@ -141,10 +152,10 @@
         "description": "Testing of petroleum products to check quality, performance and conformity with specifications.",
         "href": "/petroleum-testing",
         "image": {
-          "src": "/images/homeGroundInvestingation.svg",
+          "src": "/images/gl-service-ground-1024.webp",
           "alt": "Drilling rig at a ground investigation site",
-          "width": 1279,
-          "height": 720
+          "width": 1024,
+          "height": 434
         },
         "reviewPending": true
       },
@@ -154,14 +165,15 @@
         "description": "Food testing and analysis to support product quality and safety.",
         "href": "/food-analysis",
         "image": {
-          "src": "/images/homeGroundInvestingation.svg",
+          "src": "/images/gl-service-ground-1024.webp",
           "alt": "Drilling rig at a ground investigation site",
-          "width": 1279,
-          "height": 720
+          "width": 1024,
+          "height": 434
         },
         "reviewPending": true
       }
-    ]
+    ],
+    "moreTemplate": "Learn more {label}"
   },
   "values": {
     "eyebrow": "Our Core Services",
@@ -173,10 +185,10 @@
         "title": "Our mission",
         "description": "To deliver reliable, accurate, and timely testing services that support engineering excellence, quality assurance, and informed decision-making across construction and infrastructure projects.",
         "icon": {
-          "src": "/images/icon-mission.svg",
+          "src": "/images/gl-icon-mission.svg",
           "alt": "",
-          "width": 72,
-          "height": 72
+          "width": 74,
+          "height": 69
         }
       },
       {
@@ -184,10 +196,10 @@
         "title": "Our vision",
         "description": "To be a trusted partner in geotechnical, geological, and materials testing, recognized for technical expertise, dependable service, and our contribution to Qatar's evolving built environment.",
         "icon": {
-          "src": "/images/icon-vision.svg",
+          "src": "/images/gl-icon-vision.svg",
           "alt": "",
-          "width": 72,
-          "height": 72
+          "width": 81,
+          "height": 45
         }
       },
       {
@@ -195,10 +207,10 @@
         "title": "Our core values",
         "description": "Integrity, accuracy, quality, safety, professionalism, and continuous improvement guide our work and shape the relationships we build with our clients.",
         "icon": {
-          "src": "/images/icon-values.svg",
+          "src": "/images/gl-icon-values.svg",
           "alt": "",
-          "width": 72,
-          "height": 72
+          "width": 67,
+          "height": 70
         }
       }
     ]
@@ -212,7 +224,7 @@
         "title": "Precision & reliability",
         "description": "A focused approach to testing, analysis, and dependable reporting.",
         "icon": {
-          "src": "/images/icon-crosshair.svg",
+          "src": "/images/gl-why-1.webp",
           "alt": "",
           "width": 72,
           "height": 72
@@ -223,10 +235,10 @@
         "title": "Client-focused solutions",
         "description": "Services tailored to project requirements, technical specifications, and client objectives.",
         "icon": {
-          "src": "/images/icon-service.svg",
+          "src": "/images/gl-why-2.webp",
           "alt": "",
           "width": 72,
-          "height": 72
+          "height": 70
         }
       },
       {
@@ -234,10 +246,10 @@
         "title": "Technical expertise",
         "description": "Scientific testing and engineering-focused insights to support informed decisions.",
         "icon": {
-          "src": "/images/icon-web-service.svg",
+          "src": "/images/gl-why-3.webp",
           "alt": "",
-          "width": 72,
-          "height": 72
+          "width": 45,
+          "height": 44
         }
       },
       {
@@ -245,10 +257,10 @@
         "title": "Commitment to quality",
         "description": "A commitment to professional service, consistency, and quality-focused processes.",
         "icon": {
-          "src": "/images/icon-achievement.svg",
+          "src": "/images/gl-why-4.webp",
           "alt": "",
-          "width": 72,
-          "height": 72
+          "width": 62,
+          "height": 70
         }
       }
     ]
@@ -265,11 +277,110 @@
       "href": "/contact"
     },
     "image": {
-      "src": "/images/homeContactTeam.svg",
+      "src": "/images/gl-commitment-1520.webp",
+      "srcSet": [
+        {
+          "src": "/images/gl-commitment-760.webp",
+          "width": 760
+        },
+        {
+          "src": "/images/gl-commitment-1520.webp",
+          "width": 1520
+        }
+      ],
       "alt": "Gulf Laboratories team members on a project site",
-      "width": 1720,
+      "width": 1520,
       "height": 771
     }
+  },
+  "awards": {
+    "eyebrow": "Insights",
+    "title": "Awards & Recognition",
+    "description": "Celebrating excellence, innovation, and achievements that define our journey.",
+    "viewAll": {
+      "label": "View all",
+      "href": "/news"
+    },
+    "tag": "Awards",
+    "metaTemplate": "{date} | Company: {source}",
+    "carouselLabel": "Awards and recognition",
+    "likeLabel": "Like: {title}",
+    "shareLabel": "Share: {title}",
+    "copiedLabel": "Link copied",
+    "items": [
+      {
+        "id": "award-1",
+        "title": "Contractor 7 Star Safety Awards",
+        "date": "2026-04-30",
+        "source": "Gulf Labs",
+        "description": "We are thrilled to announce that Gulf Laboratories has been awarded the 'Contractor 7 Star Safety Awards' in recognition of our unwavering commitment to safety excellence!",
+        "href": "/news",
+        "image": {
+          "src": "/images/gl-award-cert-1048.webp",
+          "srcSet": [
+            {
+              "src": "/images/gl-award-cert-524.webp",
+              "width": 524
+            },
+            {
+              "src": "/images/gl-award-cert-1048.webp",
+              "width": 1048
+            }
+          ],
+          "alt": "Contractor 7 Star Safety Awards certificate presented to Gulf Laboratories Co. WLL by QatarEnergy",
+          "width": 524,
+          "height": 415
+        }
+      },
+      {
+        "id": "award-2",
+        "title": "Contractor 7 Star Safety Awards",
+        "date": "2026-04-30",
+        "source": "Gulf Labs",
+        "description": "We are thrilled to announce that Gulf Laboratories has been awarded the 'Contractor 7 Star Safety Awards' in recognition of our unwavering commitment to safety excellence!",
+        "href": "/news",
+        "image": {
+          "src": "/images/gl-award-cert-1048.webp",
+          "srcSet": [
+            {
+              "src": "/images/gl-award-cert-524.webp",
+              "width": 524
+            },
+            {
+              "src": "/images/gl-award-cert-1048.webp",
+              "width": 1048
+            }
+          ],
+          "alt": "Contractor 7 Star Safety Awards certificate presented to Gulf Laboratories Co. WLL by QatarEnergy",
+          "width": 524,
+          "height": 415
+        }
+      },
+      {
+        "id": "award-3",
+        "title": "Contractor 7 Star Safety Awards",
+        "date": "2026-04-30",
+        "source": "Gulf Labs",
+        "description": "We are thrilled to announce that Gulf Laboratories has been awarded the 'Contractor 7 Star Safety Awards' in recognition of our unwavering commitment to safety excellence!",
+        "href": "/news",
+        "image": {
+          "src": "/images/gl-award-cert-1048.webp",
+          "srcSet": [
+            {
+              "src": "/images/gl-award-cert-524.webp",
+              "width": 524
+            },
+            {
+              "src": "/images/gl-award-cert-1048.webp",
+              "width": 1048
+            }
+          ],
+          "alt": "Contractor 7 Star Safety Awards certificate presented to Gulf Laboratories Co. WLL by QatarEnergy",
+          "width": 524,
+          "height": 415
+        }
+      }
+    ]
   },
   "testimonials": {
     "status": "draft",
@@ -285,17 +396,7 @@
         "name": "Mirana Marci",
         "subtitle": "Client 04",
         "avatar": {
-          "src": "/images/avatar-1-144.webp",
-          "srcSet": [
-            {
-              "src": "/images/avatar-1-72.webp",
-              "width": 72
-            },
-            {
-              "src": "/images/avatar-1-144.webp",
-              "width": 144
-            }
-          ],
+          "src": "/images/gl-avatar-1-144.webp",
           "alt": "",
           "width": 72,
           "height": 72
@@ -309,17 +410,7 @@
         "name": "Crystal Maiden",
         "subtitle": "Client 04",
         "avatar": {
-          "src": "/images/avatar-2-360.webp",
-          "srcSet": [
-            {
-              "src": "/images/avatar-2-180.webp",
-              "width": 180
-            },
-            {
-              "src": "/images/avatar-2-360.webp",
-              "width": 360
-            }
-          ],
+          "src": "/images/gl-avatar-2-144.webp",
           "alt": "",
           "width": 72,
           "height": 72
@@ -333,17 +424,7 @@
         "name": "Dazzle Healer",
         "subtitle": "Client 04",
         "avatar": {
-          "src": "/images/avatar-1-144.webp",
-          "srcSet": [
-            {
-              "src": "/images/avatar-1-72.webp",
-              "width": 72
-            },
-            {
-              "src": "/images/avatar-1-144.webp",
-              "width": 144
-            }
-          ],
+          "src": "/images/gl-avatar-3-144.webp",
           "alt": "",
           "width": 72,
           "height": 72
@@ -357,17 +438,7 @@
         "name": "Dazzle Healer",
         "subtitle": "Client 04",
         "avatar": {
-          "src": "/images/avatar-2-360.webp",
-          "srcSet": [
-            {
-              "src": "/images/avatar-2-180.webp",
-              "width": 180
-            },
-            {
-              "src": "/images/avatar-2-360.webp",
-              "width": 360
-            }
-          ],
+          "src": "/images/gl-avatar-1-144.webp",
           "alt": "",
           "width": 72,
           "height": 72
@@ -384,27 +455,48 @@
       {
         "id": "faq-1",
         "question": "Lorem ipsum is simply dummy text",
-        "answer": "Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book."
+        "answer": "Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
+        "category": "corporate"
       },
       {
         "id": "faq-2",
         "question": "Lorem ipsum is simply dummy text",
-        "answer": "Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book."
+        "answer": "Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
+        "category": "automobile"
       },
       {
         "id": "faq-3",
         "question": "Lorem ipsum is simply dummy text",
-        "answer": "Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book."
+        "answer": "Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
+        "category": "community"
       },
       {
         "id": "faq-4",
         "question": "Lorem ipsum is simply dummy text",
-        "answer": "Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book."
+        "answer": "Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
+        "category": "corporate"
       },
       {
         "id": "faq-5",
         "question": "Lorem ipsum is simply dummy text",
-        "answer": "Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book."
+        "answer": "Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
+        "category": "automobile"
+      }
+    ],
+    "allLabel": "All",
+    "filterLabel": "Filter questions by category",
+    "categories": [
+      {
+        "id": "corporate",
+        "label": "Corporate"
+      },
+      {
+        "id": "automobile",
+        "label": "Automobile"
+      },
+      {
+        "id": "community",
+        "label": "Community"
       }
     ]
   },
@@ -412,7 +504,7 @@
     "title": "Let's Build with Confidence",
     "description": "Looking for dependable geotechnical, geological, or materials testing services in Qatar? Connect with Gulf Laboratories to discuss your project requirements.",
     "link": {
-      "label": "Contact with us",
+      "label": "Contact with our team",
       "href": "/contact"
     }
   }

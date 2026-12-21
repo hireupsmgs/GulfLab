@@ -24,14 +24,13 @@ const headingSchema = z.object({
 });
 
 const heroSchema = z.object({
-  title: nonEmptyText,
+  /** The <h1> is "{titleLead} {titleAccent}": "GULF" in heavy white caps, then yellow italic. */
+  titleLead: nonEmptyText,
+  titleAccent: nonEmptyText,
+  tagline: nonEmptyText,
   intro: nonEmptyText,
+  cta: linkSchema,
   image: imageSchema,
-  ai: z.object({
-    placeholder: nonEmptyText,
-    note: nonEmptyText,
-    suggestions: z.array(linkSchema).min(1),
-  }),
 });
 
 const newsSchema = z.object({
@@ -64,7 +63,10 @@ const splitSchema = headingSchema.extend({
 
 const servicesSchema = headingSchema.extend({
   tabsLabel: nonEmptyText,
-  moreLabel: nonEmptyText,
+  /** Panel link text, e.g. "Learn more {label}" → "Learn more Ground investigation". */
+  moreTemplate: nonEmptyText.refine((value) => value.includes('{label}'), {
+    error: 'must contain {label}',
+  }),
   items: z
     .array(
       z.object({
@@ -110,12 +112,59 @@ const testimonialsSchema = headingSchema.extend({
     .min(1),
 });
 
-const faqSchema = headingSchema.extend({
+const awardsSchema = headingSchema.extend({
   status: statusSchema,
+  viewAll: linkSchema,
+  tag: nonEmptyText,
+  /** e.g. "{date} | Company: {source}"; {date} is formatted for the visitor's locale. */
+  metaTemplate: nonEmptyText,
+  carouselLabel: nonEmptyText,
+  /** Accessible names of each card's buttons; {title} is the award title. */
+  likeLabel: nonEmptyText.refine((value) => value.includes('{title}'), {
+    error: 'must contain {title}',
+  }),
+  shareLabel: nonEmptyText.refine((value) => value.includes('{title}'), {
+    error: 'must contain {title}',
+  }),
+  /** Announced after the share button copies the link (browsers without a share sheet). */
+  copiedLabel: nonEmptyText,
   items: z
-    .array(z.object({ id: nonEmptyText, question: nonEmptyText, answer: nonEmptyText }))
+    .array(
+      z.object({
+        id: nonEmptyText,
+        title: nonEmptyText,
+        date: z.string().regex(ISO_DATE, { error: 'must be YYYY-MM-DD' }),
+        source: nonEmptyText,
+        description: nonEmptyText,
+        href: linkSchema.shape.href,
+        image: imageSchema,
+      }),
+    )
     .min(1),
 });
+
+const faqSchema = headingSchema
+  .extend({
+    status: statusSchema,
+    /** Label of the "show every question" filter. */
+    allLabel: nonEmptyText,
+    /** Accessible name of the filter button group. */
+    filterLabel: nonEmptyText,
+    categories: z.array(z.object({ id: nonEmptyText, label: nonEmptyText })),
+    items: z
+      .array(
+        z.object({
+          id: nonEmptyText,
+          category: nonEmptyText,
+          question: nonEmptyText,
+          answer: nonEmptyText,
+        }),
+      )
+      .min(1),
+  })
+  .refine((faq) => faq.items.every((item) => faq.categories.some((c) => c.id === item.category)), {
+    error: 'every item.category must match a category id',
+  });
 
 const ctaSchema = z.object({
   title: nonEmptyText,
@@ -131,6 +180,7 @@ export const homeContentSchema = z.object({
   values: featureListSchema,
   whyChoose: featureListSchema,
   commitment: splitSchema,
+  awards: awardsSchema.optional(),
   testimonials: testimonialsSchema.optional(),
   faq: faqSchema.optional(),
   cta: ctaSchema,

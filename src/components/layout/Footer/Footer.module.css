@@ -1,40 +1,20 @@
 @import '../../../styles/media.css';
 
-/* Dark navy base with the brown glow photo; the solid colour shows before the image loads. */
+/* The design's warm dark gradient (exported as an image); the solid colour shows first. */
 .footer {
   position: relative;
   isolation: isolate;
-  background-color: var(--color-surface-dark);
-  background-image: url('/images/footer-bg-960.webp');
+  background-color: #2a2220;
+  background-image: url('/images/gl-footer-bg-960.webp');
   background-position: center;
   background-size: cover;
-  color: var(--color-text-on-dark-muted);
+  color: var(--gl-on-dark-link);
 }
 
 @media (--bp-md) {
   .footer {
-    background-image: url('/images/footer-bg-1920.webp');
+    background-image: url('/images/gl-footer-bg-1920.webp');
   }
-}
-
-@media (--bp-2xl) {
-  .footer {
-    background-image: url('/images/footer-bg-2560.webp');
-  }
-}
-
-/* Splash texture from the design: multiplied at 25% over the photo. */
-.footer::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image: url('/images/footer-splash-mask-1920.webp');
-  background-position: center;
-  background-size: cover;
-  mix-blend-mode: multiply;
-  opacity: 0.25;
-  pointer-events: none;
 }
 
 /*
@@ -53,7 +33,11 @@
     'social social'
     'parent parent';
   gap: var(--space-xl) var(--space-lg);
-  padding-block: var(--space-3xl) var(--space-2xl);
+  /* The footer is wider than the page content: x=98→1820 at 1920. */
+  --content-max: 107.5rem;
+  --gutter: clamp(1rem, 5.1vw, 6.125rem);
+
+  padding-block: calc(var(--space-2xl) + clamp(1.5rem, 0.75rem + 3.2vw, 5.375rem)) var(--space-lg);
 }
 
 @media (--bp-sm) {
@@ -113,6 +97,8 @@
 
 .parent {
   grid-area: parent;
+  padding-block-start: var(--space-md);
+  border-block-start: 1px solid rgb(255 255 255 / 40%);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -127,8 +113,9 @@
 
 .title,
 .parentTitle {
+  margin: 0;
   color: var(--color-text-on-dark);
-  font-size: var(--font-size-title-sm);
+  font-size: var(--fs-text);
   font-weight: var(--font-weight-bold);
   letter-spacing: normal;
   text-transform: capitalize;

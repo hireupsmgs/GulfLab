@@ -6,8 +6,8 @@
   align-items: center;
   gap: var(--space-xs);
   min-inline-size: var(--touch-target);
-  color: var(--color-text-on-dark-soft);
-  font-size: var(--font-size-title-sm);
+  color: #e2ecff;
+  font-size: var(--fs-text-sm);
   font-weight: var(--font-weight-medium);
   text-decoration: none;
   text-transform: capitalize;
@@ -18,8 +18,9 @@
   place-items: center;
   inline-size: var(--touch-target);
   block-size: var(--touch-target);
+  border-radius: var(--gl-radius);
   background-color: var(--color-brand-accent);
-  color: var(--color-text-on-accent);
+  color: var(--gl-ink);
   box-shadow: 0 2px 3px rgb(74 58 255 / 10%);
   transition: translate var(--duration-fast) var(--ease-standard);
 }

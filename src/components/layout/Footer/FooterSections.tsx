@@ -1,5 +1,5 @@
-import { ButtonLink } from '@/components/common/Button/Button';
 import { ContentImage } from '@/components/common/ContentImage/ContentImage';
+import { Icon } from '@/components/common/Icon/Icon';
 import { SmartLink } from '@/components/common/SmartLink/SmartLink';
 import type { CommonContent } from '@/types/content';
 import { cx } from '@/utils/cx';
@@ -28,7 +28,7 @@ export function FooterBrand({
   );
 }
 
-/** "Follow us on" + social links. Icons are added when exported; until then the name shows. */
+/** "Follow us on" + social icon links (the network name is each link's accessible name). */
 export function FooterSocial({ social, className }: Pick<FooterContent, 'social'> & Placeable) {
   return (
     <div className={cx(styles.social, className)}>
@@ -37,7 +37,7 @@ export function FooterSocial({ social, className }: Pick<FooterContent, 'social'
         {social.links.map((link) => (
           <li key={link.network}>
             <SmartLink href={link.href} className={styles.socialLink} aria-label={link.label}>
-              {link.network}
+              <Icon name={link.network} size="lg" />
             </SmartLink>
           </li>
         ))}
@@ -81,9 +81,10 @@ export function FooterLocation({
     <div className={cx(styles.location, className)}>
       <h2 className={styles.title}>{location.title}</h2>
       <address className={styles.address}>{location.address}</address>
-      <ButtonLink href={location.directions.href} variant="outline" className={styles.directions}>
+      <SmartLink href={location.directions.href} className={styles.directions}>
         {location.directions.label}
-      </ButtonLink>
+        <Icon name="distance" size="lg" />
+      </SmartLink>
     </div>
   );
 }

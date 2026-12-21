@@ -1,7 +1,8 @@
 .item {
   display: grid;
   justify-items: center;
-  gap: var(--space-sm);
+  align-content: start;
+  gap: clamp(0.5rem, 0.4rem + 0.4vw, 0.875rem);
   max-inline-size: 26rem;
   margin-inline: auto;
   text-align: center;
@@ -10,38 +11,81 @@
 
 .icon {
   position: relative;
-  isolation: isolate;
-  display: block;
-  inline-size: clamp(3.5rem, 3rem + 1.5vw, 4.5rem);
+  display: grid;
+  place-items: center;
+  min-block-size: clamp(3rem, 2.5rem + 1.5vw, 4.375rem);
   margin-block-end: var(--space-2xs);
 }
 
-/* Yellow dot peeking from behind the icon's top-right corner. */
-.accent::before {
+.icon img {
+  inline-size: auto;
+  max-block-size: clamp(3rem, 2.5rem + 1.5vw, 4.375rem);
+}
+
+/* Why choose: 94px #ebebeb box, radius 4; the icon greyed (luminosity) with an olive dot. */
+.boxed {
+  isolation: isolate;
+  inline-size: clamp(4.5rem, 4rem + 1.5vw, 5.875rem);
+  aspect-ratio: 1;
+  border-radius: var(--gl-radius);
+  background-color: var(--gl-icon-box);
+}
+
+.boxed > :global(span) {
+  max-inline-size: 66% !important; /* the frame's inline max-width is the file's small size */
+  display: grid;
+  place-items: center;
+}
+
+.boxed img {
+  inline-size: 100%;
+  max-block-size: none;
+  object-fit: contain;
+  mix-blend-mode: luminosity;
+  filter: grayscale(1) brightness(0.55);
+}
+
+.boxed::after {
   content: '';
   position: absolute;
-  inset-block-start: -8%;
-  inset-inline-end: -12%;
-  z-index: -1;
-  inline-size: 50%;
+  inset-block-start: 12%;
+  inset-inline-end: 10%;
+  inline-size: 34%;
   aspect-ratio: 1;
-  border-radius: var(--radius-pill);
-  background-color: var(--color-brand-accent);
+  border-radius: 50%;
+  background-color: #cdc993;
+  opacity: 0.75;
 }
 
+/* Semi Bold 28. */
 .title {
-  font-size: var(--font-size-h4);
+  margin: 0;
+  color: var(--gl-ink);
+  font-size: var(--fs-card-title);
   font-weight: var(--font-weight-semibold);
+  line-height: 1.25;
   text-transform: capitalize;
 }
 
+/* Regular 20, title case. */
 .description {
-  color: var(--color-text-body);
-  font-size: var(--font-size-body);
-  line-height: var(--line-height-snug);
+  margin: 0;
+  color: var(--gl-text-grey);
+  font-size: var(--fs-text);
+  line-height: 1.2;
   text-transform: capitalize;
+}
+
+:global([data-theme='dark']) .title {
+  color: var(--color-text-on-dark);
 }
 
 :global([data-theme='dark']) .description {
-  color: var(--color-text-on-dark);
+  color: var(--gl-on-dark-soft);
+}
+
+@media (forced-colors: active) {
+  .boxed::after {
+    display: none;
+  }
 }
