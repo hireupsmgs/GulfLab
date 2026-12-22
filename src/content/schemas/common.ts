@@ -38,10 +38,34 @@ const topBarSchema = z.object({
   contacts: z.array(contactItemSchema).min(1),
 });
 
+/** Icons of the Activity mega menu (Figma Material Symbols, in public/images/gl-activity-*.svg). */
+export const NAV_ICONS = ['stacks', 'engineering', 'science', 'remove-selection'] as const;
+
+/** A dropdown link; the description and icon show in the Activity mega menu. */
+const headerNavChildSchema = linkSchema.extend({
+  description: nonEmptyText.optional(),
+  icon: z.enum(NAV_ICONS).optional(),
+});
+
+/** The mega menu's yellow feature card. */
+const headerNavFeatureSchema = z.object({
+  badge: nonEmptyText.optional(),
+  title: nonEmptyText,
+  description: nonEmptyText,
+  link: linkSchema,
+});
+
 const headerNavItemSchema = z.union([
   linkSchema,
-  /** A dropdown (e.g. "Activity"): the label opens a list of links. */
-  z.object({ label: nonEmptyText, children: z.array(linkSchema).min(1) }),
+  /**
+   * A dropdown (e.g. "Activity"): the label opens its links. With a `feature` card it is the
+   * design's mega menu (feature card + a grid of described links); without, a plain list.
+   */
+  z.object({
+    label: nonEmptyText,
+    children: z.array(headerNavChildSchema).min(1),
+    feature: headerNavFeatureSchema.optional(),
+  }),
 ]);
 
 const headerSchema = z.object({

@@ -18,7 +18,7 @@ export function PrimaryNav({ items, label, className }: PrimaryNavProps) {
         {items.map((item) => (
           <li key={item.label}>
             {'children' in item ? (
-              <NavDropdown label={item.label} items={item.children} />
+              <NavDropdown label={item.label} items={item.children} feature={item.feature} />
             ) : (
               <SmartLink href={item.href} className={styles.link} nav>
                 {item.label}

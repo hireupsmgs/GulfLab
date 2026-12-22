@@ -55,29 +55,38 @@
         "children": [
           {
             "label": "Ground investigation",
-            "href": "/ground-investigation"
+            "href": "/ground-investigation",
+            "description": "Evaluating soil conditions and subsurface characteristics to support foundation design, site development, and infrastructure planning.",
+            "icon": "stacks"
           },
           {
             "label": "Laboratory testing",
-            "href": "/laboratory-testing"
+            "href": "/laboratory-testing",
+            "description": "Laboratory testing of soil, rock and construction materials to confirm quality and support design decisions.",
+            "icon": "engineering"
           },
           {
             "label": "Drilling",
-            "href": "/drilling"
+            "href": "/drilling",
+            "description": "Borehole drilling and sampling to obtain reliable subsurface information for engineering projects.",
+            "icon": "stacks"
           },
           {
             "label": "Environmental analyses",
-            "href": "/environmental-analyses"
-          },
-          {
-            "label": "Petroleum testing",
-            "href": "/petroleum-testing"
-          },
-          {
-            "label": "Food analysis",
-            "href": "/food-analysis"
+            "href": "/environmental-analyses",
+            "description": "Environmental testing and analysis to help projects understand site conditions and meet regulatory requirements.",
+            "icon": "science"
           }
-        ]
+        ],
+        "feature": {
+          "badge": "ISO/IEC 17025 Accredited",
+          "title": "Enterprise Testing & Engineering Solutions",
+          "description": "Supporting mega-infrastructure, oil & gas, and commercial developments across the GCC with rapid, defensible laboratory analytics.",
+          "link": {
+            "label": "Explore All 40+ Test Methods",
+            "href": "/laboratory-testing"
+          }
+        }
       },
       {
         "label": "Who we are",
@@ -129,6 +138,22 @@
       {
         "label": "Drilling",
         "href": "/drilling"
+      },
+      {
+        "label": "Environmental analyses",
+        "href": "/environmental-analyses"
+      },
+      {
+        "label": "Petroleum testing",
+        "href": "/petroleum-testing"
+      },
+      {
+        "label": "Food analysis",
+        "href": "/food-analysis"
+      },
+      {
+        "label": "Who we are",
+        "href": "/who-we-are"
       },
       {
         "label": "Executive team",

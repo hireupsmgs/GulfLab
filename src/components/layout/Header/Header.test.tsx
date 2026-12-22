@@ -34,7 +34,7 @@ describe('Header', () => {
     );
   });
 
-  it('opens the Activity dropdown with every service, and closes it with Escape', async () => {
+  it('opens the Activity dropdown with its 4 services, and closes it with Escape', async () => {
     const user = userEvent.setup();
     renderWithProviders(<Header />);
     const banner = await screen.findByRole('banner');
@@ -42,10 +42,21 @@ describe('Header', () => {
 
     await user.click(activity);
     expect(activity).toHaveAttribute('aria-expanded', 'true');
-    expect(within(banner).getByRole('link', { name: 'Food analysis' })).toHaveAttribute(
-      'href',
-      '/food-analysis',
-    );
+    const nav = within(banner).getByRole('navigation', { name: 'Main' });
+    expect(
+      within(nav)
+        .getAllByRole('link')
+        .map((link) => link.getAttribute('href')),
+    ).toEqual([
+      '/laboratory-testing', // the feature card's "Explore all" link
+      '/ground-investigation',
+      '/laboratory-testing',
+      '/drilling',
+      '/environmental-analyses',
+      '/who-we-are',
+    ]);
+    // Petroleum testing and Food analysis are left out of Activity (still in the site menu).
+    expect(within(nav).queryByRole('link', { name: /Petroleum testing|Food analysis/ })).toBeNull();
 
     await user.keyboard('{Escape}');
     expect(activity).toHaveAttribute('aria-expanded', 'false');

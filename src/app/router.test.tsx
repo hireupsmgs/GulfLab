@@ -65,7 +65,7 @@ describe('app routes', () => {
     const nav = within(banner).getByRole('navigation', { name: 'Main' });
 
     await userEvent.click(within(nav).getByRole('button', { name: 'Activity' }));
-    expect(within(nav).getByRole('link', { name: 'Drilling' })).toHaveAttribute(
+    expect(within(nav).getByRole('link', { name: /^Drilling/ })).toHaveAttribute(
       'aria-current',
       'page',
     );

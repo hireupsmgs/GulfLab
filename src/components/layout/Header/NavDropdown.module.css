@@ -1,5 +1,12 @@
+@import '../../../styles/media.css';
+
 .root {
   position: relative;
+}
+
+/* The mega menu is placed against the header bar (position: relative), not the trigger. */
+.root[data-mega='true'] {
+  position: static;
 }
 
 .trigger {
@@ -73,4 +80,255 @@
 
 .link[aria-current='page'] {
   box-shadow: inset 4px 0 0 var(--color-brand-accent);
+}
+
+/*
+ * "Activity" mega menu (Figma 456:1442, at 1920): a 1558px dark glass panel 21px under the bar,
+ * centred on the content column (1520px + 19px each side). Left, the 411px yellow feature card;
+ * right, a 2-column grid of service cards. rem values follow the root size, so it scales with
+ * the rest of the header from 1280px (the only widths it shows at: below, the site menu).
+ */
+.mega {
+  position: absolute;
+  inset-block-start: calc(100% + 1.3125rem);
+  inset-inline: 0;
+  z-index: var(--z-raised);
+  display: grid;
+  grid-template-columns: 25.6875rem minmax(0, 1fr);
+  gap: 3.0625rem;
+  inline-size: min(calc(var(--content-max) + 2.375rem), calc(100% - 2 * var(--gutter) + 2.375rem));
+  /* Short laptop screens: the panel scrolls instead of running off the bottom. */
+  max-block-size: calc(100dvh - var(--header-height) - var(--topbar-height) - 2.5rem);
+  margin-inline: auto;
+  padding: 2rem 1.9375rem 2.0625rem 2.8125rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--gl-radius);
+  background-color: rgb(28 28 28 / 96%);
+  box-shadow: 0 13px 12px rgb(0 0 0 / 100%);
+  backdrop-filter: blur(20px);
+  color: var(--color-text-on-dark);
+  font-weight: var(--font-weight-regular);
+  text-align: start;
+}
+
+.mega:focus {
+  outline: none;
+}
+
+.mega[hidden] {
+  display: none;
+}
+
+@media (--motion-ok) {
+  .mega {
+    transition:
+      opacity var(--duration-base) var(--ease-standard),
+      translate var(--duration-base) var(--ease-standard),
+      display var(--duration-base) allow-discrete;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 -0.5rem;
+    }
+  }
+}
+
+/* Feature card: #dfd197, 35px side padding, the link pinned to the bottom. */
+.feature {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-block-size: 20.8125rem;
+  padding: 1.375rem 2.1875rem 1.75rem;
+  border-radius: var(--gl-radius);
+  background-color: #dfd197;
+  color: var(--gl-ink);
+}
+
+.feature p {
+  margin: 0;
+}
+
+.badge {
+  padding: 0.375rem 0.5625rem;
+  border-radius: var(--gl-radius);
+  background-color: var(--color-surface-page);
+  color: var(--gl-slate);
+  font-size: max(12px, 0.875rem);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
+}
+
+.featureTitle {
+  max-inline-size: 20.5rem;
+  margin-block-start: 0.9375rem !important;
+  font-size: max(20px, 1.875rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.featureText {
+  max-inline-size: 21.5rem;
+  margin-block: 0.9375rem 2rem !important;
+  color: #424242;
+  font-size: var(--fs-text-sm);
+  line-height: 1.22;
+}
+
+.featureLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  min-block-size: var(--touch-target);
+  margin-block-start: auto;
+  color: #000;
+  font-size: var(--fs-text-sm);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+}
+
+.featureLink :global(svg) {
+  transition: translate var(--duration-base) var(--ease-standard);
+}
+
+.featureLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.featureLink:hover :global(svg) {
+  translate: 0.25rem 0;
+}
+
+/* Service cards: 2 columns, 22px × 19px gaps. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1875rem 1.375rem;
+  align-content: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards > li {
+  display: flex;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 2.625rem minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 1.9375rem;
+  inline-size: 100%;
+  min-block-size: 9.4375rem;
+  padding: 1.25rem 1.4375rem;
+  border: 1px solid rgb(52 52 52 / 27%);
+  border-radius: var(--gl-radius);
+  background-color: #1e1e1e;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard);
+}
+
+/* 42px box, black at 50%; the Figma icon is drawn as a mask so hover can recolour it. */
+.cardIcon {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  block-size: 2.625rem;
+  border-radius: var(--gl-radius);
+  background-color: rgb(0 0 0 / 50%);
+  transition: background-color var(--duration-base) var(--ease-standard);
+}
+
+.cardIcon::before {
+  content: '';
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  background-color: #fff;
+  mask: var(--icon) center / contain no-repeat;
+  transition: background-color var(--duration-base) var(--ease-standard);
+}
+
+.cardIcon[data-icon='stacks'] {
+  --icon: url('/images/gl-activity-stacks.svg');
+}
+
+.cardIcon[data-icon='engineering'] {
+  --icon: url('/images/gl-activity-engineering.svg');
+}
+
+.cardIcon[data-icon='science'] {
+  --icon: url('/images/gl-activity-science.svg');
+}
+
+.cardIcon[data-icon='remove-selection'] {
+  --icon: url('/images/gl-activity-remove-selection.svg');
+}
+
+/* Material icons sit in a 24px box: draw each at its Figma size inside it. */
+.cardIcon[data-icon='stacks']::before {
+  mask-size: 1.3125rem 1.1875rem;
+}
+
+.cardIcon[data-icon='engineering']::before {
+  mask-size: 1.3125rem 1.0625rem;
+}
+
+.cardIcon[data-icon='science']::before {
+  mask-size: 1.0625rem 1.0625rem;
+}
+
+.cardIcon[data-icon='remove-selection']::before {
+  mask-size: 1.0625rem 1.0625rem;
+}
+
+.cardTitle {
+  color: rgb(255 255 255 / 80%);
+  font-size: var(--fs-text-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.22;
+  text-transform: capitalize;
+  transition: color var(--duration-base) var(--ease-standard);
+}
+
+/* Figma's #807b7b is lifted slightly so the text passes 4.5:1 on the card. */
+.cardText {
+  margin-block-start: 0.75rem;
+  color: #8c8787;
+  font-size: var(--fs-text-sm);
+  line-height: 1.22;
+  transition: color var(--duration-base) var(--ease-standard);
+}
+
+/* Hover / keyboard focus / current page: the design's highlighted card. */
+.card:is(:hover, :focus-visible, [aria-current='page']) {
+  background-color: rgb(52 52 52 / 80%);
+  box-shadow: 0 7px 10px rgb(0 0 0 / 16%);
+}
+
+.card:is(:hover, :focus-visible, [aria-current='page']) .cardIcon {
+  background-color: var(--color-brand-accent);
+}
+
+.card:is(:hover, :focus-visible, [aria-current='page']) .cardIcon::before {
+  background-color: var(--gl-ink);
+}
+
+.card:is(:hover, :focus-visible, [aria-current='page']) .cardTitle {
+  color: #fff;
+}
+
+.card:is(:hover, :focus-visible, [aria-current='page']) .cardText {
+  color: #a5a0a0;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--color-brand-accent);
+  outline-offset: 2px;
 }
