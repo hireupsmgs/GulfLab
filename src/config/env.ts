@@ -53,12 +53,18 @@ const envSchema = z.object({
       .enum(SUPPORTED_LOCALES, { error: `must be one of: ${SUPPORTED_LOCALES.join(', ')}` })
       .default(DEFAULT_LOCALE),
   ),
+  VITE_QUOTE_API_URL: z.preprocess(emptyToUndefined, urlSchema.optional()),
+  VITE_CHAT_API_URL: z.preprocess(emptyToUndefined, urlSchema.optional()),
   VITE_SITE_URL: z.preprocess(emptyToUndefined, urlSchema.optional()),
 });
 
 export interface AppEnv {
   /** Content API base URL without trailing slash; undefined means "use local JSON". */
   readonly apiBaseUrl: string | undefined;
+  /** Full URL that receives "Request a quote" submissions; undefined = not connected yet. */
+  readonly quoteApiUrl: string | undefined;
+  /** Full URL of the chat assistant; undefined = not connected yet. */
+  readonly chatApiUrl: string | undefined;
   readonly apiTimeoutMs: number;
   readonly defaultLocale: Locale;
   readonly siteUrl: string | undefined;
@@ -81,6 +87,8 @@ export function parseEnv(raw: Record<string, unknown>): AppEnv {
   const data = result.data;
   return Object.freeze({
     apiBaseUrl: data.VITE_API_BASE_URL,
+    quoteApiUrl: data.VITE_QUOTE_API_URL,
+    chatApiUrl: data.VITE_CHAT_API_URL,
     apiTimeoutMs: data.VITE_API_TIMEOUT_MS,
     defaultLocale: data.VITE_DEFAULT_LOCALE,
     siteUrl: data.VITE_SITE_URL,

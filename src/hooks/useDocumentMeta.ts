@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router';
+import { DEFAULT_LOCALE, OG_LOCALE, SUPPORTED_LOCALES } from '@/config/constants';
 import { env } from '@/config/env';
+import { localeFromPath, localizePath } from '@/config/localePath';
 
 export interface DocumentMeta {
   title: string;
@@ -34,8 +36,25 @@ function metaTag(key: 'name' | 'property', name: string) {
   };
 }
 
+/** <link rel="alternate" hreflang> for each language version, plus x-default. */
+function setAlternates(siteUrl: string, pathname: string) {
+  const versions = [
+    ...SUPPORTED_LOCALES.map((locale) => ({ hreflang: locale, locale })),
+    { hreflang: 'x-default', locale: DEFAULT_LOCALE },
+  ];
+  for (const { hreflang, locale } of versions) {
+    upsertHeadTag(
+      `link[rel="alternate"][hreflang="${hreflang}"]`,
+      () => Object.assign(document.createElement('link'), { rel: 'alternate', hreflang }),
+      'href',
+      siteUrl + localizePath(pathname, locale),
+    );
+  }
+}
+
 /**
- * Sets the page title, description, canonical URL and Open Graph tags for the current route.
+ * Sets the page title, description, canonical URL, language versions and Open Graph tags for the
+ * current route.
  * Done imperatively so index.html's defaults (seen by crawlers without JS) are updated in place
  * rather than duplicated.
  */
@@ -63,6 +82,22 @@ export function useDocumentMeta({ title, description, noindex = false }: Documen
       'content',
       description,
     );
+
+    upsertHeadTag(
+      'meta[property="og:locale"]',
+      metaTag('property', 'og:locale'),
+      'content',
+      OG_LOCALE[localeFromPath(pathname)],
+    );
+
+    if (env.siteUrl && !noindex) {
+      setAlternates(env.siteUrl, pathname);
+    } else {
+      // Pages kept out of search results don't advertise language versions.
+      document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((link) => {
+        link.remove();
+      });
+    }
 
     if (env.siteUrl) {
       const url = `${env.siteUrl}${pathname}`;

@@ -24,7 +24,10 @@ export interface ContactListProps {
   className?: string;
 }
 
-/** Phone, fax, email and website rows with yellow icons. Fax is text: it isn't diallable. */
+/**
+ * Phone, fax, email and website rows with yellow icons. Fax is text: it isn't diallable. The
+ * values read left to right in every language.
+ */
 export function ContactList({ items, variant = 'grid', className }: ContactListProps) {
   return (
     <ul className={cx(styles.list, styles[variant], className)}>
@@ -37,10 +40,12 @@ export function ContactList({ items, variant = 'grid', className }: ContactListP
             {showLabel ? label : <VisuallyHidden>{label}</VisuallyHidden>}
             {item.href ? (
               <SmartLink href={item.href} className={styles.value}>
-                {item.value}
+                <span dir="ltr">{item.value}</span>
               </SmartLink>
             ) : (
-              <span className={styles.value}>{item.value}</span>
+              <span className={styles.value} dir="ltr">
+                {item.value}
+              </span>
             )}
           </li>
         );

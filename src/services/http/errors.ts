@@ -36,3 +36,12 @@ export class NetworkError extends Error {
 export class InvalidResponseError extends Error {
   override name = 'InvalidResponseError';
 }
+
+/** This feature's backend address isn't configured yet (see .env.example). */
+export class NotConfiguredError extends Error {
+  override name = 'NotConfiguredError';
+
+  constructor() {
+    super('Service is not configured');
+  }
+}

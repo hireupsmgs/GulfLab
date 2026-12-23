@@ -1,0 +1,23 @@
+@import '../../../styles/media.css';
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-inline-size: 7.75rem;
+  min-block-size: var(--gl-button-md);
+  padding-inline: 1.3125rem 0.6875rem;
+  border: 1px solid #d9d9d9;
+  border-radius: var(--gl-radius);
+  background-color: var(--palette-white);
+  color: var(--gl-ink);
+  font-size: var(--fs-ui);
+  font-weight: var(--font-weight-bold);
+}
+
+@media (--hover) {
+  .close:hover {
+    border-color: var(--gl-ink);
+  }
+}

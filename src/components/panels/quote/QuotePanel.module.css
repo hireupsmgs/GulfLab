@@ -1,0 +1,369 @@
+@import '../../../styles/media.css';
+
+/* Figma frame 421:547. rem equals the design's px at 1920. */
+.overlay {
+  display: grid;
+  flex: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(0.75rem, 2.8vw, 3.375rem) max(var(--safe-right), 1rem);
+  background-color: rgb(28 28 28 / 40%);
+  backdrop-filter: blur(26px);
+}
+
+/* 1449 × 903, radius 24. */
+.panel {
+  display: grid;
+  inline-size: min(100%, 90.5625rem);
+  margin: auto;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background-color: var(--palette-white);
+}
+
+.photo {
+  position: relative;
+  isolation: isolate;
+  min-block-size: clamp(8.5rem, 26vw, 14rem);
+  overflow: hidden;
+  background-color: var(--gl-ink);
+  color: var(--color-text-on-dark);
+}
+
+.photo > span {
+  z-index: -2;
+}
+
+/* Where the photo is cropped to a banner, show the people rather than the sky. */
+.photo img {
+  object-position: 50% 44%;
+}
+
+/* The design's yellow wash (multiply, 20%). */
+.photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(to bottom, rgb(255 204 0 / 20%), rgb(217 217 217 / 0%));
+  mix-blend-mode: multiply;
+}
+
+/* The banner's title is next to the people, so it gets more shade on its own side. */
+@media (width < 64em) {
+  .photo::before {
+    background-image: linear-gradient(to right, rgb(28 28 28 / 90%) 35%, transparent 80%);
+  }
+
+  :global([dir='rtl']) .photo::before {
+    background-image: linear-gradient(to left, rgb(28 28 28 / 90%) 35%, transparent 80%);
+  }
+}
+
+/* "Request To / Quote", 63/70, with a yellow line under it to the panel's edge. */
+.title {
+  margin-inline-start: clamp(1.25rem, 4vw, 3.5rem);
+  padding-block: clamp(1.25rem, 3.5vw, 2.9375rem) clamp(1rem, 2.2vw, 2.5rem);
+  border-block-end: 1px solid var(--color-brand-accent);
+  font-size: clamp(2rem, 1.6rem + 1.95vw, 3.9375rem);
+  line-height: 1.11;
+  text-transform: capitalize;
+}
+
+.title strong {
+  display: block;
+  font-weight: var(--font-weight-bold);
+}
+
+:global([lang='ar']) .title {
+  line-height: 1.4;
+}
+
+.body {
+  position: relative;
+  padding: clamp(1.25rem, 4vw, 3.5rem) clamp(1.25rem, 4vw, 3.4375rem) clamp(1.5rem, 3vw, 2.75rem);
+}
+
+.close {
+  position: absolute;
+  inset-block-start: clamp(0.5rem, 1.5vw, 2.125rem);
+  inset-inline-end: clamp(0.5rem, 1.5vw, 2.4375rem);
+  display: grid;
+  place-items: center;
+  inline-size: max(44px, 2.625rem);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gl-quote);
+}
+
+.closeIcon {
+  inline-size: max(32px, 2.625rem);
+  block-size: max(32px, 2.625rem);
+}
+
+.form {
+  display: grid;
+  gap: 1rem 1.25rem;
+}
+
+.heading {
+  padding-inline-end: 3rem;
+  color: var(--gl-ink);
+  font-size: var(--fs-panel-title);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-heading);
+  text-transform: capitalize;
+}
+
+.heading:focus {
+  outline: none;
+}
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  min-inline-size: 0;
+}
+
+.label {
+  font-size: var(--fs-ui);
+  font-weight: var(--font-weight-medium);
+  text-transform: capitalize;
+}
+
+.controlBox {
+  position: relative;
+  display: grid;
+}
+
+/* 62px high, 2px #e0eefd border, radius 12, 18px text. */
+.control {
+  inline-size: 100%;
+  min-block-size: max(44px, 3.875rem);
+  padding-inline: 1.375rem;
+  border: 2px solid #e0eefd;
+  border-radius: 12px;
+  background-color: var(--palette-white);
+  color: var(--gl-ink);
+  font-size: var(--fs-text-sm);
+  font-weight: var(--font-weight-medium);
+  appearance: none;
+}
+
+.control::placeholder,
+.control[data-empty='true'] {
+  color: var(--gl-quote);
+  opacity: 1;
+}
+
+.control option {
+  color: var(--gl-ink);
+}
+
+:global([dir='rtl']) .control[dir='ltr'] {
+  text-align: right;
+}
+
+textarea.control {
+  min-block-size: 5.625rem;
+  padding-block: 1rem;
+  line-height: var(--line-height-snug);
+  resize: vertical;
+}
+
+select.control {
+  padding-inline-end: 3.25rem;
+  text-overflow: ellipsis;
+}
+
+.control:focus-visible {
+  border-color: var(--gl-blue-bright);
+}
+
+.control[aria-invalid='true'] {
+  border-color: #c62828;
+}
+
+.arrow {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 1.375rem;
+  margin-block: auto;
+  color: var(--gl-ink);
+  pointer-events: none;
+}
+
+.error {
+  display: block;
+  color: #b3261e;
+  font-size: var(--fs-caption);
+  font-weight: var(--font-weight-medium);
+}
+
+.terms {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-block-size: max(32px, 1.5rem);
+  color: var(--gl-quote);
+  font-size: var(--fs-ui);
+  font-weight: var(--font-weight-medium);
+  text-transform: capitalize;
+}
+
+.terms input {
+  flex: none;
+  inline-size: max(20px, 1.5rem);
+  block-size: max(20px, 1.5rem);
+  margin: 0;
+  accent-color: var(--gl-ink);
+}
+
+.privacy {
+  padding-inline-start: calc(max(20px, 1.5rem) + 0.875rem);
+  color: var(--gl-quote);
+  font-size: var(--fs-ui);
+  font-weight: var(--font-weight-medium);
+  text-transform: capitalize;
+}
+
+.privacy strong {
+  color: var(--gl-blue-bright);
+  font-weight: var(--font-weight-medium);
+  text-decoration: underline;
+}
+
+.trap {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.alert p {
+  padding: 0.75rem 1rem;
+  border-inline-start: 4px solid var(--color-brand-accent);
+  background-color: var(--gl-faq-open);
+  font-size: var(--fs-ui);
+  line-height: var(--line-height-snug);
+}
+
+.alert a {
+  color: var(--gl-blue-bright);
+  font-weight: var(--font-weight-bold);
+}
+
+.alert:empty {
+  display: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 2.75rem;
+}
+
+.submit {
+  justify-content: space-between;
+  min-inline-size: 14.5625rem;
+  min-block-size: max(44px, 3.125rem);
+  border-radius: var(--gl-radius);
+  background-color: var(--color-brand-accent);
+  color: var(--gl-ink);
+  font-size: var(--fs-ui);
+  font-weight: var(--font-weight-bold);
+}
+
+.submit[aria-disabled='true'] {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.cancel {
+  min-block-size: 44px;
+  padding-inline: 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--gl-meta);
+  font-size: var(--fs-text-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.cancel:hover {
+  color: var(--gl-ink);
+  text-decoration: underline;
+}
+
+.sent {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 1.25rem;
+  min-block-size: 100%;
+  padding-block: 2rem;
+  color: var(--gl-slate);
+  font-size: var(--fs-text);
+}
+
+/* iOS zooms into fields with text smaller than 16px. */
+@media (pointer: coarse) {
+  .control {
+    font-size: max(16px, var(--fs-text-sm));
+  }
+}
+
+@media (--bp-sm) {
+  .form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form > :not(.field),
+  .wide {
+    grid-column: 1 / -1;
+  }
+}
+
+/* The photo (651px of 1449) beside the form. */
+@media (--bp-md) {
+  .panel {
+    grid-template-columns: 44.93% minmax(0, 1fr);
+    min-block-size: min(100%, 56.4375rem);
+  }
+
+  .photo {
+    border-start-end-radius: 0;
+  }
+
+  .body {
+    padding-block-start: 5.25rem;
+  }
+
+  .heading {
+    margin-block-end: 0.5rem;
+  }
+
+  .terms {
+    margin-block-start: 0.8125rem;
+  }
+
+  .actions {
+    margin-block-start: 1.75rem;
+  }
+}
+
+/* The design shows the chat emblem over the blurred page; on small screens it would cover the form. */
+.chat {
+  display: none;
+}
+
+@media (--bp-lg) {
+  .chat {
+    display: contents;
+  }
+}

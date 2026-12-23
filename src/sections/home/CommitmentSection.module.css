@@ -17,9 +17,16 @@
   );
 }
 
-.letter {
-  inset-inline-start: 0;
-  inset-block-end: -18%;
+/*
+ * The faded "L" lies over the photo's bottom-left corner (Figma: 48px in, 50px up, 520px type on
+ * the 1520px photo), under the text. Sized from the card so it keeps that place at every width;
+ * on the left in both languages, because the photo isn't mirrored.
+ */
+.card .letter {
+  inset-block-start: calc(var(--card-width) * 0.221);
+  left: 0.046em;
+  z-index: auto;
+  font-size: calc(var(--card-width) * 0.342);
 }
 
 .card {
@@ -75,6 +82,10 @@
     min-block-size: calc(var(--card-width) * 0.507);
   }
 
+  .card .letter {
+    inset-block: auto 0.085em;
+  }
+
   .photo {
     position: absolute;
     inset: 0;
@@ -105,5 +116,20 @@
       var(--color-surface-page) 0 calc(var(--section-padding-block) + var(--card-width) * 0.25),
       transparent 0
     );
+  }
+}
+
+/*
+ * The photo's dark area is on its right in every language (mirroring it would reverse the logos
+ * on the helmets), so in right-to-left layouts the text takes the first column.
+ */
+@media (--bp-md) {
+  :global([dir='rtl']) .card {
+    grid-template-columns: 37.2fr 62.8fr;
+  }
+
+  :global([dir='rtl']) .text {
+    grid-area: 1 / 1;
+    padding-inline: clamp(1rem, 0.5rem + 2vw, 3.5rem) 0;
   }
 }

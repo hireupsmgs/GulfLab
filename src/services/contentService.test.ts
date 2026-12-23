@@ -15,10 +15,10 @@ describe('getContent', () => {
     expect(content.footer.bottomBar.copyright).not.toContain('{year}');
   });
 
-  it('falls back to the default locale when a locale has no file yet', async () => {
+  it('serves the Arabic content', async () => {
     const content = await getContent('common', 'ar');
 
-    expect(content.header.nav.length).toBeGreaterThan(0);
+    expect(content.header.nav[0]?.label).toBe('الرئيسية');
   });
 
   it('throws a validation error naming paths but never values', async () => {

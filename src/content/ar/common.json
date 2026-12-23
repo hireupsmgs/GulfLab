@@ -1,0 +1,377 @@
+{
+  "site": {
+    "name": "شركة مختبرات الخليج ذ.م.م",
+    "shortName": "مختبرات الخليج"
+  },
+  "a11y": {
+    "skipToContent": "انتقل إلى المحتوى الرئيسي",
+    "homeLink": "الصفحة الرئيسية لمختبرات الخليج",
+    "primaryNav": "القائمة الرئيسية",
+    "menu": "قائمة الموقع",
+    "footerNav": "روابط أسفل الصفحة",
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "opensInNewTab": "يُفتح في علامة تبويب جديدة",
+    "openChat": "افتح محادثة مختبرات الخليج",
+    "ratingLabel": "التقييم {value} من {max}",
+    "carouselPagination": "اختر الصفحة",
+    "carouselPage": "انتقل إلى الصفحة {page} من {total}"
+  },
+  "header": {
+    "topBar": {
+      "address": {
+        "label": "العنوان",
+        "value": "شارع 13، منطقة سلوى الصناعية، ص.ب. 4024، الدوحة - قطر",
+        "href": "https://www.google.com/maps/search/?api=1&query=St+13+Salwa+Industrial+Area+Doha+Qatar"
+      },
+      "contacts": [
+        {
+          "type": "phone",
+          "label": "الهاتف",
+          "value": "(+974) 4407 6187",
+          "href": "tel:+97444076187"
+        },
+        {
+          "type": "fax",
+          "label": "الفاكس",
+          "value": "(+974) 4407 6445"
+        },
+        {
+          "type": "whatsapp",
+          "label": "واتساب",
+          "value": "(+974) 4407 6445",
+          "href": "https://wa.me/97444076445"
+        }
+      ]
+    },
+    "logo": {
+      "src": "/images/gl-logo.png",
+      "alt": "شركة مختبرات الخليج ذ.م.م",
+      "width": 357,
+      "height": 70
+    },
+    "primary": [
+      {
+        "label": "أنشطتنا",
+        "children": [
+          {
+            "label": "استقصاء التربة",
+            "href": "/ground-investigation",
+            "description": "تقييم حالة التربة وخصائص الطبقات تحت السطحية لدعم تصميم الأساسات وتطوير المواقع وتخطيط البنية التحتية.",
+            "icon": "stacks"
+          },
+          {
+            "label": "الاختبارات المعملية",
+            "href": "/laboratory-testing",
+            "description": "اختبارات معملية للتربة والصخور ومواد البناء للتأكد من جودتها ودعم قرارات التصميم.",
+            "icon": "engineering"
+          },
+          {
+            "label": "الحفر",
+            "href": "/drilling",
+            "description": "حفر الآبار الاستكشافية وأخذ العينات للحصول على معلومات موثوقة عن طبقات الأرض للمشاريع الهندسية.",
+            "icon": "stacks"
+          },
+          {
+            "label": "التحاليل البيئية",
+            "href": "/environmental-analyses",
+            "description": "اختبارات وتحاليل بيئية تساعد المشاريع على فهم ظروف الموقع والوفاء بالمتطلبات التنظيمية.",
+            "icon": "science"
+          }
+        ],
+        "feature": {
+          "badge": "معتمد وفق ISO/IEC 17025",
+          "title": "حلول متكاملة للاختبارات والهندسة",
+          "description": "ندعم مشاريع البنية التحتية الكبرى والنفط والغاز والمشاريع التجارية في دول مجلس التعاون الخليجي بتحاليل مخبرية سريعة وموثوقة.",
+          "link": {
+            "label": "اكتشف أكثر من 40 طريقة اختبار",
+            "href": "/laboratory-testing"
+          }
+        }
+      },
+      {
+        "label": "من نحن",
+        "href": "/who-we-are"
+      }
+    ],
+    "login": {
+      "label": "تسجيل الدخول",
+      "items": [
+        {
+          "label": "دخول العملاء",
+          "href": "/customer-login"
+        }
+      ]
+    },
+    "search": {
+      "label": "بحث"
+    },
+    "quote": {
+      "label": "اطلب عرض سعر"
+    },
+    "actions": {
+      "login": {
+        "label": "دخول العملاء",
+        "href": "/customer-login"
+      },
+      "download": {
+        "label": "تحميل ملف الشركة التعريفي (PDF)",
+        "href": "/downloads/company-profile.pdf"
+      }
+    },
+    "nav": [
+      {
+        "label": "الرئيسية",
+        "href": "/"
+      },
+      {
+        "label": "استقصاء التربة",
+        "href": "/ground-investigation"
+      },
+      {
+        "label": "الاختبارات المعملية",
+        "href": "/laboratory-testing"
+      },
+      {
+        "label": "الحفر",
+        "href": "/drilling"
+      },
+      {
+        "label": "التحاليل البيئية",
+        "href": "/environmental-analyses"
+      },
+      {
+        "label": "اختبارات البترول",
+        "href": "/petroleum-testing"
+      },
+      {
+        "label": "تحليل الأغذية",
+        "href": "/food-analysis"
+      },
+      {
+        "label": "من نحن",
+        "href": "/who-we-are"
+      },
+      {
+        "label": "الفريق التنفيذي",
+        "href": "/executive-team"
+      },
+      {
+        "label": "الأخبار",
+        "href": "/news"
+      },
+      {
+        "label": "آراء العملاء",
+        "href": "/customer-feedback"
+      },
+      {
+        "label": "اتصل بنا",
+        "href": "/contact"
+      }
+    ],
+    "language": {
+      "label": "اللغة",
+      "comingSoon": "قريبًا",
+      "options": [
+        {
+          "locale": "en",
+          "label": "En",
+          "available": true
+        },
+        {
+          "locale": "ar",
+          "label": "عربي",
+          "available": true
+        }
+      ]
+    }
+  },
+  "footer": {
+    "logo": {
+      "src": "/images/gl-logo.png",
+      "alt": "شركة مختبرات الخليج ذ.م.م",
+      "width": 357,
+      "height": 70
+    },
+    "description": "تقدم شركة مختبرات الخليج ذ.م.م خدمات استقصاء التربة وحفر الآبار الاستكشافية ومجموعة متنوعة من الاختبارات المعملية للعملاء المحليين والأجانب في دولة قطر.",
+    "social": {
+      "title": "تابعونا على",
+      "links": [
+        {
+          "network": "linkedin",
+          "label": "مختبرات الخليج على لينكدإن",
+          "href": "#"
+        }
+      ]
+    },
+    "columns": [
+      {
+        "title": "خريطة الموقع",
+        "links": [
+          {
+            "label": "الرئيسية",
+            "href": "/"
+          },
+          {
+            "label": "من نحن",
+            "href": "/who-we-are"
+          },
+          {
+            "label": "مؤسسة المناعي",
+            "href": "https://www.mannai.com"
+          },
+          {
+            "label": "آراء العملاء",
+            "href": "/customer-feedback"
+          },
+          {
+            "label": "الأخبار",
+            "href": "/news"
+          },
+          {
+            "label": "اتصل بنا",
+            "href": "/contact"
+          }
+        ]
+      },
+      {
+        "title": "أنشطتنا",
+        "links": [
+          {
+            "label": "استقصاء التربة",
+            "href": "/ground-investigation"
+          },
+          {
+            "label": "الاختبارات المعملية",
+            "href": "/laboratory-testing"
+          },
+          {
+            "label": "الحفر",
+            "href": "/drilling"
+          },
+          {
+            "label": "التحاليل البيئية",
+            "href": "/environmental-analyses"
+          },
+          {
+            "label": "اختبارات البترول",
+            "href": "/petroleum-testing"
+          },
+          {
+            "label": "تحليل الأغذية",
+            "href": "/food-analysis"
+          }
+        ]
+      }
+    ],
+    "location": {
+      "title": "اتصل بنا",
+      "address": "شارع 13، منطقة سلوى الصناعية، ص.ب. 4024، الدوحة - قطر",
+      "directions": {
+        "label": "عرض الاتجاهات",
+        "href": "https://www.google.com/maps/search/?api=1&query=St+13+Salwa+Industrial+Area+Doha+Qatar"
+      }
+    },
+    "contact": {
+      "title": "اتصل بنا",
+      "items": [
+        {
+          "type": "phone",
+          "label": "الهاتف",
+          "value": "(+974) 4407 6187",
+          "href": "tel:+97444076187"
+        },
+        {
+          "type": "fax",
+          "label": "الفاكس",
+          "value": "(+974) 4407 6445"
+        },
+        {
+          "type": "email",
+          "label": "البريد الإلكتروني",
+          "value": "gulflabs@mannai.com.qa",
+          "href": "mailto:gulflabs@mannai.com.qa"
+        },
+        {
+          "type": "website",
+          "label": "الموقع الإلكتروني",
+          "value": "https://gulflaboratories.com/",
+          "href": "https://gulflaboratories.com/"
+        }
+      ]
+    },
+    "parent": {
+      "title": "جزء من مؤسسة المناعي:",
+      "items": [
+        {
+          "type": "phone",
+          "label": "الهاتف",
+          "value": "(+974) 4455 8888",
+          "href": "tel:+97444558888"
+        },
+        {
+          "type": "fax",
+          "label": "الفاكس",
+          "value": "(+974) 4455 8880"
+        },
+        {
+          "type": "email",
+          "label": "البريد الإلكتروني",
+          "value": "info@mannai.com.qa",
+          "href": "mailto:info@mannai.com.qa"
+        },
+        {
+          "type": "website",
+          "label": "الموقع الإلكتروني",
+          "value": "www.mannai.com",
+          "href": "https://www.mannai.com"
+        }
+      ]
+    },
+    "backToTop": "العودة إلى الأعلى",
+    "watermark": "GulfLab",
+    "bottomBar": {
+      "copyright": "© {year} مختبرات الخليج ذ.م.م. جميع الحقوق محفوظة",
+      "usefulLinksLabel": "روابط مفيدة:",
+      "usefulLinks": [
+        {
+          "label": "مؤسسة المناعي",
+          "href": "https://www.mannai.com"
+        },
+        {
+          "label": "لاند لابس",
+          "href": "#"
+        }
+      ],
+      "credit": {
+        "label": "تنفيذ TDH",
+        "href": "#"
+      },
+      "poweredBy": {
+        "label": "بدعم من:",
+        "href": "https://www.mannai.com",
+        "logo": {
+          "src": "/images/gl-mannai-logo.png",
+          "alt": "مؤسسة المناعي",
+          "width": 126,
+          "height": 49
+        }
+      }
+    }
+  },
+  "states": {
+    "loading": "جارٍ التحميل…",
+    "errorTitle": "حدث خطأ ما",
+    "error": "حدث خطأ أثناء تحميل هذا المحتوى.",
+    "retry": "حاول مرة أخرى",
+    "empty": "لا يوجد ما يُعرض حتى الآن."
+  },
+  "notFound": {
+    "title": "الصفحة غير موجودة",
+    "message": "الصفحة التي تبحث عنها غير موجودة أو تم نقلها.",
+    "cta": {
+      "label": "العودة إلى الرئيسية",
+      "href": "/"
+    }
+  }
+}

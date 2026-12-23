@@ -1,6 +1,8 @@
 /* Main grows so the footer sits at the bottom on short pages. */
 .main {
+  display: flex;
   flex: 1 0 auto;
+  flex-direction: column;
 }
 
 /* The heading/main receive programmatic focus after navigation; no ring for that. */

@@ -28,6 +28,15 @@ h4 {
   font-weight: var(--font-weight-semibold);
 }
 
+/* Arabic letters are taller than Latin ones: open up the lines the design sets tightly. */
+:root[lang='ar'] :is(h2, h3) {
+  line-height: 1.4;
+}
+
+:root[lang='ar'] p {
+  line-height: 1.6;
+}
+
 small {
   font-size: var(--font-size-small);
 }

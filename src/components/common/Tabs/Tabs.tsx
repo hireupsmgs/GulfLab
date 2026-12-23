@@ -1,7 +1,9 @@
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Icon } from '@/components/common/Icon/Icon';
 import { minWidthQuery } from '@/config/breakpoints';
+import { LOCALE_DIRECTION } from '@/config/constants';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
+import { useLocale } from '@/i18n/LocaleContext';
 import { cx } from '@/utils/cx';
 import styles from './Tabs.module.css';
 
@@ -20,9 +22,6 @@ export interface TabsProps {
   className?: string;
 }
 
-const NEXT_KEYS = new Set(['ArrowDown', 'ArrowRight']);
-const PREVIOUS_KEYS = new Set(['ArrowUp', 'ArrowLeft']);
-
 /**
  * WAI-ARIA tabs (Core Services): vertical list beside the panel from 1024px, a scrolling row
  * above it on smaller screens. Arrow keys / Home / End move between tabs with roving focus;
@@ -30,6 +29,7 @@ const PREVIOUS_KEYS = new Set(['ArrowUp', 'ArrowLeft']);
  */
 export function Tabs({ items, label, defaultSelectedId, onChange, className }: TabsProps) {
   const baseId = useId();
+  const locale = useLocale();
   const [selectedId, setSelectedId] = useState(defaultSelectedId ?? items[0]?.id);
   const tabRefs = useRef(new Map<string, HTMLButtonElement>());
   const isVertical = useMediaQuery(minWidthQuery('md'));
@@ -42,9 +42,13 @@ export function Tabs({ items, label, defaultSelectedId, onChange, className }: T
 
   const onKeyDown = (event: KeyboardEvent, index: number) => {
     const last = items.length - 1;
+    // In right-to-left layouts the next tab is on the left.
+    const isRtl = LOCALE_DIRECTION[locale] === 'rtl';
+    const nextKeys = ['ArrowDown', isRtl ? 'ArrowLeft' : 'ArrowRight'];
+    const previousKeys = ['ArrowUp', isRtl ? 'ArrowRight' : 'ArrowLeft'];
     let target: number | undefined;
-    if (NEXT_KEYS.has(event.key)) target = index === last ? 0 : index + 1;
-    else if (PREVIOUS_KEYS.has(event.key)) target = index === 0 ? last : index - 1;
+    if (nextKeys.includes(event.key)) target = index === last ? 0 : index + 1;
+    else if (previousKeys.includes(event.key)) target = index === 0 ? last : index - 1;
     else if (event.key === 'Home') target = 0;
     else if (event.key === 'End') target = last;
     const item = target === undefined ? undefined : items[target];

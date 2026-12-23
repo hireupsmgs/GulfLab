@@ -79,7 +79,7 @@
 }
 
 .link[aria-current='page'] {
-  box-shadow: inset 4px 0 0 var(--color-brand-accent);
+  box-shadow: inset calc(4px * var(--inline-direction)) 0 0 var(--color-brand-accent);
 }
 
 /*
@@ -199,7 +199,7 @@
 }
 
 .featureLink:hover :global(svg) {
-  translate: 0.25rem 0;
+  translate: calc(0.25rem * var(--inline-direction)) 0;
 }
 
 /* Service cards: 2 columns, 22px × 19px gaps. */
@@ -331,4 +331,9 @@
 .card:focus-visible {
   outline: 2px solid var(--color-brand-accent);
   outline-offset: 2px;
+}
+
+/* Taller lines for Arabic letters. */
+:global([lang='ar']) :is(.cardTitle, .cardText) {
+  line-height: 1.5;
 }

@@ -63,23 +63,23 @@ describe('Header', () => {
     expect(activity).toHaveFocus();
   });
 
-  it('has the Request a quote link and finds pages with the search dialog', async () => {
-    const user = userEvent.setup();
-    renderWithProviders(<Header />);
+  it('links to the search page and opens the quote form over the current page', async () => {
+    renderWithProviders(<Header />, { route: '/drilling?x=1' });
     const banner = await screen.findByRole('banner');
 
+    expect(within(banner).getByRole('link', { name: 'Search' })).toHaveAttribute('href', '/search');
     expect(within(banner).getByRole('link', { name: 'Request a quote' })).toHaveAttribute(
       'href',
-      '/contact',
+      '/drilling?x=1&panel=quote',
     );
+  });
 
-    await user.click(within(banner).getByRole('button', { name: 'Search' }));
-    await user.type(screen.getByRole('searchbox', { name: 'Search' }), 'testing');
-    const results = screen.getAllByRole('link', { name: /testing/i });
-    expect(results.map((link) => link.getAttribute('href'))).toEqual([
-      '/laboratory-testing',
-      '/petroleum-testing',
-    ]);
+  it('keeps only the top bar on the search page, as designed', async () => {
+    renderWithProviders(<Header />, { route: '/ar/search' });
+    const banner = await screen.findByRole('banner');
+
+    expect(within(banner).getByRole('link', { name: 'En' })).toHaveAttribute('href', '/search');
+    expect(within(banner).queryByRole('navigation')).toBeNull();
   });
 
   it('places the skip link before the header in tab order', async () => {

@@ -1,0 +1,277 @@
+{
+  "search": {
+    "placeholder": "ابحث...",
+    "submit": "بحث",
+    "clear": "مسح البحث",
+    "close": "إغلاق",
+    "voice": "البحث الصوتي",
+    "sortLabel": "ترتيب النتائج حسب",
+    "byRelevance": "الصلة",
+    "byDate": "التاريخ",
+    "countTemplate": "عدد النتائج: {count}",
+    "emptyTemplate": "لا توجد نتائج لـ «{query}»",
+    "emptyHint": "تحقق من الإملاء أو جرّب كلمة أعم، مثل «اختبارات» أو «حفر».",
+    "askChat": "اسأل ذكاء مختبرات الخليج",
+    "types": {
+      "page": "صفحة",
+      "service": "خدمة",
+      "news": "أخبار",
+      "award": "جوائز"
+    },
+    "watermark": "GULF LABS"
+  },
+  "quote": {
+    "titleLead": "اطلب",
+    "titleAccent": "عرض سعر",
+    "heading": "بياناتك",
+    "close": "إغلاق نموذج عرض السعر",
+    "image": {
+      "src": "/images/gl-quote-team-651.webp",
+      "srcSet": [
+        {
+          "src": "/images/gl-quote-team-651.webp",
+          "width": 651
+        },
+        {
+          "src": "/images/gl-quote-team-1302.webp",
+          "width": 1302
+        }
+      ],
+      "alt": "",
+      "width": 651,
+      "height": 903
+    },
+    "fields": {
+      "fullName": "الاسم الكامل",
+      "serviceLocation": "موقع الخدمة",
+      "mobileNumber": "رقم الجوال",
+      "email": "البريد الإلكتروني",
+      "serviceIndustry": "قطاع الخدمة",
+      "enquiryType": "نوع الاستفسار",
+      "comments": "ملاحظات"
+    },
+    "typeHere": "اكتب هنا",
+    "select": "اختر",
+    "serviceLocations": [
+      {
+        "id": "doha",
+        "label": "الدوحة"
+      },
+      {
+        "id": "al-rayyan",
+        "label": "الريان"
+      },
+      {
+        "id": "al-wakrah",
+        "label": "الوكرة"
+      },
+      {
+        "id": "al-khor",
+        "label": "الخور"
+      },
+      {
+        "id": "al-daayen",
+        "label": "الظعاين"
+      },
+      {
+        "id": "umm-salal",
+        "label": "أم صلال"
+      },
+      {
+        "id": "al-shamal",
+        "label": "الشمال"
+      },
+      {
+        "id": "al-shahaniya",
+        "label": "الشيحانية"
+      },
+      {
+        "id": "outside-qatar",
+        "label": "خارج قطر"
+      }
+    ],
+    "serviceIndustries": [
+      {
+        "id": "construction",
+        "label": "الإنشاءات"
+      },
+      {
+        "id": "infrastructure",
+        "label": "البنية التحتية"
+      },
+      {
+        "id": "oil-gas",
+        "label": "النفط والغاز"
+      },
+      {
+        "id": "commercial",
+        "label": "المشاريع التجارية"
+      },
+      {
+        "id": "environment",
+        "label": "البيئة"
+      },
+      {
+        "id": "food",
+        "label": "الأغذية"
+      },
+      {
+        "id": "other",
+        "label": "أخرى"
+      }
+    ],
+    "enquiryTypes": [
+      {
+        "id": "ground-investigation",
+        "label": "استقصاء التربة"
+      },
+      {
+        "id": "laboratory-testing",
+        "label": "الاختبارات المعملية"
+      },
+      {
+        "id": "drilling",
+        "label": "الحفر"
+      },
+      {
+        "id": "environmental-analyses",
+        "label": "التحاليل البيئية"
+      },
+      {
+        "id": "petroleum-testing",
+        "label": "اختبارات البترول"
+      },
+      {
+        "id": "food-analysis",
+        "label": "تحليل الأغذية"
+      },
+      {
+        "id": "other",
+        "label": "أخرى"
+      }
+    ],
+    "terms": "أوافق على الشروط والأحكام",
+    "privacyLead": "تلتزم المناعي بحماية",
+    "privacyLabel": "بيانات خصوصيتك",
+    "submit": "إرسال الاستفسار",
+    "sending": "جارٍ الإرسال…",
+    "cancel": "إلغاء",
+    "errors": {
+      "required": "هذا الحقل مطلوب.",
+      "email": "أدخل بريدًا إلكترونيًا صحيحًا.",
+      "phone": "أدخل رقم هاتف صحيحًا، مثل ‎+974 4407 6187.",
+      "terms": "يرجى الموافقة على الشروط للمتابعة."
+    },
+    "success": {
+      "title": "شكرًا لك",
+      "message": "لقد استلمنا استفسارك، وسيتواصل معك فريقنا قريبًا.",
+      "done": "إغلاق"
+    },
+    "failure": "تعذّر إرسال استفسارك. يرجى المحاولة مرة أخرى أو إرساله بالبريد الإلكتروني.",
+    "unavailable": "الإرسال عبر الموقع غير متاح بعد. بياناتك ما زالت هنا، ويمكنك إرسالها إلينا بالبريد الإلكتروني.",
+    "emailCta": "إرسال بالبريد الإلكتروني",
+    "emailSubject": "طلب عرض سعر من الموقع"
+  },
+  "chat": {
+    "title": "المحادثة",
+    "close": "إغلاق",
+    "toggleSidebar": "خيارات المحادثة",
+    "newConversation": "محادثة جديدة",
+    "domainsLabel": "مجالات المعرفة",
+    "domains": [
+      {
+        "id": "all",
+        "label": "جميع المجالات"
+      },
+      {
+        "id": "geotechnical",
+        "label": "الجيوتقنية"
+      },
+      {
+        "id": "calibration",
+        "label": "المعايرة"
+      },
+      {
+        "id": "environmental-chemical",
+        "label": "البيئة والكيمياء"
+      },
+      {
+        "id": "standards-iso",
+        "label": "المعايير وISO"
+      },
+      {
+        "id": "material-testing",
+        "label": "اختبار المواد"
+      }
+    ],
+    "suggestionsLabel": "جلسات فنية مقترحة",
+    "suggestions": [
+      {
+        "id": "s1",
+        "icon": "shield",
+        "title": "التحقق من نطاق ISO/IEC 17025",
+        "subtitle": "نطاقات IAS وبلديات دول الخليج"
+      },
+      {
+        "id": "s2",
+        "icon": "engineering",
+        "title": "التحقق من نطاق ISO/IEC 17025",
+        "subtitle": "نطاقات IAS وبلديات دول الخليج"
+      },
+      {
+        "id": "s3",
+        "icon": "stacks",
+        "title": "التحقق من نطاق ISO/IEC 17025",
+        "subtitle": "نطاقات IAS وبلديات دول الخليج"
+      },
+      {
+        "id": "s4",
+        "icon": "schedule",
+        "title": "المعايرة ومدة إصدار التقارير",
+        "subtitle": "نطاقات IAS وبلديات دول الخليج"
+      }
+    ],
+    "review": {
+      "title": "هل تحتاج إلى مراجعة مهندس خبير؟",
+      "text": "تواصل مباشرة مع مقدّري التكاليف الفنيين لدينا لطلب عرض سعر.",
+      "cta": "اطلب عرض سعر"
+    },
+    "watermark": "GULF",
+    "headingLead": "ذكاء مختبرات الخليج",
+    "headingAccent": "اسأل عن أي شيء",
+    "intro": [
+      {
+        "text": "إرشادات فنية فورية حول "
+      },
+      {
+        "text": "الاختبارات المعتمدة وفق ISO/IEC 17025",
+        "strong": true
+      },
+      {
+        "text": "، و"
+      },
+      {
+        "text": "معايير ASTM/BS",
+        "strong": true
+      },
+      {
+        "text": "، ومتطلبات تسليم العينات، وإسناد المعايرة، ومدة الإنجاز"
+      }
+    ],
+    "placeholder": "اسأل عن طرق اختبار ASTM/BS، أو أخذ عينات التربة من الآبار، أو مواصفات مكعبات الخرسانة، أو المعايرة، أو شهادات LIMS...",
+    "inputLabel": "سؤالك",
+    "voice": "الإدخال الصوتي",
+    "attach": "أرفق مواصفة عينة / معيارًا...",
+    "enhance": "تحسين المواصفة",
+    "send": "اسأل الذكاء",
+    "disclaimer": "يُنشأ المحتوى بمساعدة الذكاء الاصطناعي",
+    "log": "المحادثة",
+    "you": "أنت",
+    "assistant": "ذكاء مختبرات الخليج",
+    "typing": "ذكاء مختبرات الخليج يكتب الآن",
+    "failure": "تعذّر الحصول على إجابة. يرجى المحاولة مرة أخرى.",
+    "retry": "حاول مرة أخرى",
+    "unavailable": "مساعد المحادثة غير متصل بعد، لذلك لم يُرسل سؤالك. يمكن لفريقنا مساعدتك مباشرة:"
+  },
+  "comingSoon": "قريبًا"
+}

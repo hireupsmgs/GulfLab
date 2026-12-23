@@ -39,6 +39,16 @@ describe('useDocumentMeta with VITE_SITE_URL set', () => {
     expect(head('meta[property="og:url"]', 'content')).toBe('https://gulflabs.example/drilling');
   });
 
+  it('links every language version and names the language of the page', () => {
+    renderAt('/ar/drilling', { title: 'الحفر', description: 'حفر الآبار.' });
+
+    expect(head('link[rel="canonical"]', 'href')).toBe('https://gulflabs.example/ar/drilling');
+    expect(head('link[hreflang="en"]', 'href')).toBe('https://gulflabs.example/drilling');
+    expect(head('link[hreflang="ar"]', 'href')).toBe('https://gulflabs.example/ar/drilling');
+    expect(head('link[hreflang="x-default"]', 'href')).toBe('https://gulflabs.example/drilling');
+    expect(head('meta[property="og:locale"]', 'content')).toBe('ar_QA');
+  });
+
   it('updates existing tags in place instead of adding duplicates', () => {
     const canonical = Object.assign(document.createElement('link'), {
       rel: 'canonical',

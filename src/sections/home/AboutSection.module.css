@@ -9,6 +9,8 @@
 
 /* The design's photo (690×807 at 1920) with its own notch; the arc sits over that corner. */
 .media {
+  /* The photo's notch is always bottom-right (mirroring it would reverse the badges on it). */
+  direction: ltr;
   position: relative;
   inline-size: 100%;
   max-inline-size: 43.125rem;

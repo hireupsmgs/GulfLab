@@ -1,0 +1,53 @@
+@import './media.css';
+
+/*
+ * Opening and leaving the search page: the old page shrinks slightly and fades out while the new
+ * one grows to full size and fades in. These are pictures of the two pages drawn by the browser
+ * (View Transitions), so no element on either page moves or is restyled. Browsers without
+ * support, and visitors who prefer reduced motion, change pages at once.
+ */
+::view-transition-group(*),
+::view-transition-image-pair(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation: none;
+}
+
+@media (--motion-ok) {
+  :root[data-search-transition]::view-transition-image-pair(root) {
+    isolation: isolate;
+  }
+
+  /* Added together, the two fades always make a full page: no blank or dim moment in between. */
+  :root[data-search-transition]::view-transition-old(root),
+  :root[data-search-transition]::view-transition-new(root) {
+    mix-blend-mode: plus-lighter;
+  }
+
+  :root[data-search-transition]::view-transition-old(root) {
+    animation: page-leave var(--duration-page) var(--ease-page) both;
+  }
+
+  :root[data-search-transition]::view-transition-new(root) {
+    animation: page-enter var(--duration-page) var(--ease-page) both;
+  }
+}
+
+@keyframes page-leave {
+  to {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+
+/* Going back restores the scroll position at once instead of scrolling during the animation. */
+:root:active-view-transition {
+  scroll-behavior: auto;
+}

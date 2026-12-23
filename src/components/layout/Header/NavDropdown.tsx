@@ -107,7 +107,7 @@ export function NavDropdown({
       >
         {icon}
         {label}
-        <Icon name="expand-more" size="md" className={styles.chevron} />
+        <Icon name="expand-more" size="lg" className={styles.chevron} />
       </button>
       {feature ? (
         // tabIndex -1: a click on the panel's text keeps focus inside, so it stays open.

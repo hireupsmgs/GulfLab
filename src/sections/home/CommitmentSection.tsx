@@ -18,7 +18,6 @@ export interface CommitmentSectionProps {
 export function CommitmentSection({ commitment }: CommitmentSectionProps) {
   return (
     <section aria-labelledby="commitment-title" className={styles.section}>
-      <DecoLetter letter="L" from="#efe0b0" to="#6d6767" opacity={0.12} className={styles.letter} />
       <Container>
         <div className={styles.card} data-theme="dark">
           <ContentImage
@@ -26,6 +25,7 @@ export function CommitmentSection({ commitment }: CommitmentSectionProps) {
             sizes="(min-width: 64em) 80vw, 100vw"
             className={styles.photo}
           />
+          <DecoLetter letter="L" from="#a1b6ff" to="#f2d270" outlined className={styles.letter} />
           <div className={styles.text}>
             <SectionHeading
               id="commitment-title"

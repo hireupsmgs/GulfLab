@@ -24,7 +24,11 @@ describe('renderSitemapXml', () => {
   it('writes absolute, escaped URLs with a lastmod date', () => {
     const xml = renderSitemapXml('https://example.com', ['/', '/a&b'], '2026-12-02');
 
-    expect(xml).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
+    expect(xml).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"');
+    expect(xml).toContain('<loc>https://example.com/ar</loc>');
+    expect(xml).toContain(
+      '<xhtml:link rel="alternate" hreflang="ar" href="https://example.com/ar"/>',
+    );
     expect(xml).toContain('<loc>https://example.com/</loc>');
     expect(xml).toContain('<loc>https://example.com/a&amp;b</loc>');
     expect(xml).toContain('<lastmod>2026-12-02</lastmod>');

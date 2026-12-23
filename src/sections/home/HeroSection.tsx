@@ -43,9 +43,6 @@ export function HeroSection({ hero }: HeroSectionProps) {
           <Icon name="arrow-forward" size="md" className={styles.ctaArrow} />
         </SmartLink>
       </Container>
-      <span className={styles.glow} aria-hidden="true">
-        <img src="/images/gl-hero-glow-120.webp" alt="" width={120} height={120} decoding="async" />
-      </span>
     </section>
   );
 }

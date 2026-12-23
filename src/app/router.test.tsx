@@ -110,3 +110,42 @@ describe('app routes', () => {
     }
   });
 });
+
+/** The top bar's language link (the site menu holds a second one, later in the page). */
+function topBarLink(name: string): HTMLElement {
+  const [link] = screen.getAllByRole('link', { name });
+  if (!link) throw new Error(`No "${name}" link`);
+  return link;
+}
+
+describe('languages', () => {
+  it('serves Arabic pages right to left, with Arabic links', async () => {
+    renderApp('/ar/drilling');
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'الحفر' }, LAZY)).toBeVisible();
+    expect(document.documentElement).toHaveAttribute('lang', 'ar');
+    expect(document.documentElement).toHaveAttribute('dir', 'rtl');
+    expect(screen.getByRole('link', { name: 'العودة إلى الرئيسية' })).toHaveAttribute(
+      'href',
+      '/ar',
+    );
+    await waitFor(() => {
+      expect(document.title).toBe('الحفر | مختبرات الخليج');
+    });
+  });
+
+  it('switches the whole page in place and back, staying on the same page', async () => {
+    const router = renderApp('/drilling');
+    await screen.findByRole('heading', { level: 1, name: 'Drilling' }, LAZY);
+
+    await userEvent.click(topBarLink('عربي'));
+    await screen.findByRole('heading', { level: 1, name: 'الحفر' }, LAZY);
+    expect(router.state.location.pathname).toBe('/ar/drilling');
+    expect(window.localStorage.getItem('gulf-labs-locale')).toBe('ar');
+
+    await userEvent.click(topBarLink('En'));
+    await screen.findByRole('heading', { level: 1, name: 'Drilling' }, LAZY);
+    expect(router.state.location.pathname).toBe('/drilling');
+    expect(document.documentElement).toHaveAttribute('dir', 'ltr');
+  });
+});

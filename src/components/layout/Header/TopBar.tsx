@@ -56,7 +56,10 @@ export function TopBar({ topBar, language }: TopBarProps) {
               <>
                 <ContactIcon type={item.type} />
                 <VisuallyHidden>{item.label}: </VisuallyHidden>
-                <span className={styles.value}>{item.value}</span>
+                {/* Phone numbers read left to right in every language. */}
+                <span className={styles.value} dir="ltr">
+                  {item.value}
+                </span>
               </>
             );
             return (

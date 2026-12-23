@@ -1,7 +1,9 @@
 import type { AnchorHTMLAttributes, ReactNode } from 'react';
 import { Link, NavLink } from 'react-router';
 import { VisuallyHidden } from '@/components/common/VisuallyHidden/VisuallyHidden';
+import { localizePath } from '@/config/localePath';
 import { useContent } from '@/hooks/useContent';
+import { useLocale } from '@/i18n/LocaleContext';
 import { isExternalHref } from '@/utils/links';
 
 export interface SmartLinkProps extends Omit<
@@ -12,29 +14,50 @@ export interface SmartLinkProps extends Omit<
   children: ReactNode;
   /** Navigation link: marks the current page with aria-current="page". */
   nav?: boolean;
+  /** Router state for the new history entry (site paths only). */
+  state?: unknown;
+  /** Animate the page change (site paths only; see src/styles/motion.css). */
+  viewTransition?: boolean;
 }
 
 const isSitePath = (href: string) => href.startsWith('/');
 
 /**
  * The one link component for content links:
- * - site paths → client-side router links (no page reload); `nav` adds aria-current
+ * - site paths → client-side router links (no page reload) to the page in the current
+ *   language; `nav` adds aria-current
  * - external https → new tab, rel="noopener noreferrer", announced to screen readers
  * - #anchors, tel:, mailto: → plain links
  */
-export function SmartLink({ href, children, nav = false, ...rest }: SmartLinkProps) {
+export function SmartLink({
+  href,
+  children,
+  nav = false,
+  state,
+  viewTransition,
+  ...rest
+}: SmartLinkProps) {
   const a11y = useContent('common.a11y');
+  const locale = useLocale();
 
   if (isSitePath(href)) {
+    const to = localizePath(href, locale);
+    /*
+     * React Router suggests React's <ViewTransition> instead of this option. That animates page
+     * elements (a long page would shrink towards its middle, far off screen) and also runs on
+     * background updates; this one animates just the visible window, only when asked.
+     */
+    /* eslint-disable @typescript-eslint/no-deprecated */
     return nav ? (
-      <NavLink to={href} end {...rest}>
+      <NavLink to={to} state={state} viewTransition={viewTransition} end {...rest}>
         {children}
       </NavLink>
     ) : (
-      <Link to={href} {...rest}>
+      <Link to={to} state={state} viewTransition={viewTransition} {...rest}>
         {children}
       </Link>
     );
+    /* eslint-enable @typescript-eslint/no-deprecated */
   }
 
   if (!isExternalHref(href)) {

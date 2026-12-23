@@ -36,6 +36,21 @@ describe('buildContentSecurityPolicy', () => {
     expect(csp['default-src']).toEqual(["'self'"]);
   });
 
+  it('lets the site send the quote form and chat questions to their own origins only', () => {
+    const csp = parseCsp(
+      buildContentSecurityPolicy({
+        connectUrls: ['https://forms.example.com/quote', undefined, 'https://chat.example.com/ask'],
+      }),
+    );
+
+    expect(csp['connect-src']).toEqual([
+      "'self'",
+      'https://forms.example.com',
+      'https://chat.example.com',
+    ]);
+    expect(csp['img-src']).not.toContain('https://forms.example.com');
+  });
+
   it('adds the API origin to connect-src and img-src (origin only, not the path)', () => {
     const withApi = parseCsp(
       buildContentSecurityPolicy({ apiBaseUrl: 'https://cms.example.com/api/v1/' }),

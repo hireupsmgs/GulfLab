@@ -8,6 +8,9 @@ import type { Plugin } from 'vite';
  *   GET /__mock-api/content/<locale>/<namespace>
  * Point the app at it with VITE_API_BASE_URL=http://localhost:<port>/__mock-api.
  *
+ * It also accepts the quote form and the chat (docs/FORMS_AND_CHAT_API.md), nothing is stored:
+ *   POST /__mock-api/quote   POST /__mock-api/chat
+ *
  * Switch behaviour to test failure handling (then reload the page):
  *   GET /__mock-api/__scenario/<normal|slow|timeout|fail-503|invalid>
  */
@@ -24,6 +27,8 @@ type Scenario = keyof typeof SCENARIOS;
 
 const CONTENT_PATH = /^\/content\/([a-z]{2})\/([a-z]+)$/; // strict: no path traversal possible
 const SCENARIO_PATH = /^\/__scenario\/([\w-]+)$/;
+/** Long enough to see the "sending" and "typing" states. */
+const POST_DELAY_MS = 1_200;
 const HTTP_OK = 200;
 const HTTP_BAD_REQUEST = 400;
 const HTTP_NOT_FOUND = 404;
@@ -54,6 +59,20 @@ export function devMockContentApi(contentDir: string): Plugin {
           } else {
             send(HTTP_BAD_REQUEST, '{"error":"unknown scenario"}');
           }
+          return;
+        }
+
+        if (req.method === 'POST' && (pathname === '/quote' || pathname === '/chat')) {
+          const { delayMs, ...outcome }: { delayMs: number; status?: number; body?: string } =
+            SCENARIOS[scenario];
+          req.resume();
+          setTimeout(() => {
+            const answer =
+              pathname === '/quote'
+                ? '{"ok":true}'
+                : '{"reply":"[Development mock] Your question arrived.","conversationId":"mock-1"}';
+            send(outcome.status ?? HTTP_OK, outcome.body ?? answer);
+          }, delayMs + POST_DELAY_MS);
           return;
         }
 

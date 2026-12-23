@@ -16,7 +16,7 @@ function toGraphemes(text: string): string[] {
 /** Huge faint brand word spread across the footer. Decorative: hidden from assistive tech. */
 export function Watermark({ text, className }: WatermarkProps) {
   return (
-    <div aria-hidden="true" className={cx(styles.watermark, className)}>
+    <div aria-hidden="true" dir="ltr" className={cx(styles.watermark, className)}>
       {toGraphemes(text).map((letter, index) => (
         // Letters never reorder, so position is a stable key.
         <span key={`${String(index)}-${letter}`}>{letter}</span>

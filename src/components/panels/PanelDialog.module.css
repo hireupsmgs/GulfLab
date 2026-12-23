@@ -1,0 +1,82 @@
+@import '../../styles/media.css';
+
+.dialog {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: none;
+  color: var(--gl-ink);
+}
+
+.dialog::backdrop {
+  background: none;
+}
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  padding-block-start: var(--safe-top);
+}
+
+.layout > :first-child {
+  flex: none;
+}
+
+/* The design dissolves between the page and the panel. */
+@media (--motion-ok) {
+  .dialog[open] {
+    transition: opacity var(--duration-base) var(--ease-standard);
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+}
+
+/*
+ * The chat: 97% → 100% from the middle of the chat button, with a fade, and the same in reverse.
+ * "allow-discrete" keeps the dialog on screen until the closing animation has finished.
+ */
+@media (--motion-ok) {
+  .expand {
+    --button-middle: calc(var(--floating-chat-edge) + var(--floating-chat-size) / 2);
+
+    /* While closing it is no longer modal: hold it in place, and let clicks reach the page. */
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-dialog);
+    transform-origin: calc(100% - var(--button-middle)) calc(100% - var(--button-middle));
+    opacity: 0;
+    scale: 0.97;
+    pointer-events: none;
+    transition-property: opacity, scale, display, overlay;
+    transition-duration: var(--duration-page);
+    transition-timing-function: var(--ease-page);
+    transition-behavior: allow-discrete;
+  }
+
+  :global([dir='rtl']) .expand {
+    transform-origin: var(--button-middle) calc(100% - var(--button-middle));
+  }
+
+  .expand[open] {
+    opacity: 1;
+    scale: none;
+    pointer-events: auto;
+    transition-property: opacity, scale, display, overlay;
+    transition-duration: var(--duration-page);
+    transition-timing-function: var(--ease-page);
+    transition-behavior: allow-discrete;
+
+    @starting-style {
+      opacity: 0;
+      scale: 0.97;
+    }
+  }
+}

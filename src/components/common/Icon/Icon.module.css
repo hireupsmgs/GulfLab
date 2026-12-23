@@ -26,6 +26,11 @@
 
 /* Directional icons mirror in right-to-left layouts (Arabic). */
 :global([dir='rtl'])
-  .icon:is([data-icon='arrow-forward'], [data-icon='arrow-outward'], [data-icon='chevron-right']) {
+  .icon:is(
+    [data-icon='arrow-forward'],
+    [data-icon='arrow-outward'],
+    [data-icon='chevron-right'],
+    [data-icon='panel-close']
+  ) {
   transform: scaleX(-1);
 }

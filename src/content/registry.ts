@@ -1,9 +1,11 @@
 import { mapCommonContent } from './mappers/common';
 import { mapHomeContent } from './mappers/home';
 import { mapPagesContent } from './mappers/pages';
+import { mapToolsContent } from './mappers/tools';
 import { commonContentSchema } from './schemas/common';
 import { homeContentSchema } from './schemas/home';
 import { pagesContentSchema } from './schemas/pages';
+import { toolsContentSchema } from './schemas/tools';
 
 /**
  * One entry per content namespace (one JSON file per locale, one API endpoint later).
@@ -13,6 +15,8 @@ export const CONTENT_REGISTRY = {
   common: { schema: commonContentSchema, map: mapCommonContent },
   pages: { schema: pagesContentSchema, map: mapPagesContent },
   home: { schema: homeContentSchema, map: mapHomeContent },
+  /** Search page, quote form and chat. */
+  tools: { schema: toolsContentSchema, map: mapToolsContent },
 } as const;
 
 export type ContentNamespace = keyof typeof CONTENT_REGISTRY;

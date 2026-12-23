@@ -7,6 +7,8 @@
 export interface SecurityHeaderOptions {
   /** VITE_API_BASE_URL: its origin is allowed for fetch (connect-src) and images (img-src). */
   apiBaseUrl?: string;
+  /** Other URLs the site sends requests to (quote and chat APIs): added to connect-src only. */
+  connectUrls?: (string | undefined)[];
   /** Extra image hosts, e.g. a CMS CDN, as full origins ("https://cdn.example.com"). */
   imageOrigins?: string[];
   /**
@@ -33,7 +35,7 @@ export function originOf(url: string | undefined): string | undefined {
  * inline style *attributes* (React sets a few, e.g. image aspect ratios; they can't run script).
  */
 export function buildContentSecurityPolicy(options: SecurityHeaderOptions = {}): string {
-  const { imageOrigins = [], https = true } = options;
+  const { imageOrigins = [], connectUrls = [], https = true } = options;
   const apiOrigin = originOf(options.apiBaseUrl);
   const extra = (origin: string | undefined) => (origin ? [origin] : []);
 
@@ -44,7 +46,11 @@ export function buildContentSecurityPolicy(options: SecurityHeaderOptions = {}):
     'style-src-attr': ["'unsafe-inline'"],
     'img-src': ["'self'", 'data:', ...extra(apiOrigin), ...imageOrigins],
     'font-src': ["'self'"],
-    'connect-src': ["'self'", ...extra(apiOrigin)],
+    'connect-src': [
+      "'self'",
+      ...extra(apiOrigin),
+      ...connectUrls.flatMap((url) => extra(originOf(url))),
+    ],
     'manifest-src': ["'self'"],
     'frame-ancestors': ["'none'"],
     'base-uri': ["'self'"],

@@ -8,6 +8,8 @@ describe('parseEnv', () => {
 
     expect(env).toEqual({
       apiBaseUrl: undefined,
+      quoteApiUrl: undefined,
+      chatApiUrl: undefined,
       apiTimeoutMs: API_TIMEOUT_MS.DEFAULT,
       defaultLocale: DEFAULT_LOCALE,
       siteUrl: undefined,

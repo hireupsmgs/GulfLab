@@ -9,6 +9,21 @@
   background-position: center;
   background-size: cover;
   color: var(--gl-on-dark-link);
+
+  /* The footer (bottom bar included) is wider than the page content: x=98→1820 at 1920. */
+  --content-max: 107.5rem;
+  --gutter: clamp(1rem, 5.1vw, 6.125rem);
+  /* Height of one link/contact row: a full 44px target on touch screens. */
+  --footer-row: var(--touch-target);
+  --footer-title-gap: var(--space-2xs);
+}
+
+/* With a mouse the rows use the design's 36px line (never below the 24px WCAG minimum). */
+@media (--hover) {
+  .footer {
+    --footer-row: max(28px, 2.25rem);
+    --footer-title-gap: 1.4375rem;
+  }
 }
 
 @media (--bp-md) {
@@ -32,36 +47,34 @@
     'contact contact'
     'social social'
     'parent parent';
-  gap: var(--space-xl) var(--space-lg);
-  /* The footer is wider than the page content: x=98→1820 at 1920. */
-  --content-max: 107.5rem;
-  --gutter: clamp(1rem, 5.1vw, 6.125rem);
-
-  padding-block: calc(var(--space-2xl) + clamp(1.5rem, 0.75rem + 3.2vw, 5.375rem)) var(--space-lg);
+  gap: var(--space-lg);
+  /* The second part is the home page card that hangs over the footer (CtaSection). */
+  padding-block: calc(var(--space-xl) + clamp(1.5rem, 0.75rem + 3.2vw, 5.375rem)) 1.125rem;
 }
 
 @media (--bp-sm) {
   .main {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr) auto;
     grid-template-areas:
       'brand brand top'
-      'links links links'
-      'location contact contact'
-      'social social social'
+      'links location location'
+      'links contact contact'
+      'social contact contact'
       'parent parent parent';
   }
 }
 
 @media (--bp-lg) {
   .main {
-    /* Proportions measured from the Figma frame: brand 26 / links 38 / contact 36. */
-    grid-template-columns: minmax(0, 26fr) minmax(0, 38fr) minmax(0, 36fr) auto;
+    /* Figma column starts at 1920: brand 98, links 535, contact 1160, end 1820. */
+    grid-template-columns: minmax(0, 437fr) minmax(0, 625fr) minmax(0, 572fr) auto;
     grid-template-areas:
       'brand links location top'
       'brand links contact contact'
-      'social . contact contact'
+      'social links contact contact'
       'parent parent parent parent';
-    row-gap: var(--space-lg);
+    /* Spacing between the blocks is set per block below, as measured in the design. */
+    gap: 0;
   }
 }
 
@@ -72,6 +85,13 @@
 .top {
   grid-area: top;
   align-self: start;
+}
+
+/* Figma: the button block ends 64px from the page edge, 36px outside the footer's columns. */
+@media (--bp-lg) {
+  .top {
+    margin-inline-end: -2.25rem;
+  }
 }
 
 .brand {
@@ -97,8 +117,7 @@
 
 .parent {
   grid-area: parent;
-  padding-block-start: var(--space-md);
-  border-block-start: 1px solid rgb(255 255 255 / 40%);
+  padding-block-start: var(--space-sm);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -106,8 +125,19 @@
 }
 
 @media (--bp-lg) {
+  .contact {
+    margin-block-start: 3.8125rem;
+  }
+
+  .social {
+    margin-block-start: 0.5rem;
+  }
+
   .parent {
     justify-content: center;
+    column-gap: 1.125rem;
+    margin-block-start: 1.375rem;
+    padding-block-start: 1.875rem;
   }
 }
 
@@ -122,7 +152,7 @@
 }
 
 .title {
-  margin-block-end: var(--space-md);
+  margin-block-end: var(--footer-title-gap);
 }
 
 /* Sits behind the lower rows, spanning the full content width. */
@@ -131,6 +161,12 @@
   inset-inline: max(var(--gutter), var(--safe-left)) max(var(--gutter), var(--safe-right));
   inset-block-end: var(--space-2xl);
   z-index: -1;
+}
+
+@media (--bp-lg) {
+  .watermark {
+    inset-block-end: 2rem;
+  }
 }
 
 .skeleton {

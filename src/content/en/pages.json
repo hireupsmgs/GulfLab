@@ -61,6 +61,11 @@
       "description": "Food analysis services in Qatar by Gulf Laboratories Co. WLL.",
       "heading": "Food analysis"
     },
+    "search": {
+      "title": "Search",
+      "description": "Search the Gulf Laboratories website for services, news and company information.",
+      "heading": "Search"
+    },
     "notFound": {
       "title": "Page not found",
       "description": "The page you are looking for doesn’t exist or has moved.",
@@ -70,8 +75,14 @@
   "placeholder": {
     "message": "We’re preparing this page. In the meantime, our team is happy to help with any enquiry.",
     "links": [
-      { "label": "Back to home", "href": "/" },
-      { "label": "Contact us", "href": "/contact" }
+      {
+        "label": "Back to home",
+        "href": "/"
+      },
+      {
+        "label": "Contact us",
+        "href": "/contact"
+      }
     ]
   }
 }

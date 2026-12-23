@@ -4,7 +4,7 @@
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-xs);
+  gap: 0.875rem;
   min-inline-size: var(--touch-target);
   color: #e2ecff;
   font-size: var(--fs-text-sm);
@@ -13,12 +13,42 @@
   text-transform: capitalize;
 }
 
+/*
+ * Floating copy: centred over the chat emblem, 16px above it. The padding makes the touch area
+ * larger than the square.
+ */
+.floating {
+  --size: max(32px, 2.625rem);
+  --hit: 6px;
+
+  position: fixed;
+  inset-inline-end: calc(
+    var(--floating-chat-edge) + var(--safe-right) + (var(--floating-chat-size) - var(--size)) / 2 -
+      var(--hit)
+  );
+  inset-block-end: calc(
+    var(--floating-chat-edge) + var(--safe-bottom) + var(--floating-chat-size) + 1rem - var(--hit)
+  );
+  z-index: var(--z-floating);
+  padding: var(--hit);
+}
+
+@media (--motion-ok) {
+  .floating {
+    transition: opacity var(--duration-base) var(--ease-standard);
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+}
+
+/* 42×42, square corners, 20px chevron. */
 .square {
   display: grid;
   place-items: center;
-  inline-size: var(--touch-target);
-  block-size: var(--touch-target);
-  border-radius: var(--gl-radius);
+  inline-size: max(32px, 2.625rem);
+  aspect-ratio: 1;
   background-color: var(--color-brand-accent);
   color: var(--gl-ink);
   box-shadow: 0 2px 3px rgb(74 58 255 / 10%);
@@ -30,7 +60,7 @@
 }
 
 @media (--hover) {
-  .link:hover .square {
+  :is(.link, .floating):hover .square {
     translate: 0 calc(-1 * var(--space-3xs));
   }
 }

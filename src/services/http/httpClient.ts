@@ -58,6 +58,59 @@ function wait(ms: number, signal: AbortSignal): Promise<void> {
   });
 }
 
+export interface PostJsonOptions {
+  timeoutMs: number;
+  signal?: AbortSignal;
+  /** Injectable for tests. */
+  fetchImpl?: typeof fetch;
+}
+
+/**
+ * POST a JSON body once. Never retried: a lost answer may still have been processed, and a retry
+ * would send it twice. Sends no cookies. Resolves to the JSON answer, or null if the server
+ * accepted the request without sending JSON (e.g. 204).
+ */
+export async function postJson(
+  url: string,
+  body: unknown,
+  { timeoutMs, signal, fetchImpl = fetch }: PostJsonOptions,
+): Promise<unknown> {
+  signal?.throwIfAborted();
+  const budget = new AbortController();
+  const timer = setTimeout(() => {
+    budget.abort(new TimeoutError());
+  }, timeoutMs);
+  const onCallerAbort = () => {
+    budget.abort(signal?.reason);
+  };
+  signal?.addEventListener('abort', onCallerAbort, { once: true });
+
+  try {
+    const response = await fetchImpl(url, {
+      method: 'POST',
+      signal: budget.signal,
+      credentials: 'omit',
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    if (!response.ok) throw new HttpError(response.status);
+    if (!(response.headers.get('Content-Type') ?? '').includes('json')) return null;
+    const text = await response.text();
+    try {
+      return JSON.parse(text) as unknown;
+    } catch {
+      throw new InvalidResponseError('Malformed JSON response');
+    }
+  } catch (error) {
+    if (budget.signal.aborted) throw budget.signal.reason as Error;
+    if (error instanceof HttpError || error instanceof InvalidResponseError) throw error;
+    throw new NetworkError();
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener('abort', onCallerAbort);
+  }
+}
+
 /**
  * GET a JSON document with a total time budget, retries for transient failures (network,
  * timeout, 408/429/5xx) and immediate failure for everything else. Sends no cookies or

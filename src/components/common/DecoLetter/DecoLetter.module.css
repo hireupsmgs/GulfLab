@@ -5,12 +5,26 @@
   font-weight: 900;
   line-height: 0.75;
   text-transform: uppercase;
-  background: linear-gradient(180deg, var(--deco-from), var(--deco-to));
+  background: linear-gradient(
+    180deg,
+    var(--deco-from) var(--deco-from-stop, 0%),
+    var(--deco-to) var(--deco-to-stop, 100%)
+  );
   background-clip: text;
   color: transparent;
   opacity: var(--deco-opacity);
   pointer-events: none;
   user-select: none;
+}
+
+/* The design's gradient starts above the letter and is fully at its end colour by 76%. */
+.outlined {
+  --deco-from-stop: -25%;
+  --deco-to-stop: 76%;
+
+  /* Outside the glyph; a text stroke would also draw the font's overlapping inner contours. */
+  filter: drop-shadow(2px 0 #fff) drop-shadow(-2px 0 #fff) drop-shadow(0 2px #fff)
+    drop-shadow(0 -2px #fff);
 }
 
 @media (forced-colors: active) {

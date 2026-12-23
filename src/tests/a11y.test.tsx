@@ -56,6 +56,34 @@ describe('accessibility (axe-core)', { timeout: 15_000 }, () => {
     await expectNoAxeViolations();
   });
 
+  it('search page has no violations, with results and with none', async () => {
+    renderRoute('/search?q=testing');
+    await screen.findByRole('link', { name: /Laboratory testing Laboratory/ }, LAZY);
+    await expectNoAxeViolations();
+
+    await userEvent.type(screen.getByRole('searchbox'), 'zzz');
+    await screen.findByRole('heading', { name: /No results/ });
+    await expectNoAxeViolations();
+  });
+
+  it('quote form has no violations, with its errors shown', async () => {
+    renderRoute('/ar/drilling?panel=quote');
+    await userEvent.click(await screen.findByRole('button', { name: 'إرسال الاستفسار' }, LAZY));
+
+    await expectNoAxeViolations();
+  });
+
+  it('chat has no violations, with a question asked', async () => {
+    renderRoute('/drilling?panel=chat');
+    await userEvent.type(
+      await screen.findByRole('textbox', { name: 'Your question' }, LAZY),
+      'Hello{Enter}',
+    );
+    await screen.findByText(/isn’t connected yet/);
+
+    await expectNoAxeViolations();
+  });
+
   it('site menu stays clean when open', async () => {
     renderRoute('/drilling');
     // Wait for the page itself: until it loads, the banner belongs to the loading fallback,

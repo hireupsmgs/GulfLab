@@ -4,8 +4,10 @@
 .topBar {
   block-size: var(--topbar-height);
   background-color: var(--gl-surface-topbar);
+  /* Covers the sub-pixel gap above the glass bar when this height isn't a whole pixel. */
+  box-shadow: 0 1px 0 var(--gl-surface-topbar);
   color: var(--color-text-on-dark);
-  font-size: var(--fs-ui);
+  font-size: max(12px, 0.875rem); /* 14px at 1920, never below 12px */
   pointer-events: auto; /* the header around it ignores the pointer */
 }
 
@@ -119,6 +121,17 @@ a.item:hover .value,
 
   .language {
     margin-inline-start: var(--space-lg);
+  }
+}
+
+/* Small phones: tighter gaps so the language box stays inside the page margin. */
+@media (width < 24em) {
+  .inner {
+    gap: var(--space-3xs);
+  }
+
+  .contact + .contact::before {
+    margin-inline: var(--space-2xs);
   }
 }
 

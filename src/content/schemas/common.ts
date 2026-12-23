@@ -20,6 +20,8 @@ const a11ySchema = z.object({
   openMenu: nonEmptyText,
   closeMenu: nonEmptyText,
   opensInNewTab: nonEmptyText,
+  /** Name of the floating chat button. */
+  openChat: nonEmptyText,
   /** Template: {value} and {max} are filled in, e.g. "Rated {value} out of {max}". */
   ratingLabel: nonEmptyText.refine((value) => value.includes('{value}'), {
     error: 'must contain {value}',
@@ -75,19 +77,13 @@ const headerSchema = z.object({
   primary: z.array(headerNavItemSchema).min(1),
   /** "Log in" dropdown. */
   login: z.object({ label: nonEmptyText, items: z.array(linkSchema).min(1) }),
-  search: z.object({
-    label: nonEmptyText,
-    placeholder: nonEmptyText,
-    /** Shown when nothing matches; {query} is replaced with what the visitor typed. */
-    empty: nonEmptyText.refine((value) => value.includes('{query}'), {
-      error: 'must contain {query}',
-    }),
-    close: nonEmptyText,
-  }),
-  quote: linkSchema,
+  /** Accessible name of the button that opens the search page. */
+  search: z.object({ label: nonEmptyText }),
+  /** Opens the quote form (content/<locale>/tools.json). */
+  quote: z.object({ label: nonEmptyText }),
   /** Customer Login and the company profile download, listed in the site menu. */
   actions: z.object({ login: linkSchema, download: linkSchema }),
-  /** Every page, for the site menu (below 1280px) and site search. */
+  /** Every page, for the site menu (below 1280px). */
   nav: z.array(linkSchema).min(1),
   language: z.object({
     label: nonEmptyText,

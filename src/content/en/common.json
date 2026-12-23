@@ -12,6 +12,7 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "opensInNewTab": "opens in a new tab",
+    "openChat": "Open Gulf Labs chat",
     "ratingLabel": "Rated {value} out of {max}",
     "carouselPagination": "Choose page",
     "carouselPage": "Go to page {page} of {total}"
@@ -103,14 +104,10 @@
       ]
     },
     "search": {
-      "label": "Search",
-      "placeholder": "Search the site",
-      "empty": "No pages match “{query}”.",
-      "close": "Close search"
+      "label": "Search"
     },
     "quote": {
-      "label": "Request a quote",
-      "href": "/contact"
+      "label": "Request a quote"
     },
     "actions": {
       "login": {
@@ -184,7 +181,7 @@
         {
           "locale": "ar",
           "label": "عربي",
-          "available": false
+          "available": true
         }
       ]
     }

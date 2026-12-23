@@ -46,7 +46,11 @@ function preloadPrimaryFont(): Plugin {
 }
 
 export default defineConfig(({ mode }) => {
-  const { VITE_API_BASE_URL, VITE_SITE_URL } = loadEnv(mode, process.cwd(), 'VITE_');
+  const { VITE_API_BASE_URL, VITE_QUOTE_API_URL, VITE_CHAT_API_URL, VITE_SITE_URL } = loadEnv(
+    mode,
+    process.cwd(),
+    'VITE_',
+  );
   return {
     plugins: [
       react(),
@@ -64,7 +68,11 @@ export default defineConfig(({ mode }) => {
     // `npm run preview` serves the production build with the real security headers (minus
     // HTTPS-only ones), so CSP problems show up locally before deployment.
     preview: {
-      headers: buildSecurityHeaders({ apiBaseUrl: VITE_API_BASE_URL, https: false }),
+      headers: buildSecurityHeaders({
+        apiBaseUrl: VITE_API_BASE_URL,
+        connectUrls: [VITE_QUOTE_API_URL, VITE_CHAT_API_URL],
+        https: false,
+      }),
     },
     resolve: {
       alias: {

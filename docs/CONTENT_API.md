@@ -11,10 +11,10 @@ automatic fallback. This document is the contract for whoever builds that API or
 GET {VITE_API_BASE_URL}/content/{locale}/{namespace}
 ```
 
-| Parameter   | Values today              | Notes                                   |
-| ----------- | ------------------------- | --------------------------------------- |
-| `locale`    | `en`, `ar`                | Arabic is not live yet (falls back).    |
-| `namespace` | `common`, `pages`, `home` | One request per namespace, not per page |
+| Parameter   | Values today                       | Notes                                   |
+| ----------- | ---------------------------------- | --------------------------------------- |
+| `locale`    | `en`, `ar`                         | Same fields in both; only text differs. |
+| `namespace` | `common`, `pages`, `home`, `tools` | One request per namespace, not per page |
 
 Example: `GET https://cms.example.com/api/v1/content/en/home`
 
@@ -44,9 +44,8 @@ Key rules the site enforces on every response (invalid responses are discarded):
 | API response                         | Site behaviour                                                                 |
 | ------------------------------------ | ------------------------------------------------------------------------------ |
 | `200` with valid JSON                | Uses the API content                                                           |
-| `404` for a non-default locale       | Requests the same namespace in `en` from the API                               |
 | `408`, `429`, `5xx`, network failure | Retries twice with backoff (honours `Retry-After`)                             |
-| Any other `4xx`                      | No retry; uses bundled content                                                 |
+| `404` or any other `4xx`             | No retry; uses the bundled content of the same language                        |
 | Invalid / unsafe JSON                | Discarded; uses bundled content                                                |
 | No answer within the time budget     | Uses bundled content (`VITE_API_TIMEOUT_MS`, default 8 s, covers all attempts) |
 

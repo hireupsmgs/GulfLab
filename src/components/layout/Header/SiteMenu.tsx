@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
 import { Icon } from '@/components/common/Icon/Icon';
+import { PanelLink } from '@/components/common/PanelLink/PanelLink';
 import { SmartLink } from '@/components/common/SmartLink/SmartLink';
 import { VisuallyHidden } from '@/components/common/VisuallyHidden/VisuallyHidden';
 import type { CommonContent, LinkContent } from '@/types/content';
@@ -11,6 +12,8 @@ import styles from './SiteMenu.module.css';
 
 export interface SiteMenuProps {
   nav: LinkContent[];
+  /** Shows "Request a quote" in the menu: the bar has no room for it on phones. */
+  quoteLabel?: string;
   /** Customer Login and download: shown in the menu because the bar hides them below 1280px. */
   actions?: CommonContent['header']['actions'];
   language: CommonContent['header']['language'];
@@ -24,7 +27,7 @@ export interface SiteMenuProps {
  * inert and closes on Esc. Also closes on backdrop click and link selection; focus returns
  * to the trigger.
  */
-export function SiteMenu({ nav, actions, language, labels, className }: SiteMenuProps) {
+export function SiteMenu({ nav, quoteLabel, actions, language, labels, className }: SiteMenuProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -94,6 +97,12 @@ export function SiteMenu({ nav, actions, language, labels, className }: SiteMenu
               ))}
             </ul>
           </nav>
+          {quoteLabel && (
+            <PanelLink panel="quote" className={styles.quote} onClick={close}>
+              {quoteLabel}
+              <Icon name="arrow-forward" size="lg" />
+            </PanelLink>
+          )}
           {actions && (
             <div className={styles.actions}>
               <LoginLink link={actions.login} variant="menu" onClick={close} />

@@ -1,7 +1,8 @@
 import { Carousel } from '@/components/common/Carousel/Carousel';
 import { VisuallyHidden } from '@/components/common/VisuallyHidden/VisuallyHidden';
 import { Container } from '@/components/layout/Container/Container';
-import { env } from '@/config/env';
+import { LOCALE_FORMAT } from '@/config/constants';
+import { useLocale } from '@/i18n/LocaleContext';
 import type { CommonContent, HomeContent } from '@/types/content';
 import { fillTemplate } from '@/utils/fillTemplate';
 import { formatDate } from '@/utils/formatDate';
@@ -18,6 +19,7 @@ export interface NewsSectionProps {
  * visually hidden <h2> keeps the page's heading outline intact for screen-reader users.
  */
 export function NewsSection({ news, a11y }: NewsSectionProps) {
+  const dateLocale = LOCALE_FORMAT[useLocale()];
   return (
     <Container className={styles.news}>
       <VisuallyHidden as="h2">{news.label}</VisuallyHidden>
@@ -33,7 +35,7 @@ export function NewsSection({ news, a11y }: NewsSectionProps) {
               tag={news.tag}
               title={item.title}
               meta={fillTemplate(news.metaTemplate, {
-                date: formatDate(item.date, env.defaultLocale),
+                date: formatDate(item.date, dateLocale),
                 source: item.source,
               })}
               href={item.href}

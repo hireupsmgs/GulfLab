@@ -39,7 +39,7 @@
 
 @media (--hover) {
   .link:hover .circle {
-    translate: 3px 0;
+    translate: calc(3px * var(--inline-direction)) 0;
   }
 
   .link:hover .label {

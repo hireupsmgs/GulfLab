@@ -1,0 +1,277 @@
+{
+  "search": {
+    "placeholder": "Search...",
+    "submit": "Search",
+    "clear": "Clear search",
+    "close": "Close",
+    "voice": "Voice search",
+    "sortLabel": "Sort results by",
+    "byRelevance": "Relevance",
+    "byDate": "Date",
+    "countTemplate": "Results: {count}",
+    "emptyTemplate": "No results for “{query}”",
+    "emptyHint": "Check the spelling or try a more general word, such as “testing” or “drilling”.",
+    "askChat": "Ask Gulf Labs Intelligence",
+    "types": {
+      "page": "Page",
+      "service": "Service",
+      "news": "News",
+      "award": "Awards"
+    },
+    "watermark": "GULF LABS"
+  },
+  "quote": {
+    "titleLead": "Request to",
+    "titleAccent": "Quote",
+    "heading": "Your details",
+    "close": "Close the quote form",
+    "image": {
+      "src": "/images/gl-quote-team-651.webp",
+      "srcSet": [
+        {
+          "src": "/images/gl-quote-team-651.webp",
+          "width": 651
+        },
+        {
+          "src": "/images/gl-quote-team-1302.webp",
+          "width": 1302
+        }
+      ],
+      "alt": "",
+      "width": 651,
+      "height": 903
+    },
+    "fields": {
+      "fullName": "Full name",
+      "serviceLocation": "Service location",
+      "mobileNumber": "Mobile number",
+      "email": "Email",
+      "serviceIndustry": "Service industry",
+      "enquiryType": "Type of enquiry",
+      "comments": "Comments"
+    },
+    "typeHere": "Type here",
+    "select": "Select",
+    "serviceLocations": [
+      {
+        "id": "doha",
+        "label": "Doha"
+      },
+      {
+        "id": "al-rayyan",
+        "label": "Al Rayyan"
+      },
+      {
+        "id": "al-wakrah",
+        "label": "Al Wakrah"
+      },
+      {
+        "id": "al-khor",
+        "label": "Al Khor"
+      },
+      {
+        "id": "al-daayen",
+        "label": "Al Daayen"
+      },
+      {
+        "id": "umm-salal",
+        "label": "Umm Salal"
+      },
+      {
+        "id": "al-shamal",
+        "label": "Al Shamal"
+      },
+      {
+        "id": "al-shahaniya",
+        "label": "Al Shahaniya"
+      },
+      {
+        "id": "outside-qatar",
+        "label": "Outside Qatar"
+      }
+    ],
+    "serviceIndustries": [
+      {
+        "id": "construction",
+        "label": "Construction"
+      },
+      {
+        "id": "infrastructure",
+        "label": "Infrastructure"
+      },
+      {
+        "id": "oil-gas",
+        "label": "Oil & gas"
+      },
+      {
+        "id": "commercial",
+        "label": "Commercial development"
+      },
+      {
+        "id": "environment",
+        "label": "Environment"
+      },
+      {
+        "id": "food",
+        "label": "Food"
+      },
+      {
+        "id": "other",
+        "label": "Other"
+      }
+    ],
+    "enquiryTypes": [
+      {
+        "id": "ground-investigation",
+        "label": "Ground investigation"
+      },
+      {
+        "id": "laboratory-testing",
+        "label": "Laboratory testing"
+      },
+      {
+        "id": "drilling",
+        "label": "Drilling"
+      },
+      {
+        "id": "environmental-analyses",
+        "label": "Environmental analyses"
+      },
+      {
+        "id": "petroleum-testing",
+        "label": "Petroleum testing"
+      },
+      {
+        "id": "food-analysis",
+        "label": "Food analysis"
+      },
+      {
+        "id": "other",
+        "label": "Other"
+      }
+    ],
+    "terms": "I accept Terms & Condition",
+    "privacyLead": "Mannai is committed to protecting your",
+    "privacyLabel": "Privacy details",
+    "submit": "Submit Enquiry",
+    "sending": "Sending…",
+    "cancel": "Cancel",
+    "errors": {
+      "required": "This field is required.",
+      "email": "Enter a valid email address.",
+      "phone": "Enter a valid phone number, like +974 4407 6187.",
+      "terms": "Please accept the terms to continue."
+    },
+    "success": {
+      "title": "Thank you",
+      "message": "We have received your enquiry. Our team will contact you soon.",
+      "done": "Close"
+    },
+    "failure": "We couldn’t send your enquiry. Please try again, or send it by email.",
+    "unavailable": "Online submission isn’t available yet. Your details are still here: send them to us by email instead.",
+    "emailCta": "Send by email",
+    "emailSubject": "Quote request from the website"
+  },
+  "chat": {
+    "title": "Chat",
+    "close": "Close",
+    "toggleSidebar": "Chat options",
+    "newConversation": "New conversation",
+    "domainsLabel": "Knowledge domains",
+    "domains": [
+      {
+        "id": "all",
+        "label": "All Scopes"
+      },
+      {
+        "id": "geotechnical",
+        "label": "Geotechnical"
+      },
+      {
+        "id": "calibration",
+        "label": "Calibration"
+      },
+      {
+        "id": "environmental-chemical",
+        "label": "Environmental & Chemical"
+      },
+      {
+        "id": "standards-iso",
+        "label": "Standards & ISO"
+      },
+      {
+        "id": "material-testing",
+        "label": "Material Testing"
+      }
+    ],
+    "suggestionsLabel": "Suggested technical sessions",
+    "suggestions": [
+      {
+        "id": "s1",
+        "icon": "shield",
+        "title": "ISO/IEC 17025 Scope Verification",
+        "subtitle": "IAS & GCC Municipality Scopes"
+      },
+      {
+        "id": "s2",
+        "icon": "engineering",
+        "title": "ISO/IEC 17025 Scope Verification",
+        "subtitle": "IAS & GCC Municipality Scopes"
+      },
+      {
+        "id": "s3",
+        "icon": "stacks",
+        "title": "ISO/IEC 17025 Scope Verification",
+        "subtitle": "IAS & GCC Municipality Scopes"
+      },
+      {
+        "id": "s4",
+        "icon": "schedule",
+        "title": "Calibration & Report Turnaround",
+        "subtitle": "IAS & GCC Municipality Scopes"
+      }
+    ],
+    "review": {
+      "title": "Need Senior Engineer Review?",
+      "text": "Connect directly with our Technical Estimators for RFQ.",
+      "cta": "Request a Quote"
+    },
+    "watermark": "GULF",
+    "headingLead": "GULF Labs Intelligence",
+    "headingAccent": "Ask Anything",
+    "intro": [
+      {
+        "text": "Instant technical guidance on "
+      },
+      {
+        "text": "ISO/IEC 17025 accredited testing",
+        "strong": true
+      },
+      {
+        "text": ", "
+      },
+      {
+        "text": "ASTM/BS standards",
+        "strong": true
+      },
+      {
+        "text": ", sample submission requirements, calibration traceability, and turnaround times"
+      }
+    ],
+    "placeholder": "Ask anything about ASTM/BS testing methods, soil borehole sampling, concrete cube specs, calibration, or LIMS certificates...",
+    "inputLabel": "Your question",
+    "voice": "Voice input",
+    "attach": "Attach Sample Spec / Standard...",
+    "enhance": "Enhance Spec",
+    "send": "Ask Intelligence",
+    "disclaimer": "Content is generated with AI assistance",
+    "log": "Conversation",
+    "you": "You",
+    "assistant": "Gulf Labs Intelligence",
+    "typing": "Gulf Labs Intelligence is typing",
+    "failure": "We couldn’t get an answer. Please try again.",
+    "retry": "Try again",
+    "unavailable": "The chat assistant isn’t connected yet, so your question was not sent. Our team can help you directly:"
+  },
+  "comingSoon": "Coming soon"
+}

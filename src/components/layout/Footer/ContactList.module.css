@@ -2,7 +2,7 @@
 
 .list {
   display: grid;
-  gap: var(--space-sm);
+  column-gap: var(--space-sm);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -10,12 +10,19 @@
   font-size: var(--fs-text-sm);
 }
 
-/* Gulf Labs block: phone/fax in the first column, email/web in the second (grid flows by column). */
-@media (--bp-sm) {
+/* Gulf Labs block: phone/fax in the first column, email/web in the second (grid flows by column). One column on phones and small tablets. */
+@media (--bp-md) {
   .grid {
     grid-template-rows: repeat(2, auto);
     grid-auto-flow: column;
-    column-gap: var(--space-xl);
+  }
+}
+
+/* Figma column starts at 1920: phone/fax 1157, email/web 1498, end 1820. */
+@media (--bp-lg) {
+  .grid {
+    grid-template-columns: minmax(0, 341fr) minmax(0, 322fr);
+    column-gap: 0;
   }
 }
 
@@ -28,8 +35,8 @@
 .item {
   display: flex;
   align-items: center;
-  gap: var(--space-xs);
-  min-block-size: var(--touch-target);
+  gap: 0.625rem;
+  min-block-size: var(--footer-row);
   overflow-wrap: anywhere;
 }
 
@@ -41,11 +48,11 @@
   color: inherit;
 }
 
-/* Links fill the row's 44px height so the whole line is the tap target, not just the text. */
+/* Links fill the row's height so the whole line is the tap target, not just the text. */
 a.value {
   display: inline-flex;
   align-items: center;
-  min-block-size: var(--touch-target);
+  min-block-size: var(--footer-row);
   text-decoration: none;
 }
 

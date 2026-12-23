@@ -11,7 +11,7 @@ describe('prefetchContent', () => {
   it('loads namespaces into the same cache entries useContent() reads', async () => {
     const queryClient = createQueryClient();
 
-    prefetchContent(queryClient, ['common', 'pages']);
+    prefetchContent(queryClient, ['common', 'pages'], DEFAULT_LOCALE);
 
     await waitFor(() => {
       expect(
@@ -34,7 +34,7 @@ describe('prefetchContent failures', () => {
     const queryClient = createQueryClient();
 
     expect(() => {
-      prefetchContent(queryClient, ['pages']);
+      prefetchContent(queryClient, ['pages'], DEFAULT_LOCALE);
     }).not.toThrow();
 
     await waitFor(() => {
@@ -48,16 +48,16 @@ describe('prefetchContent failures', () => {
 describe('route loaders', () => {
   it('prefetch without blocking: they return immediately', () => {
     const queryClient = createQueryClient();
-    const [layout] = buildRoutes(queryClient);
+    const layout = buildRoutes(queryClient)[0]?.children?.[0];
     const loader = layout?.loader;
 
     expect(typeof loader).toBe('function');
     if (typeof loader !== 'function') return;
-    expect(loader({} as never, undefined)).toBeNull();
+    expect(loader({ request: new Request('http://localhost/ar') } as never, undefined)).toBeNull();
   });
 
   it('are omitted when no QueryClient is given (tests render routes with their own client)', () => {
-    const [layout] = buildRoutes();
+    const layout = buildRoutes()[0]?.children?.[0];
 
     expect(layout?.loader).toBeUndefined();
   });

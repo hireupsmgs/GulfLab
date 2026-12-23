@@ -9,6 +9,8 @@ export interface DecoLetterProps {
   from?: string;
   to?: string;
   opacity?: number;
+  /** The design's thin white outline, with the gradient running past the letter's edges. */
+  outlined?: boolean;
   className?: string;
 }
 
@@ -22,6 +24,7 @@ export function DecoLetter({
   from = '#efe0b0',
   to = '#6d6767',
   opacity = 0.3,
+  outlined = false,
   className,
 }: DecoLetterProps) {
   const style = {
@@ -30,7 +33,11 @@ export function DecoLetter({
     '--deco-opacity': opacity,
   } as CSSProperties;
   return (
-    <span className={cx(styles.letter, className)} style={style} aria-hidden="true">
+    <span
+      className={cx(styles.letter, outlined && styles.outlined, className)}
+      style={style}
+      aria-hidden="true"
+    >
       {letter}
     </span>
   );

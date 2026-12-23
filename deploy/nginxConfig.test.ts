@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ROUTES } from '../src/app/routes';
+import { LOCALIZED_PATHS } from '../src/app/routes';
 import { renderAppRoutesConf, renderSecurityHeadersConf } from './nginxConfig';
 import { buildSecurityHeaders } from './securityHeaders';
 
@@ -31,9 +31,7 @@ describe('renderAppRoutesConf', () => {
 
 describe('committed Nginx files', () => {
   it('app-routes.conf matches src/app/routes.ts (run `npm run nginx:config` if this fails)', () => {
-    expect(read('app-routes.conf')).toBe(
-      renderAppRoutesConf(Object.values(ROUTES), HEADERS_INCLUDE),
-    );
+    expect(read('app-routes.conf')).toBe(renderAppRoutesConf(LOCALIZED_PATHS, HEADERS_INCLUDE));
   });
 
   it('security-headers.conf contains every header from deploy/securityHeaders.ts', () => {

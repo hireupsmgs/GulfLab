@@ -45,12 +45,14 @@ Set these in `.env.local` (never committed). Only `VITE_` variables exist: they 
 the public bundle, so **never put secrets, keys or tokens here**. Values are validated at start-up
 (`src/config/env.ts`) and an invalid value stops the app with a message naming the variable.
 
-| Variable              | Default | Purpose                                                                |
-| --------------------- | ------- | ---------------------------------------------------------------------- |
-| `VITE_API_BASE_URL`   | empty   | Content API base URL. Empty = use the bundled JSON only.               |
-| `VITE_API_TIMEOUT_MS` | `8000`  | Total time budget for an API request, retries included.                |
-| `VITE_DEFAULT_LOCALE` | `en`    | Content language: `en` or `ar`.                                        |
-| `VITE_SITE_URL`       | empty   | Public site URL. Turns on canonical links, `og:url` and `sitemap.xml`. |
+| Variable              | Default | Purpose                                                                             |
+| --------------------- | ------- | ----------------------------------------------------------------------------------- |
+| `VITE_API_BASE_URL`   | empty   | Content API base URL. Empty = use the bundled JSON only.                            |
+| `VITE_QUOTE_API_URL`  | empty   | Receives the quote form ([docs](docs/FORMS_AND_CHAT_API.md)). Empty = offers email. |
+| `VITE_CHAT_API_URL`   | empty   | Chat assistant ([docs](docs/FORMS_AND_CHAT_API.md)). Empty = shows contact details. |
+| `VITE_API_TIMEOUT_MS` | `8000`  | Total time budget for an API request, retries included.                             |
+| `VITE_DEFAULT_LOCALE` | `en`    | Content language: `en` or `ar`.                                                     |
+| `VITE_SITE_URL`       | empty   | Public site URL. Turns on canonical links, `og:url` and `sitemap.xml`.              |
 
 ## Scripts
 
@@ -109,6 +111,12 @@ If `VITE_API_BASE_URL` is set, content is requested from `{base}/content/{locale
 (see [docs/CONTENT_API.md](docs/CONTENT_API.md)). If the API fails, is slow or returns invalid
 data, the bundled JSON is used instead, so the page always renders, and never with unvalidated
 content. A missing Arabic file falls back to English.
+
+**Languages.** The URL decides the language: English pages have no prefix (`/drilling`), Arabic
+ones start with `/ar` (`/ar/drilling`); see `src/config/localePath.ts`. Content links are written
+without a prefix and `SmartLink` adds it. The last language used is kept in `localStorage` and
+applied when an unprefixed URL is opened. When you add or change English text, change the Arabic
+file too: `src/content/arabicContent.test.ts` fails if a field is missing or left in English.
 
 **Drafts.** A section with `"status": "draft"` shows in development only and is removed from
 production builds. Items with `"reviewPending": true` hold copy written by the development team

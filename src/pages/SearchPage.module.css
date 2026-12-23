@@ -1,0 +1,327 @@
+@import '../styles/media.css';
+
+/*
+ * Figma frame 456:750 ("MacBook Pro 16" - 9"). Distances are from the bottom of the 60px top bar;
+ * rem equals the design's px at 1920.
+ */
+.page {
+  --content-top: clamp(1rem, -0.6rem + 6.65vw, 7.375rem);
+
+  /* Above the footer, which the dark card at the end hangs over. */
+  position: relative;
+  z-index: var(--z-raised);
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-block-size: clamp(34rem, 26.5rem + 32.5vw, 65.5rem);
+}
+
+/* White at the top right to cream at the bottom left, over the skyline photo at 19%. */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background-image: linear-gradient(194deg, #ffffff 39.2%, #fffae7 83.8%);
+}
+
+:global([dir='rtl']) .backdrop {
+  background-image: linear-gradient(166deg, #ffffff 39.2%, #fffae7 83.8%);
+}
+
+.backdrop img {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  inline-size: 100%;
+  block-size: min(79.2%, 50.5625rem);
+  object-fit: cover;
+  object-position: 30% bottom;
+  opacity: 0.19;
+  mask-image: linear-gradient(194deg, transparent 28%, #000000 88%);
+}
+
+.close {
+  align-self: flex-end;
+  margin-block-start: var(--space-sm);
+  margin-inline-end: max(var(--gutter), var(--safe-right));
+}
+
+@media (--bp-lg) {
+  .close {
+    position: absolute;
+    inset-block-start: 2.125rem;
+    inset-inline-end: 2.8125rem;
+    margin: 0;
+  }
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-block-start: var(--content-top);
+}
+
+/* 32px text over a 2px line; the line is 67px below the top of the row. */
+.form {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  inline-size: 100%;
+  padding-block-end: 0.875rem;
+  border-block-end: 2px solid var(--gl-slate);
+}
+
+.form:focus-within {
+  border-block-end-color: var(--gl-ink);
+}
+
+.iconButton {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: max(44px, 2.8125rem);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gl-slate);
+}
+
+.searchIcon {
+  inline-size: 2.0625rem;
+  block-size: 2.0625rem;
+}
+
+.input {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: max(44px, 3.25rem);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gl-ink);
+  font-size: max(18px, clamp(1.25rem, 1.1rem + 0.9vw, 2rem));
+  font-weight: var(--font-weight-medium);
+}
+
+.input::placeholder {
+  color: var(--gl-meta);
+  opacity: 1;
+}
+
+/* The line below the field and the caret show the focus; a box here would cut through both. */
+.input:focus-visible {
+  outline: none;
+}
+
+.input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.mic {
+  display: grid;
+  place-items: center;
+  inline-size: max(44px, 3.25rem);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid var(--gl-arabic);
+  border-radius: 12px;
+  background-color: var(--palette-white);
+  color: var(--gl-ink);
+}
+
+.sort {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-block-start: 2.1875rem;
+}
+
+/* #edeef0, radius 4, 42px tall (150 and 98px wide). */
+.sortButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6875rem;
+  min-block-size: max(36px, 2.625rem);
+  padding-inline: 0.6875rem 1.0625rem;
+  border: 1px solid transparent;
+  border-radius: var(--gl-radius);
+  background-color: #edeef0;
+  color: var(--gl-ink);
+  font-size: var(--fs-ui);
+  font-weight: var(--font-weight-medium);
+}
+
+.sortButton[data-type='relevance'] {
+  min-inline-size: 9.375rem;
+}
+
+/* The sorting in use, once there are results to sort. */
+.sortButton[data-active='true'] {
+  border-color: var(--gl-ink);
+}
+
+.sortIcon {
+  inline-size: max(16px, 1.1875rem);
+  block-size: max(16px, 1.1875rem);
+}
+
+@media (pointer: coarse) {
+  .sortButton {
+    min-block-size: 44px;
+  }
+}
+
+@media (--hover) {
+  .sortButton:hover {
+    background-color: #dfe1e5;
+  }
+
+  .iconButton:hover {
+    color: var(--gl-ink);
+  }
+}
+
+.results {
+  padding: 0;
+  list-style: none;
+  inline-size: 100%;
+  margin-block-start: var(--space-lg);
+}
+
+.results > li + li {
+  border-block-start: 1px solid var(--gl-border);
+}
+
+.result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2xs) var(--space-md);
+  padding-block: var(--space-md);
+  padding-inline: var(--space-sm);
+  border-radius: var(--gl-radius);
+  color: var(--gl-slate);
+  text-decoration: none;
+}
+
+.tag {
+  grid-column: 1;
+  justify-self: start;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--gl-radius);
+  background-color: var(--gl-ink);
+  color: var(--color-text-on-dark);
+  font-size: var(--fs-caption);
+  font-weight: var(--font-weight-medium);
+}
+
+.resultText {
+  display: grid;
+  grid-column: 1;
+  gap: var(--space-3xs);
+}
+
+@media (--bp-sm) {
+  .result {
+    grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+  }
+
+  .resultText {
+    grid-column: 2;
+  }
+}
+
+.resultTitle {
+  color: var(--gl-ink);
+  font-size: var(--fs-link-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-snug);
+}
+
+.resultTitle::first-letter {
+  text-transform: uppercase;
+}
+
+.resultMeta {
+  color: var(--gl-meta-on-grey);
+  font-size: var(--fs-caption);
+}
+
+.resultDescription {
+  max-inline-size: 60rem;
+  font-size: var(--fs-text-sm);
+  line-height: var(--line-height-snug);
+}
+
+.resultArrow {
+  color: var(--gl-blue);
+  transition: translate var(--duration-fast) var(--ease-standard);
+}
+
+@media (--hover) {
+  .result:hover {
+    background-color: rgb(255 255 255 / 80%);
+  }
+
+  .result:hover .resultArrow {
+    translate: calc(4px * var(--inline-direction)) 0;
+  }
+}
+
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-xs);
+  margin-block-start: var(--space-xl);
+  color: var(--gl-slate);
+  font-size: var(--fs-text);
+}
+
+.emptyTitle {
+  color: var(--gl-ink);
+  font-size: var(--fs-card-title);
+  overflow-wrap: anywhere;
+}
+
+.askChat {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-block-size: var(--gl-button-md);
+  margin-block-start: var(--space-xs);
+  padding-inline: 1rem;
+  border-radius: var(--gl-radius);
+  background-color: var(--color-brand-accent);
+  color: var(--gl-ink);
+  font-size: var(--fs-ui);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+}
+
+:global([dir='rtl']) .backdrop img {
+  mask-image: linear-gradient(166deg, transparent 28%, #000000 88%);
+}
+
+/* "GULF LABS": Inter Black 200, spaced 33%, cream to gold at 20%, just above the dark card. */
+.watermark {
+  align-self: center;
+  margin-block-start: auto;
+  padding-block: var(--space-xl) 0;
+  /* The last letter's spacing would push the word off centre. */
+  margin-inline-end: -0.33em;
+  background-image: linear-gradient(rgb(255 249 227 / 20%) 55%, rgb(189 159 40 / 20%));
+  background-clip: text;
+  color: transparent;
+  font-size: min(10.4vw, 12.5rem);
+  font-weight: var(--font-weight-black);
+  letter-spacing: 0.33em;
+  line-height: 0.8;
+  white-space: nowrap;
+  -webkit-text-stroke: 1px rgb(0 0 0 / 3%);
+  pointer-events: none;
+  user-select: none;
+}

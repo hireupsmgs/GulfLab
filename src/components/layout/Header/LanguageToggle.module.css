@@ -7,16 +7,25 @@
   white-space: nowrap;
 }
 
-/* Top bar: the design's outlined, blurred box (107×42 at 1920), "EN / عربي". */
+/* Top bar: the design's outlined, blurred box, 107×42 at 1920 with 18px labels; 94×36 on phones. */
 .box {
   box-sizing: border-box;
-  min-block-size: max(36px, 2.625rem);
-  padding-inline: var(--space-xs);
+  justify-content: center;
+  inline-size: 5.875rem;
+  block-size: 2.25rem;
   border: 1px solid #bec3c9;
   background-color: rgb(255 255 255 / 4%);
   backdrop-filter: blur(31px);
   color: var(--color-text-on-dark);
-  font-size: var(--fs-text-sm);
+  font-size: 0.9375rem;
+}
+
+@media (--bp-lg) {
+  .box {
+    inline-size: max(72px, 6.6875rem);
+    block-size: 2.625rem;
+    font-size: max(12px, 1.125rem);
+  }
 }
 
 .menu {
@@ -29,13 +38,8 @@
   font-size: var(--font-size-title-sm);
 }
 
-.current {
-  font-weight: var(--font-weight-bold);
-  text-transform: uppercase;
-}
-
 .separator {
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-medium);
 }
 
 .pending {
@@ -54,10 +58,35 @@
   background: none;
   color: var(--gl-arabic);
   font: inherit;
+  text-decoration: none;
+}
+
+/* As wide as the words, to fit the design's box; the clickable area stays 44px tall. */
+.box .option {
+  min-inline-size: 24px;
+  padding-inline: 0.125rem;
 }
 
 .menu .option {
   color: var(--gl-gold-on-light);
+}
+
+/* The language being shown. */
+.option[aria-current] {
+  color: inherit;
+  font-weight: var(--font-weight-medium);
+}
+
+/* "EN" is always written in capitals. */
+.option:lang(en) {
+  text-transform: uppercase;
+}
+
+@media (--hover) {
+  .option:not([aria-disabled='true']):hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
 }
 
 .option[aria-disabled='true'] {

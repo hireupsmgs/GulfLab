@@ -7,9 +7,37 @@
   padding-block: var(--section-padding-block);
 }
 
-.letter {
-  inset-inline-start: -1%;
-  inset-block-start: 30%;
+.stage {
+  --per-view: 1.1; /* PER_VIEW in AwardsSection.tsx */
+
+  position: relative;
+  container-type: inline-size;
+}
+
+@media (--bp-sm) {
+  .stage {
+    --per-view: 1.6;
+  }
+}
+
+@media (--bp-lg) {
+  .stage {
+    --per-view: 2.25;
+  }
+}
+
+/*
+ * The faded "A" starts 17px below the award photos and runs off the page edge, behind the card
+ * text (Figma, 520px type at 1920). Its place follows from the photo height: the slide's width at
+ * the photo's 666:469 ratio, plus the carousel track's top padding.
+ */
+.stage .letter {
+  --slide: calc(
+    (100cqi - 2 * var(--space-3xs) - (var(--per-view) - 1) * var(--space-md)) / var(--per-view)
+  );
+
+  inset-inline-start: calc(max((100cqi - 100vw) / 2, -12.5rem) - 0.2em);
+  inset-block-start: calc(var(--space-2xs) + var(--slide) * 469 / 666 + 0.021em);
 }
 
 .head {

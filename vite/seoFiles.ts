@@ -1,5 +1,7 @@
 import type { Plugin } from 'vite';
 import { PLACEHOLDER_PAGES, ROUTES, type RouteKey } from '../src/app/routes.ts';
+import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from '../src/config/constants.ts';
+import { localizePath } from '../src/config/localePath.ts';
 
 /**
  * Pages worth indexing: every route except "coming soon" placeholders (thin content, marked
@@ -8,9 +10,12 @@ import { PLACEHOLDER_PAGES, ROUTES, type RouteKey } from '../src/app/routes.ts';
  */
 export function indexablePaths(): string[] {
   const placeholders = new Set<RouteKey>(PLACEHOLDER_PAGES);
-  return (Object.keys(ROUTES) as RouteKey[])
-    .filter((key) => !placeholders.has(key))
-    .map((key) => ROUTES[key]);
+  return (
+    (Object.keys(ROUTES) as RouteKey[])
+      // Search results are generated per visitor and marked noindex.
+      .filter((key) => !placeholders.has(key) && key !== 'search')
+      .map((key) => ROUTES[key])
+  );
 }
 
 export function renderRobotsTxt(siteUrl: string | undefined): string {
@@ -22,14 +27,30 @@ export function renderRobotsTxt(siteUrl: string | undefined): string {
 const escapeXml = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+/** Every page once per language, each entry listing all its language versions. */
 export function renderSitemapXml(siteUrl: string, paths: string[], lastmod: string): string {
-  const urls = paths.map(
-    (path) =>
-      `  <url>\n    <loc>${escapeXml(siteUrl + path)}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`,
-  );
+  const urls = paths.flatMap((path) => {
+    const versions = [
+      ...SUPPORTED_LOCALES.map((locale) => [locale, localizePath(path, locale)] as const),
+      ['x-default', localizePath(path, DEFAULT_LOCALE)] as const,
+    ];
+    const alternates = versions.map(
+      ([hreflang, href]) =>
+        `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${escapeXml(siteUrl + href)}"/>`,
+    );
+    return SUPPORTED_LOCALES.map((locale) =>
+      [
+        '  <url>',
+        `    <loc>${escapeXml(siteUrl + localizePath(path, locale))}</loc>`,
+        `    <lastmod>${lastmod}</lastmod>`,
+        ...alternates,
+        '  </url>',
+      ].join('\n'),
+    );
+  });
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     ...urls,
     '</urlset>',
     '',

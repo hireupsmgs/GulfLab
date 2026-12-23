@@ -21,7 +21,10 @@ html {
     ),
     1em
   );
-  scroll-padding-top: calc(var(--header-height) + var(--space-md));
+  /* Anchors and focused elements stop below the whole sticky header (top bar + bar). */
+  scroll-padding-top: calc(
+    var(--safe-top) + var(--topbar-height) + var(--header-height) + var(--space-md)
+  );
   /* Scrollbar hidden as requested; wheel, touchpad, touch and keyboard scrolling still work. */
   scrollbar-width: none;
 }

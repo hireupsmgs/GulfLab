@@ -30,3 +30,8 @@ if (typeof window.matchMedia !== 'function') {
       onchange: null,
     }) as unknown as MediaQueryList;
 }
+
+// jsdom has no layout, so nothing to scroll.
+if (typeof Element.prototype.scrollIntoView !== 'function') {
+  Element.prototype.scrollIntoView = () => undefined;
+}

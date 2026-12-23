@@ -62,7 +62,7 @@
 
 .arrow {
   flex: none;
-  transition: transform var(--duration-fast) var(--ease-standard);
+  transition: translate var(--duration-fast) var(--ease-standard);
 }
 
 @media (--hover) {
@@ -80,6 +80,6 @@
   }
 
   .link:hover .arrow {
-    transform: translateX(3px);
+    translate: calc(3px * var(--inline-direction)) 0;
   }
 }

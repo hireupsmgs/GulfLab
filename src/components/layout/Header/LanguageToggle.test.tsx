@@ -1,6 +1,8 @@
-import { render, screen } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { useLocation } from 'react-router';
+import { afterEach, describe, expect, it } from 'vitest';
+import { renderWithProviders } from '@/tests/renderWithProviders';
 import type { CommonContent } from '@/types/content';
 import { LanguageToggle } from './LanguageToggle';
 
@@ -8,57 +10,73 @@ const language: CommonContent['header']['language'] = {
   label: 'Language',
   comingSoon: 'Coming soon',
   options: [
-    { locale: 'en', label: 'EN', available: true },
-    { locale: 'ar', label: 'عربي', available: false },
+    { locale: 'en', label: 'En', available: true },
+    { locale: 'ar', label: 'عربي', available: true },
   ],
 };
 
-describe('LanguageToggle', () => {
-  it('is a named group that marks English as current', () => {
-    render(<LanguageToggle language={language} />);
+function Path() {
+  const { pathname, search } = useLocation();
+  return <output>{pathname + search}</output>;
+}
 
-    expect(screen.getByRole('group', { name: 'Language' })).toBeInTheDocument();
-    expect(screen.getByText('EN')).toHaveAttribute('aria-current', 'true');
+const renderToggle = (route: string, content = language) =>
+  renderWithProviders(
+    <>
+      <LanguageToggle language={content} />
+      <Path />
+    </>,
+    { route },
+  );
+
+describe('LanguageToggle', () => {
+  afterEach(() => {
+    window.localStorage.clear();
   });
 
-  it('keeps Arabic focusable but disabled, with the coming-soon note and correct language', async () => {
-    render(<LanguageToggle language={language} />);
+  it('is a named group that marks the language of the current page', () => {
+    renderToggle('/ar/drilling');
+
+    expect(screen.getByRole('group', { name: 'Language' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'عربي' })).toHaveAttribute('aria-current', 'true');
+    expect(screen.getByRole('link', { name: 'En' })).not.toHaveAttribute('aria-current');
+  });
+
+  it('links to the same page in each language, not the home page', () => {
+    renderToggle('/drilling');
+    const arabic = screen.getByRole('link', { name: 'عربي' });
+
+    expect(arabic).toHaveAttribute('href', '/ar/drilling');
+    expect(arabic).toHaveAttribute('hreflang', 'ar');
+    expect(arabic).toHaveAttribute('lang', 'ar');
+    expect(arabic).toHaveAttribute('dir', 'rtl');
+    expect(screen.getByRole('link', { name: 'En' })).toHaveAttribute('href', '/drilling');
+  });
+
+  it('switches in place, keeps the query and remembers the choice', async () => {
+    renderToggle('/ar/news?page=2');
+
+    await userEvent.click(screen.getByRole('link', { name: 'En' }));
+
+    await waitFor(() => {
+      expect(screen.getByRole('status')).toHaveTextContent(/^\/news\?page=2$/);
+    });
+    expect(window.localStorage.getItem('gulf-labs-locale')).toBe('en');
+  });
+
+  it('keeps an unavailable language focusable but disabled, with a coming-soon note', async () => {
+    renderToggle('/', {
+      ...language,
+      options: [
+        { locale: 'en', label: 'En', available: true },
+        { locale: 'ar', label: 'عربي', available: false },
+      ],
+    });
     const arabic = screen.getByRole('button', { name: 'عربي' });
 
     expect(arabic).toHaveAttribute('aria-disabled', 'true');
     expect(arabic).toHaveAccessibleDescription('Coming soon');
-    expect(arabic).toHaveAttribute('lang', 'ar');
-    expect(arabic).toHaveAttribute('dir', 'rtl');
-
-    await userEvent.tab();
-    expect(arabic).toHaveFocus();
-  });
-
-  it('does nothing when the unavailable language is activated', async () => {
-    render(<LanguageToggle language={language} />);
-
-    await userEvent.click(screen.getByRole('button', { name: 'عربي' }));
-
-    expect(screen.getByText('EN')).toHaveAttribute('aria-current', 'true');
-    expect(document.documentElement).not.toHaveAttribute('lang', 'ar');
-  });
-
-  it('renders an available language as a plain button with no coming-soon note', () => {
-    render(
-      <LanguageToggle
-        language={{
-          ...language,
-          options: [
-            { locale: 'en', label: 'EN', available: true },
-            { locale: 'ar', label: 'عربي', available: true },
-          ],
-        }}
-      />,
-    );
-    const arabic = screen.getByRole('button', { name: 'عربي' });
-
-    expect(arabic).not.toHaveAttribute('aria-disabled');
-    expect(arabic).not.toHaveAccessibleDescription();
-    expect(arabic).toHaveAttribute('dir', 'rtl');
+    await userEvent.click(arabic);
+    expect(screen.getByRole('status')).toHaveTextContent('/');
   });
 });

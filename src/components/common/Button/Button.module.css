@@ -33,7 +33,7 @@
 
 @media (--hover) {
   .button:hover .icon {
-    translate: 2px -2px;
+    translate: calc(2px * var(--inline-direction)) -2px;
   }
 }
 

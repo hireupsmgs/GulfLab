@@ -94,10 +94,10 @@ violations**.
 
 ## 6. When something changes
 
-| Change                                | Do this                                                              |
-| ------------------------------------- | -------------------------------------------------------------------- |
-| New page/route in `src/app/routes.ts` | `npm run nginx:config`, redeploy `app-routes.conf`, reload           |
-| `VITE_API_BASE_URL` set or changed    | Rebuild, `npm run nginx:config` (CSP `connect-src`), redeploy        |
-| CMS images served from another host   | Add it to `imageOrigins` in the generator, regenerate                |
-| New security header                   | Edit `deploy/securityHeaders.ts`, regenerate, redeploy               |
-| Moving off Nginx                      | Generate the new host's header/redirect format from the same sources |
+| Change                                                                   | Do this                                                              |
+| ------------------------------------------------------------------------ | -------------------------------------------------------------------- |
+| New page/route in `src/app/routes.ts`                                    | `npm run nginx:config`, redeploy `app-routes.conf`, reload           |
+| `VITE_API_BASE_URL`, `VITE_QUOTE_API_URL` or `VITE_CHAT_API_URL` changed | Rebuild, `npm run nginx:config` (CSP `connect-src`), redeploy        |
+| CMS images served from another host                                      | Add it to `imageOrigins` in the generator, regenerate                |
+| New security header                                                      | Edit `deploy/securityHeaders.ts`, regenerate, redeploy               |
+| Moving off Nginx                                                         | Generate the new host's header/redirect format from the same sources |

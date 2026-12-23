@@ -100,21 +100,15 @@ describe('getContent with an API configured', () => {
     expect(console.warn).toHaveBeenCalledWith(expect.stringMatching(/TimeoutError/));
   });
 
-  it('asks the API for the default locale when a locale is missing (404)', async () => {
-    const body = await apiCommon();
-    const fetchImpl = vi.fn<typeof fetch>((url) =>
-      Promise.resolve(
-        urlOf(url).includes('/content/ar/') ? new Response(null, { status: 404 }) : json(body),
-      ),
+  it('uses the bundled Arabic content, not English, when the API has no Arabic (404)', async () => {
+    const fetchImpl = vi.fn<typeof fetch>(() =>
+      Promise.resolve(new Response(null, { status: 404 })),
     );
 
     const content = await getContent('common', 'ar', options(fetchImpl));
 
-    expect(content.site.name).toBe(API_NAME);
-    expect(fetchImpl.mock.calls.map(([url]) => urlOf(url))).toEqual([
-      `${API}/content/ar/common`,
-      `${API}/content/en/common`,
-    ]);
+    expect(content.header.nav[0]?.label).toBe('الرئيسية');
+    expect(fetchImpl.mock.calls.map(([url]) => urlOf(url))).toEqual([`${API}/content/ar/common`]);
   });
 
   it('rejects (no fallback) when the request is cancelled', async () => {

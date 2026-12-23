@@ -1,10 +1,44 @@
 @import '../../../styles/media.css';
 
 .header {
+  --header-logo-size: clamp(9.5rem, 7.5rem + 10vw, 22.3125rem);
+  /* Search and "Request a Quote" share this height. */
+  --header-button: var(--gl-button-md);
+
   position: sticky;
-  /* The dark top bar scrolls away; the glass bar below it stays pinned. */
-  inset-block-start: calc(-1 * var(--topbar-height));
+  /* The dark top bar and the glass bar below it stay pinned together. */
+  inset-block-start: 0;
   z-index: var(--z-header);
+  /* On notched phones the strip behind the status bar matches the top bar. */
+  padding-block-start: var(--safe-top);
+  background: linear-gradient(var(--gl-surface-topbar), var(--gl-surface-topbar)) top / 100%
+    var(--safe-top) no-repeat;
+}
+
+/*
+ * From 1280px every size is the design's, in rem, so laptops show the same proportions as the
+ * 1920 frame: logo 357×70 (21px below the line under the top bar), buttons 52px tall.
+ */
+@media (--bp-lg) {
+  .header {
+    --header-logo-size: 22.3125rem;
+    --header-button: max(44px, 3.25rem);
+  }
+}
+
+/* With a mouse the 44px touch minimum isn't needed. */
+@media (--bp-lg) and (--hover) {
+  .header {
+    --header-button: 3.25rem;
+  }
+}
+
+/*
+ * The header is always in view, so focusing its links must not scroll the page. Without this the
+ * browser moves them below the scroll padding (global.css) and the page jumps on every Tab.
+ */
+:global(html):has(.header:focus-within) {
+  scroll-padding-top: 0;
 }
 
 .skeletonTopBar {
@@ -20,13 +54,13 @@
  */
 .bar {
   position: relative;
-  padding-block-start: var(--safe-top);
   background-color: rgb(0 0 0 / 30%);
   box-shadow: 0 14px 12px rgb(0 0 0 / 32%);
   backdrop-filter: blur(20px);
   color: var(--color-text-on-dark);
   font-size: var(--fs-text-sm);
-  font-weight: var(--font-weight-medium);
+  /* Figma: Medium. Browsers draw white-on-dark text heavier than Figma; Regular matches it. */
+  font-weight: var(--font-weight-regular);
   transition: background-color var(--duration-base) var(--ease-standard);
 }
 
@@ -46,8 +80,7 @@
   flex: none;
   align-items: center;
   min-block-size: var(--touch-target);
-  /* 180px on phones → 357px (design) at 1920. */
-  inline-size: clamp(9.5rem, 7.5rem + 10vw, 22.3125rem);
+  inline-size: var(--header-logo-size);
 }
 
 .logo img {
@@ -64,11 +97,14 @@
   align-items: center;
   gap: clamp(0.5rem, 0.25rem + 1.25vw, 2.5rem);
   margin-inline-start: auto;
+  white-space: nowrap;
 }
 
 @media (--bp-lg) {
+  /* 48px after the navigation, then 26px between Log in, search and the quote button. */
   .actions {
-    margin-inline-start: clamp(1.5rem, 0.5rem + 1.5vw, 2.5rem);
+    gap: 1.625rem;
+    margin-inline-start: 3rem;
   }
 }
 
@@ -76,18 +112,39 @@
   font-size: var(--fs-ui);
 }
 
-/* "Request a Quote": yellow, 196×52 at 1920, Bold 16 #1c1c1c with a dark arrow. */
+/* The design's 52px outlined square (white 1px border, radius 4). */
+.search {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--header-button);
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: var(--gl-radius);
+  color: inherit;
+}
+
+@media (--hover) {
+  .search:hover {
+    border-color: var(--color-brand-accent);
+    color: var(--color-brand-accent);
+  }
+}
+
+/* "Request a Quote": yellow, 196×52 at 1920, Medium 16 #1c1c1c with a dark arrow. */
 .quote {
   display: none;
   align-items: center;
-  gap: var(--space-sm);
-  min-block-size: var(--gl-button-md);
-  padding-inline: var(--space-md);
+  justify-content: space-between;
+  gap: 0.625rem;
+  min-inline-size: 12.25rem;
+  min-block-size: var(--header-button);
+  padding-inline: 1rem 0.75rem;
   border-radius: var(--gl-radius);
   background-color: var(--color-brand-accent);
   color: var(--gl-ink);
   font-size: var(--fs-ui);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-medium);
   text-decoration: none;
   text-transform: capitalize;
   white-space: nowrap;
@@ -95,7 +152,7 @@
 
 .quoteArrow {
   color: #191930;
-  transition: transform var(--duration-fast) var(--ease-standard);
+  transition: translate var(--duration-fast) var(--ease-standard);
 }
 
 @media (--hover) {
@@ -104,7 +161,7 @@
   }
 
   .quote:hover .quoteArrow {
-    transform: translateX(3px);
+    translate: calc(3px * var(--inline-direction)) 0;
   }
 }
 
@@ -131,7 +188,7 @@
 
 .skeletonLogo {
   display: block;
-  inline-size: clamp(9.5rem, 7.5rem + 10vw, 22.3125rem);
+  inline-size: var(--header-logo-size);
   aspect-ratio: 357 / 70;
   background-color: rgb(255 255 255 / 15%);
 }

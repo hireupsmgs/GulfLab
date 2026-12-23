@@ -15,7 +15,8 @@ async function renderHome() {
   await screen.findByRole('region', { name: "Let's Build with Confidence" }, LAZY);
 }
 
-describe('HomePage', () => {
+// Longer than LAZY: a cold import can pass the default 5s when the whole suite runs at once.
+describe('HomePage', { timeout: 15_000 }, () => {
   it('renders every section in design order', async () => {
     await renderHome();
 

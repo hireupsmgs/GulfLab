@@ -1,0 +1,33 @@
+.wrap {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  max-inline-size: 100%;
+}
+
+.button {
+  cursor: not-allowed;
+}
+
+.note {
+  position: absolute;
+  inset-block-end: calc(100% + var(--space-2xs));
+  inset-inline-end: 0;
+  z-index: var(--z-raised);
+  padding: var(--space-3xs) var(--space-xs);
+  border-radius: var(--gl-radius);
+  background-color: var(--gl-ink);
+  color: var(--color-text-on-dark);
+  font-size: var(--font-size-small);
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--duration-fast) var(--ease-standard),
+    visibility var(--duration-fast);
+}
+
+.button:is(:hover, :focus-visible) + .note {
+  opacity: 1;
+  visibility: visible;
+}

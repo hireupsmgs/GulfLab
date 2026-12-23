@@ -1,5 +1,4 @@
 import { useQuery, type UseQueryResult } from '@tanstack/react-query';
-import { env } from '@/config/env';
 import { contentKeys } from '@/content/queryKeys';
 import {
   parseContentPath,
@@ -8,6 +7,7 @@ import {
   type ContentOf,
   type ContentPath,
 } from '@/content/registry';
+import { useLocale } from '@/i18n/LocaleContext';
 import { getContent } from '@/services/contentService';
 
 /**
@@ -18,8 +18,7 @@ import { getContent } from '@/services/contentService';
  */
 export function useContent<P extends ContentPath>(path: P): UseQueryResult<ContentAt<P>> {
   const { namespace, key } = parseContentPath(path);
-  // Until the locale provider lands, every visitor gets the configured default locale.
-  const locale = env.defaultLocale;
+  const locale = useLocale();
 
   return useQuery({
     queryKey: contentKeys.namespace(locale, namespace),
@@ -36,7 +35,7 @@ export function useContent<P extends ContentPath>(path: P): UseQueryResult<Conte
 export function useContentNamespace<N extends ContentNamespace>(
   namespace: N,
 ): UseQueryResult<ContentOf<N>> {
-  const locale = env.defaultLocale;
+  const locale = useLocale();
   return useQuery({
     queryKey: contentKeys.namespace(locale, namespace),
     // TanStack's signal cancels the API request if the component unmounts or the key changes.
