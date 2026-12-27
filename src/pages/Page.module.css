@@ -1,3 +1,5 @@
+@import '../styles/media.css';
+
 /* Shared by the shell pages (home, placeholder, 404) until their designed sections exist. */
 .intro {
   min-block-size: 50vh;
@@ -39,4 +41,17 @@
   background-color: transparent;
   border: 1px solid var(--color-border-control);
   color: var(--color-text-heading);
+}
+
+@media (--hover) {
+  .action:hover {
+    background-color: color-mix(in srgb, var(--color-brand-accent), white 25%);
+    box-shadow: var(--shadow-button-hover);
+  }
+
+  .actions li + li .action:hover {
+    border-color: var(--gl-ink);
+    background-color: transparent;
+    box-shadow: none;
+  }
 }

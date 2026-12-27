@@ -64,9 +64,6 @@
   border: 1px solid var(--gl-ink);
   border-radius: var(--gl-radius);
   color: var(--gl-blue);
-  transition:
-    background-color var(--duration-fast) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard);
 }
 
 @media (--hover) {

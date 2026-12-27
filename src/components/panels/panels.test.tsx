@@ -5,12 +5,17 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppProviders } from '@/app/providers/AppProviders';
 import { routes } from '@/app/router';
 import { askAssistant } from '@/services/chatService';
+import { sendContactMessage } from '@/services/contactService';
 import { HttpError, NotConfiguredError } from '@/services/http/errors';
 import { sendQuoteRequest } from '@/services/quoteService';
 
 vi.mock(import('@/services/quoteService'), async (original) => ({
   ...(await original()),
   sendQuoteRequest: vi.fn(),
+}));
+vi.mock(import('@/services/contactService'), async (original) => ({
+  ...(await original()),
+  sendContactMessage: vi.fn(),
 }));
 vi.mock(import('@/services/chatService'), async (original) => ({
   ...(await original()),
@@ -20,6 +25,7 @@ vi.mock(import('@/services/chatService'), async (original) => ({
 const LAZY = { timeout: 6_000 };
 const send = vi.mocked(sendQuoteRequest);
 const ask = vi.mocked(askAssistant);
+const sendMessage = vi.mocked(sendContactMessage);
 
 function renderApp(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] });
@@ -34,6 +40,7 @@ function renderApp(path: string) {
 beforeEach(() => {
   send.mockReset();
   ask.mockReset();
+  sendMessage.mockReset();
 });
 afterEach(() => {
   window.localStorage.clear();
@@ -83,7 +90,10 @@ describe('quote form', { timeout: 20_000 }, () => {
     expect(send).toHaveBeenCalledTimes(1);
 
     finish();
-    expect(await form.findByRole('heading', { name: 'Thank you' })).toHaveFocus();
+    const thanks = await form.findByRole('heading', { name: 'Thank you' });
+    await waitFor(() => {
+      expect(thanks).toHaveFocus();
+    });
     await userEvent.click(form.getByRole('button', { name: 'Close' }));
     await waitFor(() => {
       expect(dialog).not.toHaveAttribute('open');
@@ -122,6 +132,81 @@ describe('quote form', { timeout: 20_000 }, () => {
     }, LAZY);
     expect(await form.findByLabelText('الاسم الكامل')).toHaveValue('Test Person');
     expect(dialog).toHaveAttribute('open');
+  });
+});
+
+describe('contact form', { timeout: 20_000 }, () => {
+  const findForm = async (name = 'Contact with us') => {
+    const dialog = await screen.findByRole('dialog', { name }, LAZY);
+    return { dialog, form: within(dialog) };
+  };
+
+  it('opens over the page from a Contact link, and closing returns to that page', async () => {
+    const router = renderApp('/drilling');
+    await userEvent.click(await screen.findByRole('link', { name: 'Contact us' }, LAZY));
+    const { dialog, form } = await findForm();
+
+    expect(router.state.location.pathname + router.state.location.search).toBe(
+      '/drilling?panel=contact',
+    );
+    expect(form.getByRole('heading', { name: 'Contact with us' })).toHaveFocus();
+
+    await userEvent.click(form.getByRole('button', { name: 'Cancel' }));
+    await waitFor(() => {
+      expect(dialog).not.toHaveAttribute('open');
+    });
+    expect(router.state.location.search).toBe('');
+  });
+
+  it.each([
+    ['/contact', '/?panel=contact', 'Contact with us'],
+    ['/ar/contact', '/ar?panel=contact', 'تواصل معنا'],
+  ])('opens %s as the form over the home page', async (path, expected, name) => {
+    const router = renderApp(path);
+    const { dialog } = await findForm(name);
+    expect(dialog).toHaveAttribute('open');
+    expect(router.state.location.pathname + router.state.location.search).toBe(expected);
+  });
+
+  it('checks the form, then sends it once and confirms', async () => {
+    sendMessage.mockResolvedValue();
+    renderApp('/drilling?panel=contact');
+    const { form } = await findForm();
+    const email = form.getByRole('textbox', { name: /Email/ });
+
+    await userEvent.click(form.getByRole('button', { name: 'Submit' }));
+    expect(email).toHaveFocus();
+    expect(email).toHaveAccessibleDescription('This field is required.');
+    expect(form.getByRole('checkbox')).toHaveAccessibleDescription(
+      'Please accept the terms to continue.',
+    );
+    expect(sendMessage).not.toHaveBeenCalled();
+
+    await userEvent.type(email, 'name@example.com');
+    await userEvent.type(form.getByRole('textbox', { name: 'Comments' }), 'Hello');
+    await userEvent.click(form.getByRole('checkbox'));
+    await userEvent.dblClick(form.getByRole('button', { name: 'Submit' }));
+
+    expect(await form.findByRole('heading', { name: 'Thank you' })).toBeVisible();
+    expect(sendMessage).toHaveBeenCalledTimes(1);
+    expect(sendMessage.mock.calls[0]?.[0]).toMatchObject({
+      email: 'name@example.com',
+      comments: 'Hello',
+    });
+  });
+
+  it('offers a filled-in email while it is not connected', async () => {
+    sendMessage.mockRejectedValue(new NotConfiguredError());
+    renderApp('/drilling?panel=contact');
+    const { form } = await findForm();
+    await userEvent.type(form.getByRole('textbox', { name: /Email/ }), 'name@example.com');
+    await userEvent.click(form.getByRole('checkbox'));
+    await userEvent.click(form.getByRole('button', { name: 'Submit' }));
+
+    expect(await form.findByRole('link', { name: 'Send by email' })).toHaveAttribute(
+      'href',
+      expect.stringMatching(/^mailto:gulflabs@mannai\.com\.qa\?subject=.*name%40example\.com/),
+    );
   });
 });
 

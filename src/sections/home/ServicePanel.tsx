@@ -3,6 +3,7 @@ import { CtaLink } from '@/components/common/CtaLink/CtaLink';
 import { DecoLetter } from '@/components/common/DecoLetter/DecoLetter';
 import type { HomeContent } from '@/types/content';
 import { fillTemplate } from '@/utils/fillTemplate';
+import { cx } from '@/utils/cx';
 import styles from './ServicePanel.module.css';
 
 export interface ServicePanelProps {
@@ -17,7 +18,7 @@ export interface ServicePanelProps {
  */
 export function ServicePanel({ service, moreTemplate }: ServicePanelProps) {
   return (
-    <div className={styles.panel}>
+    <div className={cx('image-zoom', styles.panel)}>
       <ContentImage image={service.image} fill sizes="(min-width: 64em) 62vw, 100vw" />
       <DecoLetter letter="U" className={styles.letter} />
       <div className={styles.text}>

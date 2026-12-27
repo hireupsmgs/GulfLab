@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Icon } from '@/components/common/Icon/Icon';
+import { LinkLabel } from '@/components/common/LinkLabel/LinkLabel';
 import { SmartLink } from '@/components/common/SmartLink/SmartLink';
 import { cx } from '@/utils/cx';
 import styles from './CtaLink.module.css';
@@ -27,7 +28,11 @@ export function CtaLink({
 }: CtaLinkProps) {
   return (
     <SmartLink href={href} className={cx(styles.link, styles[variant], styles[size], className)}>
-      <span className={styles.label}>{children}</span>
+      {variant === 'text' ? (
+        <LinkLabel className={styles.label}>{children}</LinkLabel>
+      ) : (
+        <span>{children}</span>
+      )}
       <Icon name="arrow-forward" size="md" className={styles.arrow} />
     </SmartLink>
   );

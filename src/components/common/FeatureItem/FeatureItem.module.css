@@ -1,3 +1,5 @@
+@import '../../../styles/media.css';
+
 .item {
   display: grid;
   justify-items: center;
@@ -7,6 +9,16 @@
   margin-inline: auto;
   text-align: center;
   list-style: none;
+}
+
+@media (--motion-ok) and (--hover) {
+  .icon {
+    transition: translate var(--duration-base) var(--ease-standard);
+  }
+
+  .item:hover .icon {
+    translate: 0 -4px;
+  }
 }
 
 .icon {

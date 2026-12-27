@@ -14,6 +14,7 @@ export const ROUTES = {
   executiveTeam: '/executive-team',
   news: '/news',
   customerFeedback: '/customer-feedback',
+  /** Has no page of its own: opens the contact form over the home page (router.tsx). */
   contact: '/contact',
   whoWeAre: '/who-we-are',
   environmentalAnalyses: '/environmental-analyses',
@@ -35,14 +36,13 @@ export const NOT_FOUND_KEY = 'notFound';
 export type PageKey = RouteKey | typeof NOT_FOUND_KEY;
 
 /** Routes that show the "coming soon" placeholder until their page is designed and built. */
-export const PLACEHOLDER_PAGES: readonly Exclude<RouteKey, 'home' | 'search'>[] = [
+export const PLACEHOLDER_PAGES: readonly Exclude<RouteKey, 'home' | 'search' | 'contact'>[] = [
   'groundInvestigation',
   'laboratoryTesting',
   'drilling',
   'executiveTeam',
   'news',
   'customerFeedback',
-  'contact',
   'whoWeAre',
   'environmentalAnalyses',
   'petroleumTesting',

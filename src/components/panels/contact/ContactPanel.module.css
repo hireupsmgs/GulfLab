@@ -1,0 +1,83 @@
+@import '../../../styles/media.css';
+
+/* Figma frame 434:877. rem equals the design's px at 1920. */
+.stage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-block-size: 0;
+}
+
+/* The site header stays above the blurred page; phones leave its room to the form. */
+.stage > .header {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 1;
+  display: none;
+}
+
+/* 803 × 747, radius 24. */
+.panel {
+  --form-submit-width: 8.8125rem;
+  --form-submit-gap: 0.75rem;
+  --form-submit-icon: 2rem;
+
+  position: relative;
+  inline-size: min(100%, 50.1875rem);
+  margin: auto;
+  padding: clamp(1.25rem, 4vw, 3.625rem);
+  border-radius: var(--radius-lg);
+  background-color: var(--palette-white);
+}
+
+/* The "Submit" label starts 24px in; the arrow ends 23px before the edge. */
+.panel :global(button[type='submit']) {
+  padding-block: 0;
+  padding-inline: 1.4375rem 1rem;
+}
+
+/* The design's checkbox: an 18px dark outline in the middle of its 24px space. */
+.panel :global(input[type='checkbox']) {
+  --space: max(20px, 1.5rem);
+
+  inline-size: calc(var(--space) * 0.75);
+  block-size: calc(var(--space) * 0.75);
+  margin-inline: calc(var(--space) * 0.125);
+}
+
+.panel :global(input[type='checkbox']:not(:checked)) {
+  border: 2px solid var(--gl-ink);
+  border-radius: 2px;
+  appearance: none;
+}
+
+@media (--bp-md) {
+  .stage > .header {
+    display: block;
+  }
+
+  /* Keeps the panel where the design has it: 62px under the header, 99px from the bottom. Lower
+     windows get less space around it. */
+  .stage > .overlay {
+    --missing: (67.5rem - 100dvh); /* how much lower than the design's 1080px */
+
+    padding-block: calc(
+        var(--header-bar-height) + clamp(1rem, 2.5rem - var(--missing) * 0.4, 2.5rem)
+      )
+      clamp(1rem, 4.8125rem - var(--missing) * 0.6, 4.8125rem);
+  }
+
+  .panel {
+    --form-gap: 1.15rem 1.1875rem;
+    --form-label-gap: 0.375rem;
+    --form-heading-space: 1.4125rem;
+    --form-terms-space: 0.1625rem;
+    --form-actions-space: 3.3125rem;
+    --form-cancel-gap: 3.71875rem;
+    --form-close-top: 2.6875rem;
+    --form-close-end: 3.125rem;
+
+    padding-block: 2.8125rem 4rem;
+  }
+}

@@ -13,8 +13,8 @@ export interface PanelDialogProps {
   onClose: () => void;
   /** Receives the focus when the dialog opens. */
   initialFocus: RefObject<HTMLElement | null>;
-  /** Grows out of the chat button when opened and shrinks back into it when closed. */
-  expand?: boolean;
+  /** Animates the change; called right after the dialog was opened or closed. */
+  onToggled?: (dialog: HTMLElement, open: boolean) => void;
   children: ReactNode;
 }
 
@@ -29,7 +29,7 @@ export function PanelDialog({
   header,
   onClose,
   initialFocus,
-  expand = false,
+  onToggled,
   children,
 }: PanelDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -43,7 +43,8 @@ export function PanelDialog({
     } else {
       dialog.close();
     }
-  }, [open, initialFocus]);
+    onToggled?.(dialog, open);
+  }, [open, initialFocus, onToggled]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -65,7 +66,7 @@ export function PanelDialog({
     <dialog
       ref={dialogRef}
       aria-label={label}
-      className={cx(styles.dialog, expand && styles.expand)}
+      className={cx(styles.dialog, onToggled && styles.morph)}
     >
       <div className={styles.layout}>
         <TopBar topBar={header.topBar} language={header.language} />

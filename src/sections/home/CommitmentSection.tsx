@@ -4,6 +4,7 @@ import { DecoLetter } from '@/components/common/DecoLetter/DecoLetter';
 import { Container } from '@/components/layout/Container/Container';
 import { SectionHeading } from '@/components/layout/SectionHeading/SectionHeading';
 import type { HomeContent } from '@/types/content';
+import { cx } from '@/utils/cx';
 import styles from './CommitmentSection.module.css';
 
 export interface CommitmentSectionProps {
@@ -19,7 +20,7 @@ export function CommitmentSection({ commitment }: CommitmentSectionProps) {
   return (
     <section aria-labelledby="commitment-title" className={styles.section}>
       <Container>
-        <div className={styles.card} data-theme="dark">
+        <div className={cx('image-zoom', styles.card)} data-theme="dark">
           <ContentImage
             image={commitment.image}
             sizes="(min-width: 64em) 80vw, 100vw"

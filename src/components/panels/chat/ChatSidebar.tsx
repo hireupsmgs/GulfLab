@@ -24,7 +24,13 @@ export function ChatSidebar({
   onHide,
 }: ChatSidebarProps) {
   return (
-    <aside id={id} className={styles.sidebar} aria-label={text.toggleSidebar}>
+    <aside
+      id={id}
+      className={styles.sidebar}
+      aria-label={text.toggleSidebar}
+      data-reveal="0.15"
+      data-reveal-from="side"
+    >
       <div className={styles.sidebarTop}>
         <h2 className={styles.sidebarTitle}>{text.title}</h2>
         <button

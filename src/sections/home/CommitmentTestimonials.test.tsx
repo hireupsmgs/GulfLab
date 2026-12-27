@@ -56,7 +56,7 @@ describe('CommitmentSection', () => {
     expect(within(region).getByRole('img', { name: 'Team on site' })).toBeInTheDocument();
     expect(within(region).getByRole('link', { name: 'Contact with our team' })).toHaveAttribute(
       'href',
-      '/contact',
+      '/?panel=contact',
     );
     expect(region.querySelector('[data-theme="dark"]')).not.toBeNull();
   });

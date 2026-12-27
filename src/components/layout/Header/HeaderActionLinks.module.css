@@ -69,10 +69,6 @@
   .download:hover .downloadIcon {
     background-color: color-mix(in srgb, var(--color-brand-accent), white 70%);
   }
-
-  .download.menu:hover {
-    text-decoration: underline;
-  }
 }
 
 /* Windows high contrast removes backgrounds: keep the icon circle visible with a ring. */

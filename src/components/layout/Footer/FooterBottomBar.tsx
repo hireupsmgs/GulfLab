@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { ContentImage } from '@/components/common/ContentImage/ContentImage';
+import { LinkLabel } from '@/components/common/LinkLabel/LinkLabel';
 import { SmartLink } from '@/components/common/SmartLink/SmartLink';
 import { Container } from '@/components/layout/Container/Container';
 import type { CommonContent } from '@/types/content';
@@ -27,7 +28,7 @@ export function FooterBottomBar({ bottomBar }: FooterBottomBarProps) {
               <Fragment key={link.label}>
                 {index > 0 && <Separator />}
                 <SmartLink href={link.href} className={styles.link}>
-                  {link.label}
+                  <LinkLabel>{link.label}</LinkLabel>
                 </SmartLink>
               </Fragment>
             ))}

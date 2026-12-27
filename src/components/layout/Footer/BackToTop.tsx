@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { Icon } from '@/components/common/Icon/Icon';
+import { LinkLabel } from '@/components/common/LinkLabel/LinkLabel';
 import { PAGE_TOP_ID } from '@/config/constants';
 import { cx } from '@/utils/cx';
 import styles from './BackToTop.module.css';
@@ -52,7 +53,7 @@ export function BackToTop({ label, className }: BackToTopProps) {
     <>
       <a ref={docked} href={`#${PAGE_TOP_ID}`} className={cx(styles.link, className)}>
         {square}
-        <span className={styles.label}>{label}</span>
+        <LinkLabel className={styles.label}>{label}</LinkLabel>
       </a>
       {floating && (
         <a href={`#${PAGE_TOP_ID}`} aria-label={label} className={styles.floating}>

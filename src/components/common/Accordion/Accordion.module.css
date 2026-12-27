@@ -53,6 +53,7 @@
   rotate: -90deg;
   transition:
     rotate var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard),
     background-color var(--duration-base) var(--ease-standard);
 }
 
@@ -65,6 +66,13 @@
   border-color: var(--gl-ink-tab);
   background-color: var(--gl-ink-tab);
   color: var(--color-text-on-dark);
+}
+
+@media (--hover) {
+  .summary:hover,
+  .summary:hover .indicator {
+    border-color: var(--gl-ink-tab);
+  }
 }
 
 /* Answer panel: #fefbef, 1px #a4a4a4 at 50%. Regular 20 #384556. */

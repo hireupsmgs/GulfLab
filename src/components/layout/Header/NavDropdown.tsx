@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { useLocation } from 'react-router';
 import { Icon } from '@/components/common/Icon/Icon';
+import { LinkLabel } from '@/components/common/LinkLabel/LinkLabel';
 import { SmartLink } from '@/components/common/SmartLink/SmartLink';
 import type { NAV_ICONS } from '@/content/schemas/common';
 import type { LinkContent } from '@/types/content';
@@ -106,7 +107,7 @@ export function NavDropdown({
         }}
       >
         {icon}
-        {label}
+        <LinkLabel>{label}</LinkLabel>
         <Icon name="expand-more" size="lg" className={styles.chevron} />
       </button>
       {feature ? (
@@ -117,14 +118,19 @@ export function NavDropdown({
             <p className={styles.featureTitle}>{feature.title}</p>
             <p className={styles.featureText}>{feature.description}</p>
             <SmartLink href={feature.link.href} className={styles.featureLink} onClick={close}>
-              {feature.link.label}
+              <LinkLabel>{feature.link.label}</LinkLabel>
               <Icon name="arrow-forward" size="md" />
             </SmartLink>
           </div>
           <ul className={styles.cards}>
             {items.map((item) => (
               <li key={item.href}>
-                <SmartLink href={item.href} className={styles.card} nav onClick={close}>
+                <SmartLink
+                  href={item.href}
+                  className={cx('card-lift', styles.card)}
+                  nav
+                  onClick={close}
+                >
                   {item.icon ? (
                     <span aria-hidden="true" className={styles.cardIcon} data-icon={item.icon} />
                   ) : null}

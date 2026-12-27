@@ -19,8 +19,11 @@
   list-style: none;
 }
 
+/* The shared underline (LinkLabel) in yellow, a little lower; it marks the current page too. */
 .link {
-  position: relative;
+  --underline-color: var(--color-brand-accent);
+  --underline-size: 2px;
+
   display: inline-flex;
   align-items: center;
   min-block-size: var(--touch-target);
@@ -30,23 +33,16 @@
   white-space: nowrap;
 }
 
-.link:hover {
-  color: var(--color-brand-accent);
+.link :global(.link-underline) {
+  padding-block-end: 0.3em;
 }
 
-/* Yellow underline marks the current page. */
-.link::after {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: 0.35rem;
-  block-size: 2px;
-  background-color: var(--color-brand-accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--duration-base) var(--ease-standard);
+.link[aria-current='page'] :global(.link-underline) {
+  background-size: 100% var(--underline-size);
 }
 
-.link:is(:focus-visible, [aria-current='page'])::after {
-  transform: scaleX(1);
+@media (--hover) {
+  .link:hover {
+    color: var(--color-brand-accent);
+  }
 }

@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
+import { createRequestId } from './enquiry';
 import { HttpError, NotConfiguredError } from './http/errors';
-import { createRequestId, EMPTY_QUOTE, sendQuoteRequest, validateQuote } from './quoteService';
+import { EMPTY_QUOTE, sendQuoteRequest, validateQuote } from './quoteService';
 
 const VALID = {
   ...EMPTY_QUOTE,

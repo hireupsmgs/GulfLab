@@ -156,16 +156,12 @@
 
 .ctaArrow {
   color: #191930;
-  transition: translate var(--duration-fast) var(--ease-standard);
 }
 
 @media (--hover) {
   .cta:hover {
     background-color: color-mix(in srgb, var(--color-brand-accent), white 25%);
-  }
-
-  .cta:hover .ctaArrow {
-    translate: calc(3px * var(--inline-direction)) 0;
+    box-shadow: var(--shadow-button-hover);
   }
 }
 

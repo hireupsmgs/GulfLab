@@ -1,5 +1,7 @@
 import type { AnchorHTMLAttributes, ReactNode } from 'react';
 import { Link, NavLink } from 'react-router';
+import { ROUTES } from '@/app/routes';
+import { PanelLink } from '@/components/common/PanelLink/PanelLink';
 import { VisuallyHidden } from '@/components/common/VisuallyHidden/VisuallyHidden';
 import { localizePath } from '@/config/localePath';
 import { useContent } from '@/hooks/useContent';
@@ -26,6 +28,7 @@ const isSitePath = (href: string) => href.startsWith('/');
  * The one link component for content links:
  * - site paths → client-side router links (no page reload) to the page in the current
  *   language; `nav` adds aria-current
+ * - the contact page → the contact form, over the current page as in the design
  * - external https → new tab, rel="noopener noreferrer", announced to screen readers
  * - #anchors, tel:, mailto: → plain links
  */
@@ -39,6 +42,14 @@ export function SmartLink({
 }: SmartLinkProps) {
   const a11y = useContent('common.a11y');
   const locale = useLocale();
+
+  if (href === ROUTES.contact) {
+    return (
+      <PanelLink panel="contact" {...rest}>
+        {children}
+      </PanelLink>
+    );
+  }
 
   if (isSitePath(href)) {
     const to = localizePath(href, locale);

@@ -12,8 +12,8 @@ export function indexablePaths(): string[] {
   const placeholders = new Set<RouteKey>(PLACEHOLDER_PAGES);
   return (
     (Object.keys(ROUTES) as RouteKey[])
-      // Search results are generated per visitor and marked noindex.
-      .filter((key) => !placeholders.has(key) && key !== 'search')
+      // Search results are generated per visitor and marked noindex; contact is a redirect.
+      .filter((key) => !placeholders.has(key) && key !== 'search' && key !== 'contact')
       .map((key) => ROUTES[key])
   );
 }

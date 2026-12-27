@@ -28,11 +28,6 @@
   white-space: nowrap;
 }
 
-a.item:hover .value,
-.address:hover {
-  text-decoration: underline;
-}
-
 .icon {
   flex: none;
   color: var(--color-brand-accent);

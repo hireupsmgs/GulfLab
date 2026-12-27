@@ -15,26 +15,12 @@
   text-decoration: none;
   text-transform: capitalize;
   cursor: pointer;
-  transition:
-    background-color var(--duration-fast) var(--ease-standard),
-    border-color var(--duration-fast) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard);
 }
 
 .button:disabled,
 .button[aria-disabled='true'] {
   cursor: not-allowed;
   opacity: 0.6;
-}
-
-.icon {
-  transition: translate var(--duration-fast) var(--ease-standard);
-}
-
-@media (--hover) {
-  .button:hover .icon {
-    translate: calc(2px * var(--inline-direction)) -2px;
-  }
 }
 
 /* "Contact With Us": solid yellow with dark text (13:1 contrast). */
@@ -45,8 +31,9 @@
 }
 
 @media (--hover) {
-  .primary:hover {
-    background-color: color-mix(in srgb, var(--color-brand-accent), black 8%);
+  .primary:not([aria-disabled='true']):hover {
+    background-color: color-mix(in srgb, var(--color-brand-accent), white 25%);
+    box-shadow: var(--shadow-button-hover);
   }
 }
 

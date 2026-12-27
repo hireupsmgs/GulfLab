@@ -9,6 +9,7 @@ describe('parseEnv', () => {
     expect(env).toEqual({
       apiBaseUrl: undefined,
       quoteApiUrl: undefined,
+      contactApiUrl: undefined,
       chatApiUrl: undefined,
       apiTimeoutMs: API_TIMEOUT_MS.DEFAULT,
       defaultLocale: DEFAULT_LOCALE,

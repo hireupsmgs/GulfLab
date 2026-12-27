@@ -267,10 +267,15 @@
   --duration-base: 250ms;
   --duration-slow: 400ms;
   /* Opening and closing the search page and the chat. */
-  --duration-page: 350ms;
-  --ease-page: ease-in-out;
+  --duration-morph: 280ms;
+  --ease-morph: cubic-bezier(0.45, 0, 0.25, 1);
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-emphasized: cubic-bezier(0.3, 0, 0, 1.3);
+  /* Hover effects (interactions.css): how far arrows and cards move, and their shadows. */
+  --arrow-shift: 4px;
+  --lift: 4px;
+  --shadow-lift: 0 14px 32px rgb(0 0 0 / 14%);
+  --shadow-button-hover: 0 4px 12px rgb(28 28 28 / 20%);
 
   /* ---------- Layers ---------- */
   --z-base: 0;

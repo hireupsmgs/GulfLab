@@ -110,7 +110,6 @@
 
 .link:is(:hover, :focus-visible) {
   color: var(--color-text-on-dark);
-  text-decoration: underline;
 }
 
 /* Location */
@@ -145,7 +144,23 @@
   text-transform: capitalize;
 }
 
-.directions:hover {
-  background-color: var(--color-brand-accent);
-  color: var(--gl-ink);
+@media (--hover) {
+  .directions:hover {
+    background-color: var(--color-brand-accent);
+    color: var(--gl-ink);
+  }
+
+  .socialLink:hover {
+    color: var(--color-brand-accent);
+  }
+}
+
+@media (--motion-ok) and (--hover) {
+  .socialLink :global(svg) {
+    transition: scale var(--duration-base) var(--ease-standard);
+  }
+
+  .socialLink:hover :global(svg) {
+    scale: 1.12;
+  }
 }

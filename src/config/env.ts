@@ -54,6 +54,7 @@ const envSchema = z.object({
       .default(DEFAULT_LOCALE),
   ),
   VITE_QUOTE_API_URL: z.preprocess(emptyToUndefined, urlSchema.optional()),
+  VITE_CONTACT_API_URL: z.preprocess(emptyToUndefined, urlSchema.optional()),
   VITE_CHAT_API_URL: z.preprocess(emptyToUndefined, urlSchema.optional()),
   VITE_SITE_URL: z.preprocess(emptyToUndefined, urlSchema.optional()),
 });
@@ -63,6 +64,8 @@ export interface AppEnv {
   readonly apiBaseUrl: string | undefined;
   /** Full URL that receives "Request a quote" submissions; undefined = not connected yet. */
   readonly quoteApiUrl: string | undefined;
+  /** Full URL that receives "Contact with us" messages; undefined = not connected yet. */
+  readonly contactApiUrl: string | undefined;
   /** Full URL of the chat assistant; undefined = not connected yet. */
   readonly chatApiUrl: string | undefined;
   readonly apiTimeoutMs: number;
@@ -88,6 +91,7 @@ export function parseEnv(raw: Record<string, unknown>): AppEnv {
   return Object.freeze({
     apiBaseUrl: data.VITE_API_BASE_URL,
     quoteApiUrl: data.VITE_QUOTE_API_URL,
+    contactApiUrl: data.VITE_CONTACT_API_URL,
     chatApiUrl: data.VITE_CHAT_API_URL,
     apiTimeoutMs: data.VITE_API_TIMEOUT_MS,
     defaultLocale: data.VITE_DEFAULT_LOCALE,

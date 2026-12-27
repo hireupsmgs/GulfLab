@@ -214,6 +214,7 @@
   .noticeButton:hover,
   .send:not([aria-disabled='true']):hover {
     background-color: color-mix(in srgb, var(--color-brand-accent), white 25%);
+    box-shadow: var(--shadow-button-hover);
   }
 }
 
@@ -357,6 +358,7 @@
   border: 2px solid #d1d9e4;
   border-radius: var(--gl-radius);
   background-color: var(--palette-white);
+  transition: border-color var(--duration-base) var(--ease-standard);
 }
 
 .box:has(.input:focus-visible) {

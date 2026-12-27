@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
 import { Icon } from '@/components/common/Icon/Icon';
+import { LinkLabel } from '@/components/common/LinkLabel/LinkLabel';
 import { PanelLink } from '@/components/common/PanelLink/PanelLink';
 import { SmartLink } from '@/components/common/SmartLink/SmartLink';
 import { VisuallyHidden } from '@/components/common/VisuallyHidden/VisuallyHidden';
@@ -90,7 +91,7 @@ export function SiteMenu({ nav, quoteLabel, actions, language, labels, className
               {nav.map((link) => (
                 <li key={link.href}>
                   <SmartLink href={link.href} className={styles.link} onClick={close} nav>
-                    {link.label}
+                    <LinkLabel>{link.label}</LinkLabel>
                     <Icon name="arrow-forward" size="md" className={styles.arrow} />
                   </SmartLink>
                 </li>

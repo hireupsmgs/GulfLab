@@ -1,3 +1,4 @@
+import { LinkLabel } from '@/components/common/LinkLabel/LinkLabel';
 import { SmartLink } from '@/components/common/SmartLink/SmartLink';
 import type { CommonContent } from '@/types/content';
 import { cx } from '@/utils/cx';
@@ -21,7 +22,7 @@ export function PrimaryNav({ items, label, className }: PrimaryNavProps) {
               <NavDropdown label={item.label} items={item.children} feature={item.feature} />
             ) : (
               <SmartLink href={item.href} className={styles.link} nav>
-                {item.label}
+                <LinkLabel>{item.label}</LinkLabel>
               </SmartLink>
             )}
           </li>

@@ -1,5 +1,6 @@
 import { ContentImage } from '@/components/common/ContentImage/ContentImage';
 import { Icon } from '@/components/common/Icon/Icon';
+import { LinkLabel } from '@/components/common/LinkLabel/LinkLabel';
 import { SmartLink } from '@/components/common/SmartLink/SmartLink';
 import type { CommonContent } from '@/types/content';
 import { cx } from '@/utils/cx';
@@ -61,7 +62,7 @@ export function FooterLinks({ columns, label, className }: FooterLinksProps) {
             {column.links.map((link) => (
               <li key={link.href + link.label}>
                 <SmartLink href={link.href} className={styles.link}>
-                  {link.label}
+                  <LinkLabel>{link.label}</LinkLabel>
                 </SmartLink>
               </li>
             ))}

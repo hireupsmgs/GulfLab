@@ -1,3 +1,4 @@
+import { enquiryEmailLink } from '@/components/panels/form/enquiryEmail';
 import type { QuoteValues } from '@/services/quoteService';
 import type { ToolsContent } from '@/types/content';
 
@@ -10,7 +11,7 @@ export function quoteEmailLink(
   const labelOf = (options: { id: string; label: string }[], id: string) =>
     options.find((option) => option.id === id)?.label ?? '';
   const { fields } = text;
-  const lines: [string, string][] = [
+  return enquiryEmailLink(address, text.emailSubject, [
     [fields.fullName, values.fullName],
     [fields.serviceLocation, labelOf(text.serviceLocations, values.serviceLocation)],
     [fields.mobileNumber, values.mobileNumber],
@@ -18,10 +19,5 @@ export function quoteEmailLink(
     [fields.serviceIndustry, labelOf(text.serviceIndustries, values.serviceIndustry)],
     [fields.enquiryType, labelOf(text.enquiryTypes, values.enquiryType)],
     [fields.comments, values.comments],
-  ];
-  const body = lines
-    .filter(([, value]) => value.trim() !== '')
-    .map(([label, value]) => `${label}: ${value.trim()}`)
-    .join('\r\n');
-  return `${address}?subject=${encodeURIComponent(text.emailSubject)}&body=${encodeURIComponent(body)}`;
+  ]);
 }

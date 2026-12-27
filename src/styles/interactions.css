@@ -1,0 +1,128 @@
+@import './media.css';
+
+/*
+ * Hover, focus and press effects shared by the whole site, so every link, button, arrow and card
+ * responds the same way. Components only add what is special about them (usually a colour).
+ *
+ *   .link-underline  text link: a line draws from the start of the text (see LinkLabel)
+ *   [data-icon]      arrows in links, buttons and lifted cards move the way they point
+ *   .card-lift       cards: rise slightly with a deeper shadow
+ *   .image-zoom      photo areas: the picture grows a little inside its frame
+ *
+ * Nothing here changes the layout: only colours, shadows and movement. "Start" and "forward"
+ * follow the reading direction, so Arabic is mirrored.
+ */
+
+:where(a, button, summary, input, select, textarea) {
+  transition:
+    color var(--duration-base) var(--ease-standard),
+    background-color var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard);
+}
+
+/* ---------- Underline ---------- */
+
+/* A background follows text over several lines; its size is what animates. */
+.link-underline {
+  background: linear-gradient(var(--underline-color, currentColor) 0 0) no-repeat
+    calc((1 - var(--inline-direction)) * 50%) 100% / 0 var(--underline-size, max(1px, 0.09em));
+  transition: background-size var(--duration-base) var(--ease-standard);
+}
+
+/* Also while pressed, for touch screens. */
+a.link-underline:is(:focus-visible, :active),
+:is(a, button):is(:focus-visible, :active) .link-underline {
+  background-size: 100% var(--underline-size, max(1px, 0.09em));
+}
+
+@media (--hover) {
+  a.link-underline:hover,
+  :is(a, button):not([aria-disabled='true']):hover .link-underline {
+    background-size: 100% var(--underline-size, max(1px, 0.09em));
+  }
+}
+
+/* ---------- Arrows ---------- */
+
+/* The link, button or card around an arrow switches it on; the arrow knows its direction. */
+@media (--motion-ok) {
+  :is(a, button, summary):is(:focus-visible, :active):not([aria-disabled='true']) {
+    --nudge: 1;
+  }
+
+  [data-icon='arrow-forward'],
+  [data-icon='arrow-outward'],
+  [data-icon='expand-more'],
+  [data-icon='chevron-down'] {
+    --shift: calc(var(--nudge, 0) * var(--arrow-shift));
+
+    transition: translate var(--duration-base) var(--ease-standard);
+  }
+
+  [data-icon='arrow-forward'] {
+    translate: calc(var(--shift) * var(--inline-direction)) 0;
+  }
+
+  [data-icon='arrow-outward'] {
+    translate: calc(var(--shift) / 2 * var(--inline-direction)) calc(var(--shift) / -2);
+  }
+
+  /* Inside a turned box (FAQ) this points the way the chevron does. */
+  [data-icon='expand-more'],
+  [data-icon='chevron-down'] {
+    translate: 0 calc(var(--shift) / 2);
+  }
+}
+
+@media (--motion-ok) and (--hover) {
+  :is(a, button, summary, .card-lift):hover:not([aria-disabled='true']) {
+    --nudge: 1;
+  }
+}
+
+/* ---------- Cards and pictures ---------- */
+.card-lift {
+  position: relative;
+  transition:
+    translate var(--duration-base) var(--ease-standard),
+    background-color var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard);
+}
+
+.card-lift:is(:focus-visible, :has(:focus-visible)) {
+  box-shadow: var(--lift-shadow, var(--shadow-lift));
+}
+
+@media (--hover) {
+  .card-lift:hover {
+    box-shadow: var(--lift-shadow, var(--shadow-lift));
+  }
+}
+
+/* Movement only for visitors who haven't asked for less of it. */
+@media (--motion-ok) {
+  .card-lift:is(:focus-visible, :has(:focus-visible)) {
+    translate: 0 calc(-1 * var(--lift));
+  }
+}
+
+@media (--motion-ok) and (--hover) {
+  .card-lift:hover {
+    translate: 0 calc(-1 * var(--lift));
+  }
+
+  /* Keeps the card hovered while it rises away from a pointer on its bottom edge. */
+  .card-lift:hover::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    block-size: calc(var(--lift) + 2px);
+  }
+
+  .image-zoom:hover img {
+    scale: 1.03;
+  }
+}

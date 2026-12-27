@@ -13,6 +13,7 @@ import '@/styles/tokens.css';
 import '@/styles/reset.css';
 import '@/styles/global.css';
 import '@/styles/typography.css';
+import '@/styles/interactions.css';
 import '@/styles/motion.css';
 import { RouterProvider } from 'react-router';
 import { AppProviders } from '@/app/providers/AppProviders';

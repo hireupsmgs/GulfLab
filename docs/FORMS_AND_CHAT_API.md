@@ -1,15 +1,17 @@
-# Quote form and chat: what the backend must provide
+# Quote form, contact form and chat: what the backend must provide
 
-The website side is finished, but **neither service exists yet**. The addresses and formats below are
+The website side is finished, but **none of these services exists yet**. The addresses and formats below are
 the website's proposal, not an existing API. If the backend team prefers other names, only
-`src/services/quoteService.ts` and `src/services/chatService.ts` need to change.
+`src/services/enquiry.ts` (both forms), `quoteService.ts`, `contactService.ts` and `chatService.ts` in
+the same folder need to change.
 
-| Variable             | Used by    | While it is empty                                                         |
-| -------------------- | ---------- | ------------------------------------------------------------------------- |
-| `VITE_QUOTE_API_URL` | Quote form | The form says online submission isn't available and offers a filled email |
-| `VITE_CHAT_API_URL`  | Chat       | The chat says it isn't connected and shows the contact details            |
+| Variable               | Used by      | While it is empty                                                         |
+| ---------------------- | ------------ | ------------------------------------------------------------------------- |
+| `VITE_QUOTE_API_URL`   | Quote form   | The form says online submission isn't available and offers a filled email |
+| `VITE_CONTACT_API_URL` | Contact form | The same as the quote form                                                |
+| `VITE_CHAT_API_URL`    | Chat         | The chat says it isn't connected and shows the contact details            |
 
-Both are full `https://` URLs and are **public**: never put a key in them. After changing one, rebuild
+All are full `https://` URLs and are **public**: never put a key in them. After changing one, rebuild
 and run `npm run nginx:config` (its origin is added to the CSP `connect-src`). If the API is on another
 domain, it must allow the site with CORS (`POST`, header `Content-Type`). Requests carry no cookies.
 
@@ -44,6 +46,24 @@ The server must also:
 3. Limit requests per visitor, and add a CAPTCHA if spam appears.
 4. Escape the text in emails and admin screens, and keep mail credentials on the server.
 
+## Contact form: `POST {VITE_CONTACT_API_URL}`
+
+```json
+{
+  "fullName": "",
+  "email": "name@example.com",
+  "mobileNumber": "+974 4407 6187",
+  "comments": "",
+  "acceptedTerms": true,
+  "locale": "en",
+  "requestId": "584b5b16f480abe346eef8087cee290d",
+  "website": ""
+}
+```
+
+Required: `email` and `acceptedTerms`. Answers, repeats and the server's own checks are the same as for
+the quote form.
+
 ## Chat: `POST {VITE_CHAT_API_URL}`
 
 ```json
@@ -75,6 +95,7 @@ The development server includes stand-ins that store nothing:
 
 ```sh
 VITE_QUOTE_API_URL=http://localhost:5173/__mock-api/quote
+VITE_CONTACT_API_URL=http://localhost:5173/__mock-api/contact
 VITE_CHAT_API_URL=http://localhost:5173/__mock-api/chat
 ```
 

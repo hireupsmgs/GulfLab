@@ -1,5 +1,6 @@
 import { Icon } from '@/components/common/Icon/Icon';
 import type { IconName } from '@/components/common/Icon/icons';
+import { LinkLabel } from '@/components/common/LinkLabel/LinkLabel';
 import { SmartLink } from '@/components/common/SmartLink/SmartLink';
 import { VisuallyHidden } from '@/components/common/VisuallyHidden/VisuallyHidden';
 import type { ContactItem } from '@/types/content';
@@ -40,7 +41,7 @@ export function ContactList({ items, variant = 'grid', className }: ContactListP
             {showLabel ? label : <VisuallyHidden>{label}</VisuallyHidden>}
             {item.href ? (
               <SmartLink href={item.href} className={styles.value}>
-                <span dir="ltr">{item.value}</span>
+                <LinkLabel dir="ltr">{item.value}</LinkLabel>
               </SmartLink>
             ) : (
               <span className={styles.value} dir="ltr">

@@ -1,3 +1,4 @@
+import { useReveal } from '@/hooks/useReveal';
 import { cx } from '@/utils/cx';
 import styles from './SectionHeading.module.css';
 
@@ -25,9 +26,11 @@ export function SectionHeading({
   tone = 'default',
   className,
 }: SectionHeadingProps) {
+  const ref = useReveal<HTMLDivElement>();
   const Heading = level === 2 ? 'h2' : 'h3';
   return (
     <div
+      ref={ref}
       className={cx(styles.heading, styles[align], className)}
       data-theme={tone === 'onDark' ? 'dark' : undefined}
     >

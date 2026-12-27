@@ -58,5 +58,4 @@ a.value {
 
 a.value:is(:hover, :focus-visible) {
   color: var(--color-text-on-dark);
-  text-decoration: underline;
 }

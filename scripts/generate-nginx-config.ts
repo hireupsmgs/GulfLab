@@ -20,14 +20,14 @@ const OUT_DIR = path.join(ROOT, 'deploy/nginx');
 /** Where docs/DEPLOYMENT.md tells you to copy the snippets on the server. */
 export const SERVER_SNIPPET_DIR = '/etc/nginx/snippets/gulf-labs';
 
-const { VITE_API_BASE_URL, VITE_QUOTE_API_URL, VITE_CHAT_API_URL } = loadEnv(
+const { VITE_API_BASE_URL, VITE_QUOTE_API_URL, VITE_CONTACT_API_URL, VITE_CHAT_API_URL } = loadEnv(
   'production',
   ROOT,
   'VITE_',
 );
 const headers = buildSecurityHeaders({
   apiBaseUrl: VITE_API_BASE_URL,
-  connectUrls: [VITE_QUOTE_API_URL, VITE_CHAT_API_URL],
+  connectUrls: [VITE_QUOTE_API_URL, VITE_CONTACT_API_URL, VITE_CHAT_API_URL],
   https: true,
 });
 

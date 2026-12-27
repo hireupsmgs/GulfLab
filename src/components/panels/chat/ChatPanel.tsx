@@ -4,6 +4,7 @@ import { ComingSoonButton } from '@/components/common/ComingSoonButton/ComingSoo
 import { Icon } from '@/components/common/Icon/Icon';
 import { PanelLink } from '@/components/common/PanelLink/PanelLink';
 import { SmartLink } from '@/components/common/SmartLink/SmartLink';
+import { playChatMorph } from '@/components/panels/chatMorph';
 import { PanelDialog } from '@/components/panels/PanelDialog';
 import { minWidthQuery } from '@/config/breakpoints';
 import { useContentNamespace } from '@/hooks/useContent';
@@ -65,7 +66,7 @@ export function ChatPanel({ open, onClose }: ChatPanelProps) {
 
   return (
     <PanelDialog
-      expand
+      onToggled={playChatMorph}
       open={open}
       label={text.title}
       header={common.header}
@@ -95,7 +96,7 @@ export function ChatPanel({ open, onClose }: ChatPanelProps) {
         )}
 
         <div className={styles.main} data-started={isStarted}>
-          <div className={styles.bar}>
+          <div className={styles.bar} data-reveal="0.2">
             {!sidebarOpen && (
               <button
                 type="button"
@@ -113,7 +114,7 @@ export function ChatPanel({ open, onClose }: ChatPanelProps) {
           </div>
 
           <div className={styles.scroller}>
-            <div className={isStarted ? 'visually-hidden' : styles.hero}>
+            <div className={isStarted ? 'visually-hidden' : styles.hero} data-reveal="0.25">
               <span className={styles.watermark} aria-hidden="true" dir="ltr">
                 {text.watermark}
               </span>
@@ -131,7 +132,13 @@ export function ChatPanel({ open, onClose }: ChatPanelProps) {
               </p>
             </div>
 
-            <div role="log" aria-label={text.log} className={styles.log} hidden={!isStarted}>
+            <div
+              role="log"
+              aria-label={text.log}
+              className={styles.log}
+              hidden={!isStarted}
+              data-reveal="0.25"
+            >
               {messages.map((message) => (
                 <div key={message.id} className={styles.message} data-from={message.from}>
                   <span className="visually-hidden">
@@ -195,9 +202,9 @@ export function ChatPanel({ open, onClose }: ChatPanelProps) {
               submit();
             }}
           >
-            <div className={styles.box}>
+            <div className={styles.box} data-reveal="0.3">
               <div className={styles.inputRow}>
-                <Avatar />
+                <Avatar morph="chat-avatar" />
                 <textarea
                   ref={inputRef}
                   className={styles.input}
@@ -243,7 +250,9 @@ export function ChatPanel({ open, onClose }: ChatPanelProps) {
                 </button>
               </div>
             </div>
-            <p className={styles.disclaimer}>{text.disclaimer}</p>
+            <p className={styles.disclaimer} data-reveal="0.3">
+              {text.disclaimer}
+            </p>
           </form>
         </div>
       </div>
@@ -251,7 +260,7 @@ export function ChatPanel({ open, onClose }: ChatPanelProps) {
   );
 }
 
-function Avatar() {
+function Avatar({ morph }: { morph?: string }) {
   return (
     <img
       src="/images/gl-chat-emblem-120.webp"
@@ -259,6 +268,7 @@ function Avatar() {
       width={52}
       height={52}
       className={styles.avatar}
+      data-morph={morph}
     />
   );
 }

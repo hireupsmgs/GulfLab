@@ -3,7 +3,6 @@ import { Icon } from '@/components/common/Icon/Icon';
 import type { IconName } from '@/components/common/Icon/icons';
 import { SmartLink, type SmartLinkProps } from '@/components/common/SmartLink/SmartLink';
 import { buttonClasses, type ButtonStyleProps } from './buttonClasses';
-import styles from './Button.module.css';
 
 interface ButtonContentProps {
   children: ReactNode;
@@ -15,7 +14,7 @@ function ButtonContent({ children, icon }: ButtonContentProps) {
   return (
     <>
       <span>{children}</span>
-      {icon && <Icon name={icon} size="md" className={styles.icon} />}
+      {icon && <Icon name={icon} size="md" />}
     </>
   );
 }

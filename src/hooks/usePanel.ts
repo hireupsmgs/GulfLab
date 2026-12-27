@@ -16,7 +16,7 @@ function withPanel(search: string, panel: Panel | null): string {
 }
 
 /**
- * The full-screen panel over the page (quote form or chat). It lives in the URL ("?panel=quote"),
+ * The full-screen panel over the page (quote form, contact form or chat). It lives in the URL ("?panel=quote"),
  * so the Back button closes it, it can be linked to, and it stays open when the language changes.
  */
 export function usePanel() {

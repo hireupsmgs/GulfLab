@@ -1,10 +1,6 @@
 @import '../../../styles/media.css';
 
 .header {
-  --header-logo-size: clamp(9.5rem, 7.5rem + 10vw, 22.3125rem);
-  /* Search and "Request a Quote" share this height. */
-  --header-button: var(--gl-button-md);
-
   position: sticky;
   /* The dark top bar and the glass bar below it stay pinned together. */
   inset-block-start: 0;
@@ -13,24 +9,6 @@
   padding-block-start: var(--safe-top);
   background: linear-gradient(var(--gl-surface-topbar), var(--gl-surface-topbar)) top / 100%
     var(--safe-top) no-repeat;
-}
-
-/*
- * From 1280px every size is the design's, in rem, so laptops show the same proportions as the
- * 1920 frame: logo 357×70 (21px below the line under the top bar), buttons 52px tall.
- */
-@media (--bp-lg) {
-  .header {
-    --header-logo-size: 22.3125rem;
-    --header-button: max(44px, 3.25rem);
-  }
-}
-
-/* With a mouse the 44px touch minimum isn't needed. */
-@media (--bp-lg) and (--hover) {
-  .header {
-    --header-button: 3.25rem;
-  }
 }
 
 /*
@@ -53,6 +31,10 @@
  * near-solid dark so the white links stay readable on any background.
  */
 .bar {
+  --header-logo-size: clamp(9.5rem, 7.5rem + 10vw, 22.3125rem);
+  /* Search and "Request a Quote" share this height. */
+  --header-button: var(--gl-button-md);
+
   position: relative;
   background-color: rgb(0 0 0 / 30%);
   box-shadow: 0 14px 12px rgb(0 0 0 / 32%);
@@ -62,6 +44,24 @@
   /* Figma: Medium. Browsers draw white-on-dark text heavier than Figma; Regular matches it. */
   font-weight: var(--font-weight-regular);
   transition: background-color var(--duration-base) var(--ease-standard);
+}
+
+/*
+ * From 1280px every size is the design's, in rem, so laptops show the same proportions as the
+ * 1920 frame: logo 357×70 (21px below the line under the top bar), buttons 52px tall.
+ */
+@media (--bp-lg) {
+  .bar {
+    --header-logo-size: 22.3125rem;
+    --header-button: max(44px, 3.25rem);
+  }
+}
+
+/* With a mouse the 44px touch minimum isn't needed. */
+@media (--bp-lg) and (--hover) {
+  .bar {
+    --header-button: 3.25rem;
+  }
 }
 
 .bar[data-solid='true'] {
@@ -131,6 +131,16 @@
   }
 }
 
+@media (--motion-ok) and (--hover) {
+  .search :global(svg) {
+    transition: scale var(--duration-base) var(--ease-standard);
+  }
+
+  .search:hover :global(svg) {
+    scale: 1.1;
+  }
+}
+
 /* "Request a Quote": yellow, 196×52 at 1920, Medium 16 #1c1c1c with a dark arrow. */
 .quote {
   display: none;
@@ -152,16 +162,12 @@
 
 .quoteArrow {
   color: #191930;
-  transition: translate var(--duration-fast) var(--ease-standard);
 }
 
 @media (--hover) {
   .quote:hover {
     background-color: color-mix(in srgb, var(--color-brand-accent), white 25%);
-  }
-
-  .quote:hover .quoteArrow {
-    translate: calc(3px * var(--inline-direction)) 0;
+    box-shadow: var(--shadow-button-hover);
   }
 }
 

@@ -9,7 +9,11 @@
   position: static;
 }
 
+/* The shared underline (LinkLabel), as in the rest of the navigation. */
 .trigger {
+  --underline-color: var(--color-brand-accent);
+  --underline-size: 2px;
+
   display: inline-flex;
   align-items: center;
   gap: var(--space-2xs);
@@ -24,16 +28,24 @@
   cursor: pointer;
 }
 
-.chevron {
-  transition: transform var(--duration-fast) var(--ease-standard);
+.trigger .chevron {
+  transition:
+    rotate var(--duration-base) var(--ease-standard),
+    translate var(--duration-base) var(--ease-standard);
 }
 
 .trigger[aria-expanded='true'] .chevron {
-  transform: rotate(180deg);
+  rotate: 180deg;
 }
 
-.trigger:hover {
-  color: var(--color-brand-accent);
+.trigger :global(.link-underline) {
+  padding-block-end: 0.3em;
+}
+
+@media (--hover) {
+  .trigger:hover {
+    color: var(--color-brand-accent);
+  }
 }
 
 .list {
@@ -189,19 +201,6 @@
   text-decoration: none;
 }
 
-.featureLink :global(svg) {
-  transition: translate var(--duration-base) var(--ease-standard);
-}
-
-.featureLink:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.featureLink:hover :global(svg) {
-  translate: calc(0.25rem * var(--inline-direction)) 0;
-}
-
 /* Service cards: 2 columns, 22px × 19px gaps. */
 .cards {
   display: grid;
@@ -230,9 +229,9 @@
   background-color: #1e1e1e;
   color: inherit;
   text-decoration: none;
-  transition:
-    background-color var(--duration-base) var(--ease-standard),
-    box-shadow var(--duration-base) var(--ease-standard);
+
+  --lift: 2px;
+  --lift-shadow: 0 7px 10px rgb(0 0 0 / 16%);
 }
 
 /* 42px box, black at 50%; the Figma icon is drawn as a mask so hover can recolour it. */

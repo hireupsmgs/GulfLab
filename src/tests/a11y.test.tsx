@@ -73,6 +73,16 @@ describe('accessibility (axe-core)', { timeout: 15_000 }, () => {
     await expectNoAxeViolations();
   });
 
+  it('contact form has no violations, with its errors shown', async () => {
+    renderRoute('/ar/drilling?panel=contact');
+    const dialog = await screen.findByRole('dialog', { name: 'تواصل معنا' }, LAZY);
+    await userEvent.click(within(dialog).getByRole('button', { name: 'إرسال' }));
+
+    // Only the dialog: axe in jsdom doesn't know that an open one makes the page behind it inert,
+    // so it would report the header, which the design shows in both, as a duplicate.
+    await expectNoAxeViolations(dialog);
+  });
+
   it('chat has no violations, with a question asked', async () => {
     renderRoute('/drilling?panel=chat');
     await userEvent.type(

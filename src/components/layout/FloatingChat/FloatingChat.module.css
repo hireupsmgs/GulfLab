@@ -1,5 +1,3 @@
-@import '../../../styles/media.css';
-
 .emblem {
   position: fixed;
   inset-inline-end: calc(var(--floating-chat-edge) + var(--safe-right));
@@ -10,27 +8,11 @@
   overflow: hidden;
   border-radius: 50%;
   box-shadow: 0 0 12px 4px rgb(255 204 0 / 55%);
-  transition: scale var(--duration-fast) var(--ease-standard);
+  transition: scale var(--duration-base) var(--ease-standard);
 }
 
 .emblem:hover {
   scale: 1.06;
-}
-
-/* Clicked: it grows while the chat opens out of it, and shrinks back when the chat closes. */
-@media (--motion-ok) {
-  .emblem {
-    transition: scale var(--duration-page) var(--ease-page);
-  }
-
-  .emblem:hover {
-    transition: scale var(--duration-fast) var(--ease-standard);
-  }
-
-  .emblem[data-open='true'] {
-    scale: 1.15;
-    transition: scale var(--duration-page) var(--ease-page);
-  }
 }
 
 .emblem:focus-visible {

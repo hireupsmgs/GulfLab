@@ -1,9 +1,15 @@
 import type { QueryClient } from '@tanstack/react-query';
-import { createBrowserRouter, type LoaderFunctionArgs, type RouteObject } from 'react-router';
-import { SUPPORTED_LOCALES } from '@/config/constants';
+import {
+  createBrowserRouter,
+  redirect,
+  type LoaderFunctionArgs,
+  type RouteObject,
+} from 'react-router';
+import { PANEL_PARAM, SUPPORTED_LOCALES } from '@/config/constants';
 import { localeFromPath, localizePath } from '@/config/localePath';
 import { loadContent, prefetchContent } from '@/content/prefetch';
 import type { ContentNamespace } from '@/content/registry';
+import { PageLoading } from '@/pages/PageStates';
 import { RouteErrorPage } from '@/pages/RouteErrorPage';
 import { AppLayout, AppLayoutFallback } from './layout/AppLayout';
 import { LocaleLayout } from './layout/LocaleLayout';
@@ -73,6 +79,12 @@ export function buildRoutes(queryClient?: QueryClient): RouteObject[] {
       // Typing only changes the query ("?q="): nothing to load again.
       shouldRevalidate: ({ currentUrl, nextUrl }) => currentUrl.pathname !== nextUrl.pathname,
       lazy: async () => ({ Component: (await import('@/pages/SearchPage')).SearchPage }),
+    },
+    {
+      // The design has no contact page: the form opens over the page, and closing it shows home.
+      path: localizePath(ROUTES.contact, locale),
+      Component: PageLoading, // until the redirect is done
+      loader: () => redirect(localizePath(`${ROUTES.home}?${PANEL_PARAM}=contact`, locale)),
     },
     ...PLACEHOLDER_PAGES.map((pageKey) => ({
       path: localizePath(ROUTES[pageKey], locale),

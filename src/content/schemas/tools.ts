@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { imageSchema, nonEmptyText } from './primitives';
 
-/** Text of the search page, the "Request a quote" form and the chat. */
+/** Text of the search page, the "Request a quote" and "Contact with us" forms and the chat. */
 
 const withToken = (token: string) =>
   nonEmptyText.refine((value) => value.includes(token), { error: `must contain ${token}` });
@@ -31,26 +31,10 @@ const searchSchema = z.object({
   watermark: nonEmptyText,
 });
 
-const quoteSchema = z.object({
-  titleLead: nonEmptyText,
-  titleAccent: nonEmptyText,
-  heading: nonEmptyText,
+/** Text around the fields of the quote and contact forms. */
+const enquiryText = {
   close: nonEmptyText,
-  image: imageSchema,
-  fields: z.object({
-    fullName: nonEmptyText,
-    serviceLocation: nonEmptyText,
-    mobileNumber: nonEmptyText,
-    email: nonEmptyText,
-    serviceIndustry: nonEmptyText,
-    enquiryType: nonEmptyText,
-    comments: nonEmptyText,
-  }),
   typeHere: nonEmptyText,
-  select: nonEmptyText,
-  serviceLocations: optionsSchema,
-  serviceIndustries: optionsSchema,
-  enquiryTypes: optionsSchema,
   terms: nonEmptyText,
   privacyLead: nonEmptyText,
   privacyLabel: nonEmptyText,
@@ -65,10 +49,44 @@ const quoteSchema = z.object({
   }),
   success: z.object({ title: nonEmptyText, message: nonEmptyText, done: nonEmptyText }),
   failure: nonEmptyText,
-  /** Shown while VITE_QUOTE_API_URL is not set. */
+  /** Shown while the form's API address is not set. */
   unavailable: nonEmptyText,
   emailCta: nonEmptyText,
   emailSubject: nonEmptyText,
+};
+
+export const enquiryTextSchema = z.object(enquiryText);
+
+const quoteSchema = z.object({
+  ...enquiryText,
+  titleLead: nonEmptyText,
+  titleAccent: nonEmptyText,
+  heading: nonEmptyText,
+  image: imageSchema,
+  fields: z.object({
+    fullName: nonEmptyText,
+    serviceLocation: nonEmptyText,
+    mobileNumber: nonEmptyText,
+    email: nonEmptyText,
+    serviceIndustry: nonEmptyText,
+    enquiryType: nonEmptyText,
+    comments: nonEmptyText,
+  }),
+  select: nonEmptyText,
+  serviceLocations: optionsSchema,
+  serviceIndustries: optionsSchema,
+  enquiryTypes: optionsSchema,
+});
+
+const contactSchema = z.object({
+  ...enquiryText,
+  title: nonEmptyText,
+  fields: z.object({
+    fullName: nonEmptyText,
+    email: nonEmptyText,
+    mobileNumber: nonEmptyText,
+    comments: nonEmptyText,
+  }),
 });
 
 const chatSchema = z.object({
@@ -114,6 +132,7 @@ const chatSchema = z.object({
 export const toolsContentSchema = z.object({
   search: searchSchema,
   quote: quoteSchema,
+  contact: contactSchema,
   chat: chatSchema,
   /** Note on controls that are drawn in the design but have no service behind them yet. */
   comingSoon: nonEmptyText,

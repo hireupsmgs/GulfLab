@@ -18,7 +18,10 @@
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
-  transition: opacity var(--duration-base) var(--ease-standard);
+  /* "scale": see .image-zoom in src/styles/interactions.css. */
+  transition:
+    opacity var(--duration-base) var(--ease-standard),
+    scale 350ms var(--ease-standard);
 }
 
 /* Placeholder: neutral block (with a soft shimmer when motion is allowed) until loaded. */

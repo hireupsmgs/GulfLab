@@ -72,6 +72,7 @@
   inline-size: 100%;
   padding-block-end: 0.875rem;
   border-block-end: 2px solid var(--gl-slate);
+  transition: border-color var(--duration-base) var(--ease-standard);
 }
 
 .form:focus-within {
@@ -259,7 +260,6 @@
 
 .resultArrow {
   color: var(--gl-blue);
-  transition: translate var(--duration-fast) var(--ease-standard);
 }
 
 @media (--hover) {
@@ -267,8 +267,9 @@
     background-color: rgb(255 255 255 / 80%);
   }
 
-  .result:hover .resultArrow {
-    translate: calc(4px * var(--inline-direction)) 0;
+  .askChat:hover {
+    background-color: color-mix(in srgb, var(--color-brand-accent), white 25%);
+    box-shadow: var(--shadow-button-hover);
   }
 }
 

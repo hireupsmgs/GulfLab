@@ -100,7 +100,7 @@ export function SearchPage() {
   const hasQuery = trimmed !== '';
 
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-morph="search-page">
       <PageMeta meta={page.meta} noindex />
       <span className={styles.backdrop} aria-hidden="true">
         <img
@@ -123,7 +123,7 @@ export function SearchPage() {
           else void navigate(localizePath(ROUTES.home, locale), { viewTransition: true });
         }}
       />
-      <Container className={styles.content}>
+      <Container className={styles.content} data-morph="search-content">
         <form
           role="search"
           className={styles.form}
@@ -132,7 +132,12 @@ export function SearchPage() {
             updateUrl('q', trimmed);
           }}
         >
-          <button type="submit" className={styles.iconButton} aria-label={text.submit}>
+          <button
+            type="submit"
+            className={styles.iconButton}
+            aria-label={text.submit}
+            data-morph="search-submit"
+          >
             <Icon name="search" className={styles.searchIcon} />
           </button>
           <input

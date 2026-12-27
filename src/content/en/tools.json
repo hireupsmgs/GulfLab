@@ -172,6 +172,38 @@
     "emailCta": "Send by email",
     "emailSubject": "Quote request from the website"
   },
+  "contact": {
+    "title": "Contact with us",
+    "close": "Close the contact form",
+    "fields": {
+      "fullName": "Full name",
+      "email": "Email",
+      "mobileNumber": "Mobile number",
+      "comments": "Comments"
+    },
+    "typeHere": "Type here",
+    "terms": "I accept Terms & Condition",
+    "privacyLead": "Mannai is committed to protecting your",
+    "privacyLabel": "Privacy details",
+    "submit": "Submit",
+    "sending": "Sending…",
+    "cancel": "Cancel",
+    "errors": {
+      "required": "This field is required.",
+      "email": "Enter a valid email address.",
+      "phone": "Enter a valid phone number, like +974 4407 6187.",
+      "terms": "Please accept the terms to continue."
+    },
+    "success": {
+      "title": "Thank you",
+      "message": "We have received your message. Our team will contact you soon.",
+      "done": "Close"
+    },
+    "failure": "We couldn’t send your message. Please try again, or send it by email.",
+    "unavailable": "Online submission isn’t available yet. Your details are still here: send them to us by email instead.",
+    "emailCta": "Send by email",
+    "emailSubject": "Message from the website"
+  },
   "chat": {
     "title": "Chat",
     "close": "Close",

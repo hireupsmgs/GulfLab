@@ -1,53 +1,222 @@
 @import './media.css';
 
 /*
- * Opening and leaving the search page: the old page shrinks slightly and fades out while the new
- * one grows to full size and fades in. These are pictures of the two pages drawn by the browser
- * (View Transitions), so no element on either page moves or is restyled. Browsers without
- * support, and visitors who prefer reduced motion, change pages at once.
+ * The header's search button turns into the search page, and back. The browser takes pictures of
+ * both states (View Transitions) and moves the shared elements between them:
+ *   search-surface  the button's box    ↔ the page's box: position, size and corners
+ *   search-icon     the button's icon   ↔ the icon in the search field
+ *   search-content, search-close  rise and fade in once the box is nearly open, and leave first
+ * Nothing on either page is restyled: the names exist only while the transition runs, marked by
+ * src/app/pageTransition.ts. The chat does the same in components/panels/chatMorph.ts.
+ * Browsers without support, and visitors who prefer reduced motion, change pages at once.
  */
-::view-transition-group(*),
-::view-transition-image-pair(*),
-::view-transition-old(*),
-::view-transition-new(*) {
+
+/* Any other transition the router repeats on back and forward: no animation. */
+:root:not([data-search-transition])::view-transition-group(root),
+:root:not([data-search-transition])::view-transition-old(root),
+:root:not([data-search-transition])::view-transition-new(root) {
   animation: none;
-}
-
-@media (--motion-ok) {
-  :root[data-search-transition]::view-transition-image-pair(root) {
-    isolation: isolate;
-  }
-
-  /* Added together, the two fades always make a full page: no blank or dim moment in between. */
-  :root[data-search-transition]::view-transition-old(root),
-  :root[data-search-transition]::view-transition-new(root) {
-    mix-blend-mode: plus-lighter;
-  }
-
-  :root[data-search-transition]::view-transition-old(root) {
-    animation: page-leave var(--duration-page) var(--ease-page) both;
-  }
-
-  :root[data-search-transition]::view-transition-new(root) {
-    animation: page-enter var(--duration-page) var(--ease-page) both;
-  }
-}
-
-@keyframes page-leave {
-  to {
-    opacity: 0;
-    scale: 0.97;
-  }
-}
-
-@keyframes page-enter {
-  from {
-    opacity: 0;
-    scale: 0.97;
-  }
 }
 
 /* Going back restores the scroll position at once instead of scrolling during the animation. */
 :root:active-view-transition {
   scroll-behavior: auto;
+}
+
+@media not (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}
+
+@media (--motion-ok) {
+  :root[data-search-transition]:active-view-transition {
+    [data-morph='search'],
+    [data-morph='search-page'] {
+      view-transition-name: search-surface;
+    }
+
+    [data-morph='search-content'] {
+      view-transition-name: search-content;
+    }
+
+    [data-morph='search-page'] > button {
+      view-transition-name: search-close;
+    }
+
+    :is([data-morph='search'], [data-morph='search-submit']) > svg {
+      view-transition-name: search-icon;
+    }
+
+    /* The dark top bar is the same on both sides: it stays put, above everything. */
+    [data-morph='header'] > :first-child {
+      view-transition-name: top-bar;
+    }
+  }
+
+  :root[data-search-transition] {
+    &::view-transition-group(*),
+    &::view-transition-old(*),
+    &::view-transition-new(*) {
+      animation-duration: var(--duration-morph);
+      animation-timing-function: var(--ease-morph);
+    }
+
+    &::view-transition-group(search-icon) {
+      z-index: 1;
+    }
+
+    &::view-transition-group(top-bar) {
+      z-index: 2;
+    }
+
+    &::view-transition-old(top-bar) {
+      display: none;
+    }
+
+    &::view-transition-new(top-bar) {
+      animation: none;
+    }
+
+    /* The page is uncovered at its real size inside the growing box, never stretched. */
+    &::view-transition-image-pair(search-surface) {
+      overflow: clip;
+    }
+
+    /* The page underneath stays as it is until the box covers it. */
+    &::view-transition-old(root),
+    &::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+
+    &::view-transition-old(search-surface),
+    &::view-transition-new(search-surface) {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: none;
+      object-position: right top;
+      mix-blend-mode: normal;
+    }
+  }
+
+  :root[data-search-transition][dir='rtl'] {
+    &::view-transition-old(search-surface),
+    &::view-transition-new(search-surface) {
+      object-position: left top;
+    }
+  }
+
+  :root[data-search-transition='open'] {
+    &::view-transition-image-pair(search-surface) {
+      animation: morph-corners var(--duration-morph) var(--ease-morph) both;
+    }
+
+    &::view-transition-old(search-surface) {
+      animation: morph-hide-early var(--duration-morph) linear both;
+    }
+
+    &::view-transition-new(search-surface) {
+      animation: morph-show-early var(--duration-morph) linear both;
+    }
+
+    &::view-transition-new(root) {
+      animation: morph-show-last var(--duration-morph) linear both;
+    }
+
+    &::view-transition-new(search-content),
+    &::view-transition-new(search-close) {
+      animation: morph-show-late var(--duration-morph) linear both;
+    }
+  }
+
+  /* The same animations, played backwards. */
+  :root[data-search-transition='close'] {
+    &::view-transition-image-pair(search-surface) {
+      animation: morph-corners var(--duration-morph) var(--ease-morph) reverse both;
+    }
+
+    &::view-transition-old(search-surface) {
+      z-index: 1;
+      animation: morph-show-early var(--duration-morph) linear reverse both;
+    }
+
+    &::view-transition-new(search-surface) {
+      animation: morph-hide-early var(--duration-morph) linear reverse both;
+    }
+
+    &::view-transition-old(root) {
+      z-index: 1;
+      animation: morph-show-last var(--duration-morph) linear reverse both;
+    }
+
+    &::view-transition-old(search-content),
+    &::view-transition-old(search-close) {
+      animation: morph-show-late var(--duration-morph) linear reverse both;
+    }
+  }
+}
+
+@keyframes morph-corners {
+  from {
+    border-radius: var(--gl-radius);
+  }
+
+  50% {
+    border-radius: 1.5rem;
+  }
+
+  to {
+    border-radius: 0;
+  }
+}
+
+@keyframes morph-show-early {
+  from {
+    opacity: 0;
+  }
+
+  25%,
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes morph-hide-early {
+  from {
+    opacity: 1;
+  }
+
+  25%,
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes morph-show-late {
+  from,
+  30% {
+    opacity: 0;
+    translate: 0 1rem;
+    animation-timing-function: ease-out;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes morph-show-last {
+  from,
+  70% {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }

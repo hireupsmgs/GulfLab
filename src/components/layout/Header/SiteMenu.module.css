@@ -119,13 +119,6 @@
 
 .arrow {
   color: var(--color-brand-primary);
-  transition: translate var(--duration-fast) var(--ease-standard);
-}
-
-@media (--hover) {
-  .link:hover .arrow {
-    translate: calc(var(--space-3xs) * var(--inline-direction)) 0;
-  }
 }
 
 /* Only where the header bar hides its own quote button. */
@@ -147,6 +140,13 @@
 @media (--bp-sm) {
   .quote {
     display: none;
+  }
+}
+
+@media (--hover) {
+  .quote:hover {
+    background-color: color-mix(in srgb, var(--color-brand-accent), white 25%);
+    box-shadow: var(--shadow-button-hover);
   }
 }
 

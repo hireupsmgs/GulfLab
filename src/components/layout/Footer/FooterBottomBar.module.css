@@ -79,10 +79,6 @@
   text-decoration: none;
 }
 
-.link:is(:hover, :focus-visible) {
-  text-decoration: underline;
-}
-
 .powered {
   display: flex;
   flex: none;

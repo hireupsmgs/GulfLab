@@ -40,43 +40,33 @@
 }
 
 /*
- * The chat: 97% → 100% from the middle of the chat button, with a fade, and the same in reverse.
- * "allow-discrete" keeps the dialog on screen until the closing animation has finished.
+ * The chat opens out of the chat button and closes back into it (chatMorph.ts). "allow-discrete"
+ * keeps the closed dialog on screen until that has finished.
  */
 @media (--motion-ok) {
-  .expand {
-    --button-middle: calc(var(--floating-chat-edge) + var(--floating-chat-size) / 2);
-
+  .morph {
     /* While closing it is no longer modal: hold it in place, and let clicks reach the page. */
     position: fixed;
     inset: 0;
     z-index: var(--z-dialog);
-    transform-origin: calc(100% - var(--button-middle)) calc(100% - var(--button-middle));
     opacity: 0;
-    scale: 0.97;
     pointer-events: none;
-    transition-property: opacity, scale, display, overlay;
-    transition-duration: var(--duration-page);
-    transition-timing-function: var(--ease-page);
+  }
+
+  .morph,
+  .morph[open] {
+    transition-property: display, overlay;
+    transition-duration: var(--duration-morph);
+    transition-timing-function: linear;
     transition-behavior: allow-discrete;
   }
 
-  :global([dir='rtl']) .expand {
-    transform-origin: var(--button-middle) calc(100% - var(--button-middle));
-  }
-
-  .expand[open] {
+  .morph[open] {
     opacity: 1;
-    scale: none;
     pointer-events: auto;
-    transition-property: opacity, scale, display, overlay;
-    transition-duration: var(--duration-page);
-    transition-timing-function: var(--ease-page);
-    transition-behavior: allow-discrete;
 
     @starting-style {
-      opacity: 0;
-      scale: 0.97;
+      opacity: 1;
     }
   }
 }

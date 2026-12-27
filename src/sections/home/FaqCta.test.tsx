@@ -67,6 +67,6 @@ describe('CtaSection', () => {
     expect(within(region).getByRole('heading', { level: 2 })).toHaveTextContent(cta.title);
     expect(within(region).getByText('Connect with Gulf Laboratories.')).toBeInTheDocument();
     const link = within(region).getByRole('link', { name: 'Contact with us' });
-    expect(link).toHaveAttribute('href', '/contact');
+    expect(link).toHaveAttribute('href', '/?panel=contact');
   });
 });

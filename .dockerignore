@@ -1,0 +1,46 @@
+# Installed and built inside the image
+node_modules
+dist
+dist-ssr
+coverage
+stats.html
+*.tsbuildinfo
+
+# Git
+.git
+.gitignore
+.husky
+
+# Local environment files (may hold secrets). VITE_ values are passed as build arguments.
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+
+# Logs and temporary files
+logs
+**/*.log
+**/*.tmp
+**/*.temp
+**/*.local
+**/*.swp
+**/.DS_Store
+**/Thumbs.db
+
+# Editors
+.vscode
+.idea
+.editorconfig
+
+# Not used by the build: Nginx files, raw design exports, reports, documentation
+deploy/nginx
+design-src
+reports
+docs
+README.md
+
+# Docker's own files
+Dockerfile
+.dockerignore
+docker-compose*.yml

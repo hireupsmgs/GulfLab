@@ -45,14 +45,15 @@ Set these in `.env.local` (never committed). Only `VITE_` variables exist: they 
 the public bundle, so **never put secrets, keys or tokens here**. Values are validated at start-up
 (`src/config/env.ts`) and an invalid value stops the app with a message naming the variable.
 
-| Variable              | Default | Purpose                                                                             |
-| --------------------- | ------- | ----------------------------------------------------------------------------------- |
-| `VITE_API_BASE_URL`   | empty   | Content API base URL. Empty = use the bundled JSON only.                            |
-| `VITE_QUOTE_API_URL`  | empty   | Receives the quote form ([docs](docs/FORMS_AND_CHAT_API.md)). Empty = offers email. |
-| `VITE_CHAT_API_URL`   | empty   | Chat assistant ([docs](docs/FORMS_AND_CHAT_API.md)). Empty = shows contact details. |
-| `VITE_API_TIMEOUT_MS` | `8000`  | Total time budget for an API request, retries included.                             |
-| `VITE_DEFAULT_LOCALE` | `en`    | Content language: `en` or `ar`.                                                     |
-| `VITE_SITE_URL`       | empty   | Public site URL. Turns on canonical links, `og:url` and `sitemap.xml`.              |
+| Variable               | Default | Purpose                                                                               |
+| ---------------------- | ------- | ------------------------------------------------------------------------------------- |
+| `VITE_API_BASE_URL`    | empty   | Content API base URL. Empty = use the bundled JSON only.                              |
+| `VITE_QUOTE_API_URL`   | empty   | Receives the quote form ([docs](docs/FORMS_AND_CHAT_API.md)). Empty = offers email.   |
+| `VITE_CONTACT_API_URL` | empty   | Receives the contact form ([docs](docs/FORMS_AND_CHAT_API.md)). Empty = offers email. |
+| `VITE_CHAT_API_URL`    | empty   | Chat assistant ([docs](docs/FORMS_AND_CHAT_API.md)). Empty = shows contact details.   |
+| `VITE_API_TIMEOUT_MS`  | `8000`  | Total time budget for an API request, retries included.                               |
+| `VITE_DEFAULT_LOCALE`  | `en`    | Content language: `en` or `ar`.                                                       |
+| `VITE_SITE_URL`        | empty   | Public site URL. Turns on canonical links, `og:url` and `sitemap.xml`.                |
 
 ## Scripts
 

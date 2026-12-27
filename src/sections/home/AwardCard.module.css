@@ -5,6 +5,8 @@
   align-content: start;
   gap: clamp(0.5rem, 0.4rem + 0.4vw, 0.875rem);
   block-size: 100%;
+
+  --lift-shadow: none; /* the panel below casts it: the card itself has no box */
 }
 
 /* 666×469 dark panel, 2px white border at 11%, certificate (524×415) centred. */
@@ -16,11 +18,25 @@
   margin-block-end: clamp(1.25rem, 1rem + 1vw, 2.25rem);
   border: 2px solid rgb(255 255 255 / 11%);
   background-color: #393f44;
+  transition: box-shadow var(--duration-base) var(--ease-standard);
 }
 
 .cert {
   inline-size: 78.7%;
   block-size: auto;
+  transition: scale 350ms var(--ease-standard);
+}
+
+@media (--hover) {
+  .card:hover .media {
+    box-shadow: var(--shadow-lift);
+  }
+}
+
+@media (--motion-ok) and (--hover) {
+  .card:hover .cert {
+    scale: 1.03;
+  }
 }
 
 /* Yellow "AWARDS" tag (103×60) over the panel's bottom-left edge. */
@@ -61,10 +77,6 @@
   text-decoration: none;
 }
 
-.titleLink:hover {
-  text-decoration: underline;
-}
-
 .description {
   margin: 0;
   color: var(--gl-slate);
@@ -91,9 +103,6 @@
   background: none;
   color: var(--gl-slate);
   cursor: pointer;
-  transition:
-    background-color var(--duration-fast) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard);
 }
 
 .action[aria-pressed='true'] {

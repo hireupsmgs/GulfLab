@@ -34,15 +34,9 @@
   border-radius: var(--radius-pill);
   background-color: var(--color-brand-accent);
   color: var(--color-text-on-accent);
-  transition: translate var(--duration-fast) var(--ease-standard);
 }
 
-@media (--hover) {
-  .link:hover .circle {
-    translate: calc(3px * var(--inline-direction)) 0;
-  }
-
-  .link:hover .label {
-    text-decoration-thickness: 2px;
-  }
+/* The design's underline stays; on hover a stronger one draws over it. */
+.label :global(.link-underline) {
+  --underline-size: 2px;
 }

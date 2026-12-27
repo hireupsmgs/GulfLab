@@ -1,4 +1,5 @@
 import { Icon } from '@/components/common/Icon/Icon';
+import { LinkLabel } from '@/components/common/LinkLabel/LinkLabel';
 import { SmartLink } from '@/components/common/SmartLink/SmartLink';
 import { LOCALE_FORMAT } from '@/config/constants';
 import { useLocale } from '@/i18n/LocaleContext';
@@ -22,7 +23,7 @@ export function SearchResults({ results, types }: SearchResultsProps) {
           <SmartLink href={href} className={styles.result}>
             <span className={styles.tag}>{types[type]}</span>{' '}
             <span className={styles.resultText}>
-              <span className={styles.resultTitle}>{title}</span>{' '}
+              <LinkLabel className={styles.resultTitle}>{title}</LinkLabel>{' '}
               {date && (
                 <span className={styles.resultMeta}>
                   {[formatDate(date, LOCALE_FORMAT[locale]), source].filter(Boolean).join(' | ')}

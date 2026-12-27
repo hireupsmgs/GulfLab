@@ -43,6 +43,9 @@
 
 .outline .arrow {
   color: var(--gl-blue);
+  transition:
+    translate var(--duration-base) var(--ease-standard),
+    color var(--duration-base) var(--ease-standard);
 }
 
 /* Bold 22 yellow, underlined (on dark photos and bands). */
@@ -60,14 +63,24 @@
   text-underline-offset: 0.2em;
 }
 
+/* The design's underline stays; on hover a white one draws over it. */
+.text .label :global(.link-underline) {
+  --underline-color: var(--color-text-on-dark);
+  --underline-size: 2px;
+}
+
 .arrow {
   flex: none;
-  transition: translate var(--duration-fast) var(--ease-standard);
 }
 
 @media (--hover) {
   .solid:hover {
     background-color: color-mix(in srgb, var(--color-brand-accent), white 25%);
+    box-shadow: var(--shadow-button-hover);
+  }
+
+  .text:hover {
+    color: color-mix(in srgb, var(--color-brand-accent), white 35%);
   }
 
   .outline:hover {
@@ -77,9 +90,5 @@
 
   .outline:hover .arrow {
     color: inherit;
-  }
-
-  .link:hover .arrow {
-    translate: calc(3px * var(--inline-direction)) 0;
   }
 }

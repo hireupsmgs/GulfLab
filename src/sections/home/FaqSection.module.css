@@ -1,3 +1,5 @@
+@import '../../styles/media.css';
+
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -21,8 +23,10 @@
   cursor: pointer;
 }
 
-.chip:hover {
-  border-color: var(--gl-ink);
+@media (--hover) {
+  .chip:hover {
+    border-color: var(--gl-ink);
+  }
 }
 
 .chip[aria-pressed='true'] {

@@ -43,7 +43,7 @@ describe('TopBar', () => {
     renderWithProviders(<TopBar topBar={topBar} language={language} />);
     const group = screen.getByRole('group', { name: 'Language' });
 
-    expect(within(group).getByText('En')).toHaveAttribute('aria-current', 'true');
+    expect(within(group).getByRole('link', { name: 'En' })).toHaveAttribute('aria-current', 'true');
     expect(within(group).getByRole('button', { name: 'عربي' })).toHaveAttribute(
       'aria-disabled',
       'true',

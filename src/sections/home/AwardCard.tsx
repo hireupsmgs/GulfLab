@@ -5,6 +5,7 @@ import { SmartLink } from '@/components/common/SmartLink/SmartLink';
 import { localizePath } from '@/config/localePath';
 import { useLocale } from '@/i18n/LocaleContext';
 import type { ImageContent } from '@/types/content';
+import { cx } from '@/utils/cx';
 import styles from './AwardCard.module.css';
 
 export interface AwardCardProps {
@@ -59,14 +60,14 @@ export function AwardCard({
   };
 
   return (
-    <article className={styles.card}>
+    <article className={cx('card-lift', styles.card)}>
       <div className={styles.media}>
         <ContentImage image={image} sizes="(min-width: 80em) 524px, 80vw" className={styles.cert} />
         <span className={styles.tag}>{tag}</span>
       </div>
       <p className={styles.meta}>{meta}</p>
       <h3 className={styles.title}>
-        <SmartLink href={href} className={styles.titleLink}>
+        <SmartLink href={href} className={cx('link-underline', styles.titleLink)}>
           {title}
         </SmartLink>
       </h3>

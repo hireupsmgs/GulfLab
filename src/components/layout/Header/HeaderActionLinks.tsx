@@ -1,4 +1,5 @@
 import { Icon } from '@/components/common/Icon/Icon';
+import { LinkLabel } from '@/components/common/LinkLabel/LinkLabel';
 import { SmartLink } from '@/components/common/SmartLink/SmartLink';
 import { VisuallyHidden } from '@/components/common/VisuallyHidden/VisuallyHidden';
 import type { LinkContent } from '@/types/content';
@@ -44,7 +45,11 @@ export function DownloadLink({ link, variant = 'bar', className, onClick }: Acti
       <span className={styles.downloadIcon}>
         <Icon name="download" size="lg" />
       </span>
-      {variant === 'menu' ? link.label : <VisuallyHidden>{link.label}</VisuallyHidden>}
+      {variant === 'menu' ? (
+        <LinkLabel>{link.label}</LinkLabel>
+      ) : (
+        <VisuallyHidden>{link.label}</VisuallyHidden>
+      )}
     </a>
   );
 }

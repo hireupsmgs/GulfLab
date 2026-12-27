@@ -1,4 +1,5 @@
 import { Icon, type IconProps } from '@/components/common/Icon/Icon';
+import { LinkLabel } from '@/components/common/LinkLabel/LinkLabel';
 import { SmartLink } from '@/components/common/SmartLink/SmartLink';
 import { VisuallyHidden } from '@/components/common/VisuallyHidden/VisuallyHidden';
 import { Container } from '@/components/layout/Container/Container';
@@ -48,7 +49,7 @@ export function TopBar({ topBar, language }: TopBarProps) {
         <SmartLink href={address.href} className={cx(styles.item, styles.address)}>
           <Icon name="location" size="md" className={styles.icon} />
           <VisuallyHidden>{address.label}: </VisuallyHidden>
-          {address.value}
+          <LinkLabel>{address.value}</LinkLabel>
         </SmartLink>
         <ul className={styles.contacts}>
           {contacts.map((item) => {
@@ -57,9 +58,9 @@ export function TopBar({ topBar, language }: TopBarProps) {
                 <ContactIcon type={item.type} />
                 <VisuallyHidden>{item.label}: </VisuallyHidden>
                 {/* Phone numbers read left to right in every language. */}
-                <span className={styles.value} dir="ltr">
+                <LinkLabel className={styles.value} dir="ltr">
                   {item.value}
-                </span>
+                </LinkLabel>
               </>
             );
             return (

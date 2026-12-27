@@ -32,7 +32,7 @@ export const LOCAL_DEV_HOSTNAMES: readonly string[] = ['localhost', '127.0.0.1',
 
 /** Full-screen panels opened over any page with "?panel=…" in the URL. */
 export const PANEL_PARAM = 'panel';
-export const PANELS = ['quote', 'chat'] as const;
+export const PANELS = ['quote', 'contact', 'chat'] as const;
 export type Panel = (typeof PANELS)[number];
 
 /** id of the page's <main> element; the skip link targets it. */

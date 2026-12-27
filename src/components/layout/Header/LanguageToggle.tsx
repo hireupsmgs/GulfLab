@@ -1,6 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { Fragment, useId, type MouseEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
+import { LinkLabel } from '@/components/common/LinkLabel/LinkLabel';
 import { LOCALE_DIRECTION, type Locale } from '@/config/constants';
 import { localizePath } from '@/config/localePath';
 import { loadContent } from '@/content/prefetch';
@@ -76,7 +77,7 @@ export function LanguageToggle({ language, variant = 'box', className }: Languag
                 void switchTo(event, option.locale);
               }}
             >
-              {option.label}
+              <LinkLabel>{option.label}</LinkLabel>
             </Link>
           ) : (
             <span className={styles.pending}>

@@ -3,6 +3,7 @@ import { FeatureItem } from '@/components/common/FeatureItem/FeatureItem';
 import { Section } from '@/components/layout/Section/Section';
 import type { SectionVariant } from '@/components/layout/Section/sectionVariants';
 import { SectionHeading } from '@/components/layout/SectionHeading/SectionHeading';
+import { useReveal } from '@/hooks/useReveal';
 import type { HomeContent } from '@/types/content';
 import { cx } from '@/utils/cx';
 import styles from './FeatureGridSection.module.css';
@@ -29,6 +30,7 @@ export function FeatureGridSection({
   boxed = false,
   letter,
 }: FeatureGridSectionProps) {
+  const gridRef = useReveal<HTMLUListElement>();
   const titleId = `${id}-title`;
   return (
     <Section variant={variant} labelledBy={titleId} className={styles.section}>
@@ -48,7 +50,7 @@ export function FeatureGridSection({
         title={content.title}
         description={content.description}
       />
-      <ul className={cx(styles.grid, columns === 4 ? styles.four : styles.three)}>
+      <ul ref={gridRef} className={cx(styles.grid, columns === 4 ? styles.four : styles.three)}>
         {content.items.map((item) => (
           <FeatureItem
             key={item.id}

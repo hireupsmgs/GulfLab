@@ -56,7 +56,10 @@ describe('HeroSection', () => {
     const { container } = renderWithProviders(<HeroSection hero={hero} />);
 
     expect(screen.getByText('Precision you can trust')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Contact us' })).toHaveAttribute('href', '/contact');
+    expect(screen.getByRole('link', { name: 'Contact us' })).toHaveAttribute(
+      'href',
+      '/?panel=contact',
+    );
     // Dotted line and glow are presentational.
     container.querySelectorAll('img').forEach((img) => {
       expect(img).toHaveAttribute('alt', '');

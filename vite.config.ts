@@ -46,11 +46,13 @@ function preloadPrimaryFont(): Plugin {
 }
 
 export default defineConfig(({ mode }) => {
-  const { VITE_API_BASE_URL, VITE_QUOTE_API_URL, VITE_CHAT_API_URL, VITE_SITE_URL } = loadEnv(
-    mode,
-    process.cwd(),
-    'VITE_',
-  );
+  const {
+    VITE_API_BASE_URL,
+    VITE_QUOTE_API_URL,
+    VITE_CONTACT_API_URL,
+    VITE_CHAT_API_URL,
+    VITE_SITE_URL,
+  } = loadEnv(mode, process.cwd(), 'VITE_');
   return {
     plugins: [
       react(),
@@ -70,7 +72,7 @@ export default defineConfig(({ mode }) => {
     preview: {
       headers: buildSecurityHeaders({
         apiBaseUrl: VITE_API_BASE_URL,
-        connectUrls: [VITE_QUOTE_API_URL, VITE_CHAT_API_URL],
+        connectUrls: [VITE_QUOTE_API_URL, VITE_CONTACT_API_URL, VITE_CHAT_API_URL],
         https: false,
       }),
     },

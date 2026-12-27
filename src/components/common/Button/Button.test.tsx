@@ -32,13 +32,13 @@ describe('Button', () => {
 describe('ButtonLink', () => {
   it('navigates with a router link styled as a button', () => {
     renderWithProviders(
-      <ButtonLink href="/contact" variant="primary" fullWidth>
+      <ButtonLink href="/drilling" variant="primary" fullWidth>
         Contact with us
       </ButtonLink>,
     );
     const link = screen.getByRole('link', { name: 'Contact with us' });
 
-    expect(link).toHaveAttribute('href', '/contact');
+    expect(link).toHaveAttribute('href', '/drilling');
     expect(link).toHaveClass('button', 'primary', 'fullWidth');
   });
 

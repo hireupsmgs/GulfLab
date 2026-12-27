@@ -66,9 +66,6 @@
   text-transform: capitalize;
   white-space: nowrap;
   scroll-snap-align: start;
-  transition:
-    background-color var(--duration-fast) var(--ease-standard),
-    border-color var(--duration-fast) var(--ease-standard);
 }
 
 @media (--bp-md) {

@@ -1,7 +1,7 @@
 import { useId, type ReactNode } from 'react';
 import { Icon } from '@/components/common/Icon/Icon';
 import { cx } from '@/utils/cx';
-import styles from './QuotePanel.module.css';
+import styles from './EnquiryForm.module.css';
 
 /** Attributes the control inside a field needs to be connected to its label and error. */
 export interface ControlProps {
@@ -12,7 +12,7 @@ export interface ControlProps {
   'aria-describedby': string | undefined;
 }
 
-export interface QuoteFieldProps {
+export interface FormFieldProps {
   label: string;
   required?: boolean;
   error?: string;
@@ -23,7 +23,7 @@ export interface QuoteFieldProps {
 }
 
 /** Label, control and error message of one form field. */
-export function QuoteField({ label, required, error, wide, dropdown, children }: QuoteFieldProps) {
+export function FormField({ label, required, error, wide, dropdown, children }: FormFieldProps) {
   const id = useId();
   const errorId = `${id}-error`;
   return (
