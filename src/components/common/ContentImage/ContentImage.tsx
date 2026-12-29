@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { withBase } from '@/config/basePath';
 import type { ImageContent } from '@/types/content';
 import { cx } from '@/utils/cx';
 import styles from './ContentImage.module.css';
@@ -17,7 +18,7 @@ export interface ContentImageProps {
 type Status = 'loading' | 'loaded' | 'error';
 
 function toSrcSet(image: ImageContent): string | undefined {
-  return image.srcSet?.map(({ src, width }) => `${src} ${String(width)}w`).join(', ');
+  return image.srcSet?.map(({ src, width }) => `${withBase(src)} ${String(width)}w`).join(', ');
 }
 
 function ContentImageInner({
@@ -55,7 +56,7 @@ function ContentImageInner({
         <img
           ref={imgRef}
           className={styles.image}
-          src={image.src}
+          src={withBase(image.src)}
           srcSet={toSrcSet(image)}
           sizes={image.srcSet ? (sizes ?? `${String(image.width)}px`) : undefined}
           alt={image.alt}

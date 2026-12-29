@@ -1,11 +1,11 @@
 /**
  * Production web server for the built site (dist/). Node.js built-ins only, no packages.
  *
- *   node server.mjs --prepare   build step: saves the security headers and page list into dist/
+ *   node server.mjs --prepare   build step: saves the security headers, page list and base path into dist/
  *   node server.mjs             serves dist/ on 0.0.0.0:3000 (PORT and HOST change that)
  *
- * The headers and pages come from deploy/securityHeaders.ts and src/app/routes.ts, so they always
- * match the build. The server refuses to start without them rather than run unprotected.
+ * These come from deploy/securityHeaders.ts, src/app/routes.ts and src/config/basePath.ts, so they
+ * always match the build. The server refuses to start without them rather than run unprotected.
  */
 import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
@@ -52,6 +52,7 @@ const CONTENT_TYPES = {
 /** Build step: writes the settings the server needs, taken from the app's own sources. */
 async function prepare() {
   const { buildSecurityHeaders } = await import('./deploy/securityHeaders.ts');
+  const { BASE_PATH } = await import('./src/config/basePath.ts');
   const { LOCALIZED_PATHS } = await import('./src/app/routes.ts');
   const { env } = process;
   const urls = {
@@ -59,6 +60,7 @@ async function prepare() {
     connectUrls: [env.VITE_QUOTE_API_URL, env.VITE_CONTACT_API_URL, env.VITE_CHAT_API_URL],
   };
   const config = {
+    base: BASE_PATH,
     routes: LOCALIZED_PATHS,
     headers: {
       http: buildSecurityHeaders({ ...urls, https: false }),
@@ -148,7 +150,8 @@ function sendFile(request, response, entry, status = 200) {
   }
 }
 
-function createHandler({ files, routes, headers }) {
+function createHandler({ base, files, routes, headers }) {
+  const prefix = base.slice(0, -1);
   return (request, response) => {
     const rawPath = request.url.split('?', 1)[0];
     response.on('finish', () => {
@@ -176,9 +179,21 @@ function createHandler({ files, routes, headers }) {
         return;
       }
 
+      // Only the site's folder is served. Its address without the slash, and the root of the
+      // server (handy on localhost), lead to the home page.
+      if (!rawPath.startsWith(base)) {
+        if (rawPath === '/' || rawPath === prefix) {
+          const query = request.url.slice(rawPath.length);
+          sendText(request, response, 302, 'Moved\n', { Location: base + query });
+        } else {
+          sendText(request, response, 404, 'Not found\n');
+        }
+        return;
+      }
+
       let url;
       try {
-        url = decodeURIComponent(rawPath);
+        url = decodeURIComponent(rawPath.slice(prefix.length));
       } catch {
         sendText(request, response, 400, 'Bad request\n');
         return;
@@ -205,21 +220,21 @@ function createHandler({ files, routes, headers }) {
 }
 
 async function start() {
-  const { routes, headers } = JSON.parse(await readFile(CONFIG_FILE, 'utf8'));
-  if (!headers?.http?.['Content-Security-Policy'] || !headers.https || !routes?.length) {
-    throw new Error('The saved security headers or page list are incomplete.');
+  const { base, routes, headers } = JSON.parse(await readFile(CONFIG_FILE, 'utf8'));
+  if (!headers?.http?.['Content-Security-Policy'] || !headers.https || !routes?.length || !base) {
+    throw new Error('The saved security headers, page list or base path are incomplete.');
   }
   const files = await indexFiles();
   if (!files.has(INDEX)) throw new Error('dist/index.html is missing.');
 
-  const server = createServer(createHandler({ files, routes: new Set(routes), headers }));
+  const server = createServer(createHandler({ base, files, routes: new Set(routes), headers }));
   server.keepAliveTimeout = KEEP_ALIVE_MS;
   server.on('error', (error) => {
     console.error('Server error:', error);
     process.exit(1);
   });
   server.listen(PORT, HOST, () => {
-    console.log(`Gulf Laboratories website: ${files.size} files on http://${HOST}:${PORT}`);
+    console.log(`Gulf Laboratories website: ${files.size} files on http://${HOST}:${PORT}${base}`);
   });
 
   // `docker stop` sends SIGTERM: finish open requests, then exit.

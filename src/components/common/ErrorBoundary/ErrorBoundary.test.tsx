@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppProviders } from '@/app/providers/AppProviders';
+import { withBase } from '@/config/basePath';
 import { RouteErrorPage } from '@/pages/RouteErrorPage';
 import { ErrorBoundary } from './ErrorBoundary';
 
@@ -63,7 +64,10 @@ describe('error handling', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Something went wrong');
     expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Back to home' })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: 'Back to home' })).toHaveAttribute(
+      'href',
+      withBase('/'),
+    );
     expect(document.body).not.toHaveTextContent(SECRET);
   });
 });

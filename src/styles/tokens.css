@@ -87,24 +87,49 @@
   --font-weight-black: 900;
 
   /*
-   * Fluid scale: 320px viewport → 1920px viewport. Headings are about 20% and text about 10%
-   * below the Figma sizes, so pages read comfortably at 100% browser zoom; body text never goes
-   * below 15px. rem-based, so browser text zoom still enlarges everything.
+   * Fluid scale: 320px viewport → 1920px viewport. Headings are about 30% and text about 15%
+   * below the Figma sizes, so pages read comfortably at 100% browser zoom, large monitors
+   * included (see the limits explained in the redesign block). rem-based, so browser text zoom still enlarges everything.
    *   size @320 → @1280 → @1920
    * The @1280 values were measured before the desktop root-size easing (global.css), which
    * shrinks them to about 75% on 1100–1700px pages; the max(…px) floors keep text readable there.
    */
-  --font-size-display: clamp(2rem, 1.575rem + 2.125vw, 4.125rem); /* 32 → 52 → 66 */
-  --font-size-h2: clamp(1.5rem, 1.275rem + 1.125vw, 2.625rem); /* 24 → 35 → 42 */
-  --font-size-h3: clamp(1.3125rem, 1.15rem + 0.8125vw, 2.125rem); /* 21 → 29 → 34 */
-  --font-size-h4: clamp(1.125rem, 1.05rem + 0.375vw, 1.5rem); /* 18 → 22 → 24 */
-  --font-size-lead: max(14px, clamp(1rem, 0.9375rem + 0.3125vw, 1.3125rem)); /* 16 → 19 → 21 */
+  --font-size-display: clamp(
+    2rem,
+    1.575rem + 2.125vw,
+    min(4.125rem, max(58px, 3.625rem))
+  ); /* 32 → 52 → 58 */
+  --font-size-h2: clamp(
+    1.5rem,
+    1.275rem + 1.125vw,
+    min(2.625rem, max(37px, 2.3125rem))
+  ); /* 24 → 35 → 37 */
+  --font-size-h3: clamp(
+    1.3125rem,
+    1.15rem + 0.8125vw,
+    min(2.125rem, max(30px, 1.875rem))
+  ); /* 21 → 29 → 30 */
+  --font-size-h4: clamp(
+    1.125rem,
+    1.05rem + 0.375vw,
+    min(1.5rem, max(21.5px, 1.34375rem))
+  ); /* 18 → 22 → 21.5 */
+  --font-size-lead: max(
+    14px,
+    clamp(1rem, 0.9375rem + 0.3125vw, min(1.3125rem, max(18.5px, 1.15625rem)))
+  ); /* 16 → 19 → 18.5 */
   --font-size-title-sm: max(
     13.5px,
-    clamp(0.96875rem, 0.9375rem + 0.15625vw, 1.125rem)
-  ); /* 15.5 → 17 → 18 */
-  --font-size-body: max(13px, clamp(0.9375rem, 0.925rem + 0.0625vw, 1rem)); /* 15 → 15.6 → 16 */
-  --font-size-small: max(12px, clamp(0.8125rem, 0.8rem + 0.0625vw, 0.9375rem)); /* 13 → 13.6 → 15 */
+    clamp(0.96875rem, 0.9375rem + 0.15625vw, min(1.125rem, max(17px, 1.0625rem)))
+  ); /* 15.5 → 17 → 17 */
+  --font-size-body: max(
+    13px,
+    clamp(0.9375rem, 0.925rem + 0.0625vw, min(1rem, max(15.5px, 0.96875rem)))
+  ); /* 15 → 15.6 → 15.5 */
+  --font-size-small: max(
+    12px,
+    clamp(0.8125rem, 0.8rem + 0.0625vw, min(0.9375rem, max(14px, 0.875rem)))
+  ); /* 13 → 13.6 → 14 */
   --font-size-watermark: clamp(3.2rem, 1.87rem + 6.65vw, 9.85rem); /* 51 → 115 → 158 */
 
   --line-height-tight: 1.1;
@@ -194,21 +219,59 @@
    * ---------- Redesign (Figma frame 350:108, "MacBook Pro 16" - 5") ----------
    * Sizes equal the design at 1920px and scale smoothly to a 320px phone (rem + vw, so the
    * desktop root-size easing in global.css still applies on laptops). Floors keep text readable.
-   *   design px @1920 → phone px @320
+   * Text stops growing at about 1700px, some 10% below the design's sizes, so it doesn't look
+   * oversized on large monitors. Each limit is
+   * min(design rem, max(px, rem)): the design's size, which is what laptops use (1rem is smaller
+   * there), but no more than the px; the last rem lets a larger browser text size still count.
+   *   px on large screens → phone px @320
    */
-  --fs-hero: clamp(2.75rem, 2.15rem + 3vw, 5.75rem); /* 92 → 44 */
-  --fs-tagline: clamp(1.125rem, 0.95rem + 0.875vw, 2rem); /* 32 → 18 */
-  --fs-hero-intro: clamp(1.0625rem, 0.925rem + 0.6875vw, 1.75rem); /* 28 → 17 */
-  --fs-section-title: clamp(2rem, 1.625rem + 1.875vw, 3.875rem); /* 62 → 32 */
-  --fs-cta-title: clamp(1.75rem, 1.45rem + 1.5vw, 3.25rem); /* 52 → 28 */
-  --fs-why-title: clamp(1.75rem, 1.475rem + 1.375vw, 3.125rem); /* 50 → 28 */
-  --fs-panel-title: clamp(1.5rem, 1.275rem + 1.125vw, 2.625rem); /* 42 → 24 */
-  --fs-card-title: max(16px, clamp(1.25rem, 1.15rem + 0.5vw, 1.75rem)); /* 28 → 20 */
-  --fs-subtitle: max(15px, clamp(1.0625rem, 0.975rem + 0.4375vw, 1.5rem)); /* 24 → 17 */
-  --fs-link-lg: max(15px, clamp(1rem, 0.925rem + 0.375vw, 1.375rem)); /* 22 → 16 */
-  --fs-text: max(14px, clamp(0.9375rem, 0.875rem + 0.3125vw, 1.25rem)); /* 20 → 15 */
-  --fs-text-sm: max(13px, clamp(0.9375rem, 0.9rem + 0.1875vw, 1.125rem)); /* 18 → 15 */
-  --fs-ui: max(13px, clamp(0.875rem, 0.85rem + 0.125vw, 1rem)); /* 16 → 14 */
+  --fs-hero: clamp(2.75rem, 2.15rem + 3vw, min(5.75rem, max(80px, 5rem))); /* 80 → 44 */
+  --fs-tagline: clamp(1.125rem, 0.95rem + 0.875vw, min(2rem, max(28px, 1.75rem))); /* 28 → 18 */
+  --fs-hero-intro: clamp(
+    1.0625rem,
+    0.925rem + 0.6875vw,
+    min(1.75rem, max(24px, 1.5rem))
+  ); /* 24 → 17 */
+  --fs-section-title: clamp(
+    2rem,
+    1.625rem + 1.875vw,
+    min(3.875rem, max(54px, 3.375rem))
+  ); /* 54 → 32 */
+  --fs-cta-title: clamp(1.75rem, 1.45rem + 1.5vw, min(3.25rem, max(45px, 2.8125rem))); /* 45 → 28 */
+  --fs-why-title: clamp(
+    1.75rem,
+    1.475rem + 1.375vw,
+    min(3.125rem, max(44px, 2.75rem))
+  ); /* 44 → 28 */
+  --fs-panel-title: clamp(
+    1.5rem,
+    1.275rem + 1.125vw,
+    min(2.625rem, max(37px, 2.3125rem))
+  ); /* 37 → 24 */
+  --fs-card-title: max(
+    16px,
+    clamp(1.25rem, 1.15rem + 0.5vw, min(1.75rem, max(24.5px, 1.53125rem)))
+  ); /* 24.5 → 20 */
+  --fs-subtitle: max(
+    15px,
+    clamp(1.0625rem, 0.975rem + 0.4375vw, min(1.5rem, max(21px, 1.3125rem)))
+  ); /* 21 → 17 */
+  --fs-link-lg: max(
+    15px,
+    clamp(1rem, 0.925rem + 0.375vw, min(1.375rem, max(19.5px, 1.21875rem)))
+  ); /* 19.5 → 16 */
+  --fs-text: max(
+    14px,
+    clamp(0.9375rem, 0.875rem + 0.3125vw, min(1.25rem, max(17.5px, 1.09375rem)))
+  ); /* 17.5 → 15 */
+  --fs-text-sm: max(
+    13px,
+    clamp(0.9375rem, 0.9rem + 0.1875vw, min(1.125rem, max(16.5px, 1.03125rem)))
+  ); /* 16.5 → 15 */
+  --fs-ui: max(
+    13px,
+    clamp(0.875rem, 0.85rem + 0.125vw, min(1rem, max(15px, 0.9375rem)))
+  ); /* 15 → 14 */
   --fs-caption: max(12px, 0.875rem); /* 14 */
   /* The large faded letters (U, L, F, A, B) behind sections: 520px at 1920. */
   --fs-deco-letter: clamp(10rem, 27vw, 32.5rem);

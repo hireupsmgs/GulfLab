@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { withBase } from '@/config/basePath';
 import type { ImageContent } from '@/types/content';
 import { ContentImage } from './ContentImage';
 
@@ -19,7 +20,10 @@ describe('ContentImage', () => {
     render(<ContentImage image={logo} />);
     const img = screen.getByRole('img', { name: 'Gulf Laboratories' });
 
-    expect(img).toHaveAttribute('srcset', '/images/logo-308.webp 308w, /images/logo-576.webp 576w');
+    expect(img).toHaveAttribute(
+      'srcset',
+      `${withBase('/images/logo-308.webp')} 308w, ${withBase('/images/logo-576.webp')} 576w`,
+    );
     expect(img).toHaveAttribute('sizes', '308px');
     expect(img).toHaveAttribute('width', '308');
     expect(img).toHaveAttribute('height', '61');

@@ -2,6 +2,7 @@ import { Icon } from '@/components/common/Icon/Icon';
 import { LinkLabel } from '@/components/common/LinkLabel/LinkLabel';
 import { SmartLink } from '@/components/common/SmartLink/SmartLink';
 import { VisuallyHidden } from '@/components/common/VisuallyHidden/VisuallyHidden';
+import { withBase } from '@/config/basePath';
 import type { LinkContent } from '@/types/content';
 import { cx } from '@/utils/cx';
 import styles from './HeaderActionLinks.module.css';
@@ -37,7 +38,7 @@ export function LoginLink({ link, variant = 'bar', className, onClick }: ActionL
 export function DownloadLink({ link, variant = 'bar', className, onClick }: ActionLinkProps) {
   return (
     <a
-      href={link.href}
+      href={withBase(link.href)}
       download
       className={cx(styles.download, styles[variant], className)}
       onClick={onClick}

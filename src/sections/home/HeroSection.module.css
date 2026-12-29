@@ -109,7 +109,7 @@
   inset-block-end: 50%;
   inset-inline-start: 100%;
   display: none;
-  inline-size: clamp(14rem, 19.22vw, 23.0625rem);
+  inline-size: clamp(14rem, 19.22vw, min(23.0625rem, max(320px, 20rem)));
   block-size: auto;
 }
 

@@ -5,6 +5,7 @@ import {
   type LoaderFunctionArgs,
   type RouteObject,
 } from 'react-router';
+import { BASE_PATH, stripBase } from '@/config/basePath';
 import { PANEL_PARAM, SUPPORTED_LOCALES } from '@/config/constants';
 import { localeFromPath, localizePath } from '@/config/localePath';
 import { loadContent, prefetchContent } from '@/content/prefetch';
@@ -23,7 +24,7 @@ import { PLACEHOLDER_PAGES, ROUTES } from './routes';
 function prefetching(queryClient: QueryClient | undefined, namespaces: ContentNamespace[]) {
   if (!queryClient) return undefined;
   return ({ request }: LoaderFunctionArgs) => {
-    const locale = localeFromPath(new URL(request.url).pathname);
+    const locale = localeFromPath(stripBase(new URL(request.url).pathname));
     prefetchContent(queryClient, namespaces, locale);
     return null;
   };
@@ -39,7 +40,7 @@ const SEARCH_WAIT_MS = 1_000;
 function loadingSearch(queryClient: QueryClient | undefined) {
   if (!queryClient) return undefined;
   return async ({ request }: LoaderFunctionArgs) => {
-    const locale = localeFromPath(new URL(request.url).pathname);
+    const locale = localeFromPath(stripBase(new URL(request.url).pathname));
     await Promise.race([
       loadContent(queryClient, ['common', 'pages', 'home', 'tools'], locale),
       new Promise((resolve) => setTimeout(resolve, SEARCH_WAIT_MS)),
@@ -137,7 +138,7 @@ export function buildRoutes(queryClient?: QueryClient): RouteObject[] {
 export const routes: RouteObject[] = buildRoutes();
 
 export function createAppRouter(queryClient: QueryClient) {
-  const router = createBrowserRouter(buildRoutes(queryClient));
+  const router = createBrowserRouter(buildRoutes(queryClient), { basename: BASE_PATH });
   trackPageTransitions(router);
   return router;
 }

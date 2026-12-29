@@ -210,6 +210,8 @@
     "toggleSidebar": "Chat options",
     "newConversation": "New conversation",
     "domainsLabel": "Knowledge domains",
+    "domainsMore": "Learn More",
+    "domainsLess": "Show Less",
     "domains": [
       {
         "id": "all",

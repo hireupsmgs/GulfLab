@@ -6,6 +6,7 @@ import { PanelLink } from '@/components/common/PanelLink/PanelLink';
 import { SmartLink } from '@/components/common/SmartLink/SmartLink';
 import { playChatMorph } from '@/components/panels/chatMorph';
 import { PanelDialog } from '@/components/panels/PanelDialog';
+import { withBase } from '@/config/basePath';
 import { minWidthQuery } from '@/config/breakpoints';
 import { useContentNamespace } from '@/hooks/useContent';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
@@ -204,13 +205,13 @@ export function ChatPanel({ open, onClose }: ChatPanelProps) {
           >
             <div className={styles.box} data-reveal="0.3">
               <div className={styles.inputRow}>
-                <Avatar morph="chat-avatar" />
+                <Avatar animated />
                 <textarea
                   ref={inputRef}
                   className={styles.input}
                   value={draft}
                   dir={draft ? 'auto' : undefined}
-                  rows={isStarted ? 1 : 3}
+                  rows={isStarted ? 1 : 2}
                   maxLength={CHAT_MAX_LENGTH}
                   placeholder={text.placeholder}
                   aria-label={text.inputLabel}
@@ -246,13 +247,11 @@ export function ChatPanel({ open, onClose }: ChatPanelProps) {
                   aria-disabled={status === 'waiting' || draft.trim() === ''}
                 >
                   {text.send}
-                  <Icon name="arrow-outward" size="lg" />
+                  <Icon name="arrow-forward" size="lg" />
                 </button>
               </div>
+              <p className={styles.disclaimer}>{text.disclaimer}</p>
             </div>
-            <p className={styles.disclaimer} data-reveal="0.3">
-              {text.disclaimer}
-            </p>
           </form>
         </div>
       </div>
@@ -260,15 +259,22 @@ export function ChatPanel({ open, onClose }: ChatPanelProps) {
   );
 }
 
-function Avatar({ morph }: { morph?: string }) {
+/**
+ * The emblem. Beside the message field it is the chat button's animated picture, which the opening
+ * animation carries there; beside the answers it stands still.
+ */
+function Avatar({ animated = false }: { animated?: boolean }) {
+  const still = withBase('/images/gl-chat-emblem-120.webp');
   return (
-    <img
-      src="/images/gl-chat-emblem-120.webp"
-      alt=""
-      width={52}
-      height={52}
-      className={styles.avatar}
-      data-morph={morph}
-    />
+    <picture className={styles.avatar} data-morph={animated ? 'chat-avatar' : undefined}>
+      {animated && <source media="(prefers-reduced-motion: reduce)" srcSet={still} />}
+      <img
+        src={animated ? withBase('/images/gl-hero-glow-120.webp') : still}
+        alt=""
+        width={120}
+        height={120}
+        decoding="async"
+      />
+    </picture>
   );
 }

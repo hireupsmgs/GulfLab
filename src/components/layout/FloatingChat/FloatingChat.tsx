@@ -1,4 +1,5 @@
 import { PanelLink } from '@/components/common/PanelLink/PanelLink';
+import { withBase } from '@/config/basePath';
 import { useContent } from '@/hooks/useContent';
 import styles from './FloatingChat.module.css';
 
@@ -12,8 +13,17 @@ export function FloatingChat() {
   return (
     <PanelLink panel="chat" className={styles.emblem} aria-label={a11y.openChat} data-morph="chat">
       <picture>
-        <source media="(prefers-reduced-motion: reduce)" srcSet="/images/gl-chat-emblem-120.webp" />
-        <img src="/images/gl-hero-glow-120.webp" alt="" width={120} height={120} decoding="async" />
+        <source
+          media="(prefers-reduced-motion: reduce)"
+          srcSet={withBase('/images/gl-chat-emblem-120.webp')}
+        />
+        <img
+          src={withBase('/images/gl-hero-glow-120.webp')}
+          alt=""
+          width={120}
+          height={120}
+          decoding="async"
+        />
       </picture>
     </PanelLink>
   );

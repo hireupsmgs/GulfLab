@@ -3,6 +3,7 @@ import { LinkLabel } from '@/components/common/LinkLabel/LinkLabel';
 import { SmartLink } from '@/components/common/SmartLink/SmartLink';
 import { VisuallyHidden } from '@/components/common/VisuallyHidden/VisuallyHidden';
 import { Container } from '@/components/layout/Container/Container';
+import { withBase } from '@/config/basePath';
 import type { CommonContent, ContactItem } from '@/types/content';
 import { cx } from '@/utils/cx';
 import { LanguageToggle } from './LanguageToggle';
@@ -24,7 +25,7 @@ function ContactIcon({ type }: { type: ContactItem['type'] }) {
   if (type === 'whatsapp') {
     return (
       <img
-        src="/images/gl-whatsapp.png"
+        src={withBase('/images/gl-whatsapp.png')}
         alt=""
         width={29}
         height={29}

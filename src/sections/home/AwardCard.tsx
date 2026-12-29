@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ContentImage } from '@/components/common/ContentImage/ContentImage';
 import { Icon } from '@/components/common/Icon/Icon';
 import { SmartLink } from '@/components/common/SmartLink/SmartLink';
+import { withBase } from '@/config/basePath';
 import { localizePath } from '@/config/localePath';
 import { useLocale } from '@/i18n/LocaleContext';
 import type { ImageContent } from '@/types/content';
@@ -43,7 +44,7 @@ export function AwardCard({
   const [copied, setCopied] = useState(false);
 
   const share = async () => {
-    const url = new URL(localizePath(href, locale), window.location.origin).toString();
+    const url = new URL(withBase(localizePath(href, locale)), window.location.origin).toString();
     try {
       if (typeof navigator.share === 'function') {
         await navigator.share({ title, url });

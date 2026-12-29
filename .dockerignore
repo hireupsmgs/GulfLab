@@ -23,6 +23,7 @@ logs
 **/*.log
 **/*.tmp
 **/*.temp
+*.tar
 **/*.local
 **/*.swp
 **/.DS_Store

@@ -104,7 +104,7 @@
   border: 0;
   background: none;
   color: var(--gl-ink);
-  font-size: max(18px, clamp(1.25rem, 1.1rem + 0.9vw, 2rem));
+  font-size: max(18px, clamp(1.25rem, 1.1rem + 0.9vw, min(2rem, max(28.5px, 1.78125rem))));
   font-weight: var(--font-weight-medium);
 }
 

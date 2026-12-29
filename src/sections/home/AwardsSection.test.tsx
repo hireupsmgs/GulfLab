@@ -1,6 +1,7 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { withBase } from '@/config/basePath';
 import { renderWithProviders } from '@/tests/renderWithProviders';
 import type { CommonContent, HomeContent } from '@/types/content';
 import { AwardsSection } from './AwardsSection';
@@ -62,7 +63,7 @@ describe('AwardsSection', () => {
     expect(like).toHaveAttribute('aria-pressed', 'true');
 
     await user.click(screen.getByRole('button', { name: 'Share: Safety award' }));
-    expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/news`);
+    expect(writeText).toHaveBeenCalledWith(`${window.location.origin}${withBase('/news')}`);
     expect(await screen.findByRole('status')).toHaveTextContent('Link copied');
   });
 });

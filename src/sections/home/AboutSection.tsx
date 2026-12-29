@@ -2,6 +2,7 @@ import { ContentImage } from '@/components/common/ContentImage/ContentImage';
 import { CtaLink } from '@/components/common/CtaLink/CtaLink';
 import { Section } from '@/components/layout/Section/Section';
 import { SectionHeading } from '@/components/layout/SectionHeading/SectionHeading';
+import { withBase } from '@/config/basePath';
 import type { HomeContent } from '@/types/content';
 import styles from './AboutSection.module.css';
 
@@ -24,7 +25,7 @@ export function AboutSection({ about }: AboutSectionProps) {
             className={styles.photo}
           />
           <img
-            src="/images/gl-about-arc.svg"
+            src={withBase('/images/gl-about-arc.svg')}
             alt=""
             width={402}
             height={423}

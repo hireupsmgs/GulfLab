@@ -150,6 +150,9 @@ describe('contact form', { timeout: 20_000 }, () => {
       '/drilling?panel=contact',
     );
     expect(form.getByRole('heading', { name: 'Contact with us' })).toHaveFocus();
+    // Like the quote form, it opens without the site header.
+    expect(form.queryByRole('navigation')).toBeNull();
+    expect(form.queryByRole('link', { name: /Request a quote/i })).toBeNull();
 
     await userEvent.click(form.getByRole('button', { name: 'Cancel' }));
     await waitFor(() => {
@@ -252,6 +255,47 @@ describe('chat', { timeout: 20_000 }, () => {
     expect(await chat.findByText(/isn’t connected yet/)).toBeVisible();
     expect(chat.getByRole('link', { name: 'gulflabs@mannai.com.qa' })).toBeVisible();
     expect(chat.getAllByText('Hi')).toHaveLength(1);
+  });
+
+  it('shows three knowledge domains, the rest on request, and never hides the chosen one', async () => {
+    const { chat } = await openChat();
+    await userEvent.click(chat.getByRole('button', { name: 'Chat options' }));
+    const group = within(chat.getByRole('group', { name: 'Knowledge domains' }));
+    const domains = () =>
+      group
+        .getAllByRole('button')
+        .filter((b) => b.hasAttribute('aria-pressed') && !b.closest('[inert]'));
+    expect(group.getByRole('button', { name: 'Learn More' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
+    expect(domains().map((b) => b.textContent)).toEqual([
+      'All Scopes',
+      'Geotechnical',
+      'Calibration',
+    ]);
+
+    await userEvent.click(group.getByRole('button', { name: 'Learn More' }));
+    expect(domains()).toHaveLength(6);
+    await userEvent.click(group.getByRole('button', { name: 'Material Testing' }));
+
+    const less = group.getByRole('button', { name: 'Show Less' });
+    expect(less).toHaveAttribute('aria-expanded', 'true');
+    await userEvent.click(less);
+    expect(domains()).toHaveLength(3);
+    expect(group.getByRole('button', { name: 'Material Testing', pressed: true })).toBeVisible();
+  });
+
+  it('shows the animated emblem of the chat button, still for reduced motion', async () => {
+    const { dialog } = await openChat();
+    const emblem = dialog.querySelector('[data-morph="chat-avatar"]');
+    const launcher = document.querySelector('[data-morph="chat"] img');
+    expect(launcher).not.toBeNull();
+    expect(emblem?.querySelector('img')?.getAttribute('src')).toBe(launcher?.getAttribute('src'));
+    expect(emblem?.querySelector('source')).toHaveAttribute(
+      'media',
+      '(prefers-reduced-motion: reduce)',
+    );
   });
 
   it('keeps the conversation when closed, until a new one is started', async () => {

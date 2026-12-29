@@ -1,4 +1,5 @@
 import type { createBrowserRouter } from 'react-router';
+import { stripBase } from '@/config/basePath';
 import { stripLocale } from '@/config/localePath';
 import { ROUTES } from './routes';
 
@@ -24,7 +25,7 @@ export function trackPageTransitions(router: Router, root = document.documentEle
     // Going back, the router may give these two swapped: the new page is the current location.
     const { currentLocation, nextLocation } = viewTransitionOpts;
     const from = nextLocation === location ? currentLocation : nextLocation;
-    const transition = searchTransition(from.pathname, location.pathname);
+    const transition = searchTransition(stripBase(from.pathname), stripBase(location.pathname));
     if (transition) root.dataset.searchTransition = transition;
     else delete root.dataset.searchTransition;
   });

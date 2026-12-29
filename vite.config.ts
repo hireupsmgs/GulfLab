@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react';
 import { visualizer } from 'rollup-plugin-visualizer';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import { buildSecurityHeaders } from './deploy/securityHeaders.ts';
+import { BASE_PATH } from './src/config/basePath.ts';
 import { devMockContentApi } from './vite/devMockContentApi.ts';
 import { seoFiles } from './vite/seoFiles.ts';
 import { stripDraftContent } from './vite/stripDraftContent.ts';
@@ -54,6 +55,7 @@ export default defineConfig(({ mode }) => {
     VITE_SITE_URL,
   } = loadEnv(mode, process.cwd(), 'VITE_');
   return {
+    base: BASE_PATH, // '/GulfLaboratories/': the folder the site is served from
     plugins: [
       react(),
       preloadPrimaryFont(),

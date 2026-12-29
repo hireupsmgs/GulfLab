@@ -7,7 +7,7 @@
   white-space: nowrap;
 }
 
-/* Top bar: the design's outlined, blurred box, 107×42 at 1920 with 18px labels; 94×36 on phones. */
+/* Top bar: the design's outlined, blurred box, 107×42 at 1920 with 16px labels; 94×36 on phones. */
 .box {
   box-sizing: border-box;
   justify-content: center;
@@ -24,7 +24,7 @@
   .box {
     inline-size: max(72px, 6.6875rem);
     block-size: 2.625rem;
-    font-size: max(12px, 1.125rem);
+    font-size: clamp(12px, 1.125rem, max(16px, 1rem));
   }
 }
 

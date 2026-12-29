@@ -175,7 +175,7 @@
 .featureTitle {
   max-inline-size: 20.5rem;
   margin-block-start: 0.9375rem !important;
-  font-size: max(20px, 1.875rem);
+  font-size: clamp(20px, 1.875rem, max(26px, 1.625rem));
   font-weight: var(--font-weight-bold);
   line-height: 1.2;
   text-wrap: balance;

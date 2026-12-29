@@ -33,12 +33,15 @@ export function PanelDialog({
   children,
 }: PanelDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const layoutRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog || dialog.open === open) return;
     if (open) {
       dialog.showModal();
+      // From the top, not where it was left last time.
+      for (const part of layoutRef.current?.children ?? []) part.scrollTop = 0;
       initialFocus.current?.focus({ preventScroll: true });
     } else {
       dialog.close();
@@ -68,7 +71,7 @@ export function PanelDialog({
       aria-label={label}
       className={cx(styles.dialog, onToggled && styles.morph)}
     >
-      <div className={styles.layout}>
+      <div ref={layoutRef} className={styles.layout}>
         <TopBar topBar={header.topBar} language={header.language} />
         {children}
       </div>

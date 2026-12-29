@@ -95,6 +95,9 @@ const chatSchema = z.object({
   toggleSidebar: nonEmptyText,
   newConversation: nonEmptyText,
   domainsLabel: nonEmptyText,
+  /** Shows the domains after the first few, and hides them again. */
+  domainsMore: nonEmptyText,
+  domainsLess: nonEmptyText,
   /** The first option means "no filter". */
   domains: optionsSchema,
   suggestionsLabel: nonEmptyText,

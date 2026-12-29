@@ -17,9 +17,6 @@ import styles from './Header.module.css';
 export interface HeaderBarProps {
   /** Near-solid dark, for reading over any page; otherwise clear glass. */
   solid: boolean;
-  /** A second copy inside a panel, where it takes no part in the search page's animation. */
-  inPanel?: boolean;
-  className?: string;
 }
 
 /**
@@ -27,7 +24,7 @@ export interface HeaderBarProps {
  * From 1280px: logo, Activity and Who we are, Log in, search and Request a quote. Below that:
  * logo, search, Request a quote (from 768px) and the menu button (the menu holds every page).
  */
-export function HeaderBar({ solid, inPanel = false, className }: HeaderBarProps) {
+export function HeaderBar({ solid }: HeaderBarProps) {
   const header = useContent('common.header');
   const a11y = useContent('common.a11y');
   const preloadSearch = usePreload('search');
@@ -38,7 +35,7 @@ export function HeaderBar({ solid, inPanel = false, className }: HeaderBarProps)
   const labels = a11y.data;
 
   return (
-    <div className={cx(styles.bar, className)} data-solid={solid} data-theme="dark">
+    <div className={styles.bar} data-solid={solid} data-theme="dark">
       <Container className={styles.inner}>
         <SmartLink href="/" className={styles.logo} aria-label={labels.homeLink}>
           <ContentImage image={logo} sizes="(min-width: 120em) 357px, 240px" priority />
@@ -56,11 +53,11 @@ export function HeaderBar({ solid, inPanel = false, className }: HeaderBarProps)
             href={ROUTES.search}
             state={OPENED_IN_APP}
             viewTransition
-            data-morph={inPanel ? undefined : 'search'}
+            data-morph="search"
             {...preloadSearch}
             onClick={(event) => {
               // A second click while the page is already changing would open it twice.
-              if (!inPanel && event.currentTarget.pathname === window.location.pathname) {
+              if (event.currentTarget.pathname === window.location.pathname) {
                 event.preventDefault();
               }
             }}

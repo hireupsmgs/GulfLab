@@ -2,6 +2,7 @@ import { ContentImage } from '@/components/common/ContentImage/ContentImage';
 import { Icon } from '@/components/common/Icon/Icon';
 import { SmartLink } from '@/components/common/SmartLink/SmartLink';
 import { Container } from '@/components/layout/Container/Container';
+import { withBase } from '@/config/basePath';
 import type { HomeContent } from '@/types/content';
 import styles from './HeroSection.module.css';
 
@@ -29,7 +30,7 @@ export function HeroSection({ hero }: HeroSectionProps) {
             <span className={styles.taglineText}>{hero.tagline}</span>
           </p>
           <img
-            src="/images/gl-hero-dotted.svg"
+            src={withBase('/images/gl-hero-dotted.svg')}
             alt=""
             width={369}
             height={94}

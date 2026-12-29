@@ -49,12 +49,12 @@
   }
 }
 
-/* "Request To / Quote", 63/70, with a yellow line under it to the panel's edge. */
+/* "Request To / Quote", 55 on large screens, with a yellow line under it to the panel's edge. */
 .title {
   margin-inline-start: clamp(1.25rem, 4vw, 3.5rem);
   padding-block: clamp(1.25rem, 3.5vw, 2.9375rem) clamp(1rem, 2.2vw, 2.5rem);
   border-block-end: 1px solid var(--color-brand-accent);
-  font-size: clamp(2rem, 1.6rem + 1.95vw, 3.9375rem);
+  font-size: clamp(2rem, 1.6rem + 1.95vw, min(3.9375rem, max(55px, 3.4375rem)));
   line-height: 1.11;
   text-transform: capitalize;
 }

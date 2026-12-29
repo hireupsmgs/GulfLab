@@ -1,4 +1,5 @@
 import { Container } from '@/components/layout/Container/Container';
+import { withBase } from '@/config/basePath';
 import { cx } from '@/utils/cx';
 import styles from './ErrorState.module.css';
 
@@ -41,7 +42,7 @@ export function ErrorState({
           </button>
         )}
         {home && (
-          <a href={home.href} className={styles.secondary}>
+          <a href={withBase(home.href)} className={styles.secondary}>
             {home.label}
           </a>
         )}

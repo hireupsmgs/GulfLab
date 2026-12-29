@@ -1,6 +1,7 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
+import { withBase } from '@/config/basePath';
 import { renderWithProviders } from '@/tests/renderWithProviders';
 import { Header } from './Header';
 
@@ -112,7 +113,7 @@ describe('Header', () => {
     await user.click(within(banner).getByRole('button', { name: 'Open menu' }));
     const menu = screen.getByRole('dialog', { name: 'Site menu' });
     const download = within(menu).getByRole('link', { name: 'Download company profile (PDF)' });
-    expect(download).toHaveAttribute('href', '/downloads/company-profile.pdf');
+    expect(download).toHaveAttribute('href', withBase('/downloads/company-profile.pdf'));
     expect(download).toHaveAttribute('download');
   });
 });

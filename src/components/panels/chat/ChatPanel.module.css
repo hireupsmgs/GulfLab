@@ -2,6 +2,23 @@
 
 /* Figma frame 366:152. rem equals the design's px at 1920. */
 .chat {
+  /*
+   * Text sizes: design (1920) → laptop (1440) → phone. Nothing is smaller than 12px. The sizes with
+   * cqi follow the width of the conversation, so only use them inside .main.
+   */
+  --chat-heading: clamp(1.25rem, 0.7rem + 3.34cqi, 3.875rem); /* 62 → 46 → 24 */
+  --chat-intro: max(14px, clamp(0.9375rem, 0.8rem + 0.65cqi, 1.375rem)); /* 22 → 16.5 → 15 */
+  --chat-input: max(14px, clamp(0.9375rem, 0.85rem + 0.45cqi, 1.25rem)); /* 20 → 15 → 15 */
+  --chat-text: max(
+    14px,
+    clamp(0.9375rem, 0.875rem + 0.1875vw, min(1.0625rem, max(16px, 1rem)))
+  ); /* messages: 16 → 14 → 15 */
+  --chat-title: clamp(1.125rem, 0.875rem + 0.42vw, 1.375rem); /* 22 → 16.5 → 18 */
+  --chat-action: max(14px, clamp(1rem, 0.8rem + 0.375vw, 1.25rem)); /* 20 → 15 → 16 */
+  --chat-review: max(13.5px, clamp(1rem, 0.8rem + 0.3vw, 1.125rem)); /* 18 → 13.5 → 16 */
+  --chat-ui: max(12.5px, clamp(0.84375rem, 0.75rem + 0.21vw, 1rem)); /* 16 → 12.5 → 13.5 */
+  --chat-small: max(12px, 0.875rem); /* 14 → 12 → 14 */
+
   position: relative;
   display: flex;
   flex: 1;
@@ -22,7 +39,7 @@
   display: flex;
   flex-direction: column;
   inline-size: min(100%, 26rem);
-  padding-block-end: max(1.875rem, var(--safe-bottom));
+  padding-block-end: max(1.25rem, var(--safe-bottom));
   overflow-y: auto;
   overscroll-behavior: contain;
   background-color: var(--palette-white);
@@ -35,7 +52,8 @@
 }
 
 .sidebarSection {
-  padding-block: 1.3125rem;
+  /* The options tighten up before a low window makes them scroll. */
+  padding-block: clamp(0.75rem, 1.9dvh, 1.4375rem);
   border-block-start: 1px solid #d9d9d9;
 }
 
@@ -43,12 +61,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-block: 1.3125rem 1.875rem;
+  padding-block: clamp(0.75rem, 1.9dvh, 1.4375rem);
 }
 
 .sidebarTitle {
   color: var(--gl-ink);
-  font-size: var(--fs-link-lg);
+  font-size: var(--chat-title);
+  letter-spacing: normal;
   font-weight: var(--font-weight-semibold);
 }
 
@@ -76,7 +95,7 @@
   border-radius: var(--gl-radius);
   background-color: var(--palette-white);
   color: var(--gl-ink);
-  font-size: var(--fs-text);
+  font-size: var(--chat-action);
   font-weight: var(--font-weight-semibold);
   text-align: start;
   text-transform: capitalize;
@@ -84,7 +103,7 @@
 
 .sidebarLabel {
   color: var(--gl-gold-on-light);
-  font-size: var(--fs-caption);
+  font-size: var(--chat-small);
   font-weight: var(--font-weight-medium);
   line-height: 1.2;
   text-transform: capitalize;
@@ -93,25 +112,74 @@
 .domains {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.625rem 0.75rem;
-  margin-block-start: 1rem;
+  gap: 0.5rem;
+  margin-block-start: 0.75rem;
 }
 
 .domain {
-  min-block-size: max(30px, 2rem);
-  padding-inline: 0.6875rem;
+  min-block-size: max(28px, 2rem);
+  padding-inline: 0.625rem;
   border: 1px solid #d9d9d9;
   border-radius: var(--gl-radius);
   background-color: var(--palette-white);
   color: var(--gl-meta-on-grey);
-  font-size: var(--fs-ui);
+  font-size: var(--chat-ui);
+}
+
+/* The later domains open below the first ones, by height. */
+.moreDomains {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.moreDomains[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.moreDomainsClip {
+  min-block-size: 0;
+  /* Room for the focus ring, which the clipping would cut off. */
+  margin: -5px;
+  padding-inline: 5px;
+  overflow: hidden;
+}
+
+.moreDomainsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-block: calc(0.5rem + 5px) 5px;
+}
+
+@media (--motion-ok) {
+  .moreDomains {
+    transition:
+      grid-template-rows var(--duration-base) var(--ease-standard),
+      opacity var(--duration-base) var(--ease-standard);
+  }
+}
+
+/* "Learn More" / "Show Less": below the domains, a link rather than a choice. */
+.domainsToggle {
+  margin-block-start: 0.25rem;
+  min-block-size: max(28px, 1.875rem);
+  padding-inline: 0;
+  border: 0;
+  background: none;
+  color: var(--gl-ink);
+  font-size: var(--chat-small);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 
 .domain[aria-pressed='true'] {
   border-color: var(--gl-ink);
   background-color: var(--gl-ink);
   color: var(--color-text-on-dark);
-  font-size: var(--fs-caption);
+  font-size: var(--chat-small);
   font-weight: var(--font-weight-bold);
 }
 
@@ -119,31 +187,31 @@
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 0.9375rem;
-  margin-block-start: 1rem;
+  gap: clamp(0.5rem, 1.2dvh, 0.9375rem);
+  margin-block-start: 0.875rem;
 }
 
 .suggestion {
   display: flex;
   gap: 0.8125rem;
   inline-size: 100%;
-  min-block-size: 4.3125rem;
-  padding: 0.8125rem 0.875rem;
+  min-block-size: 44px;
+  padding: clamp(0.375rem, 0.95dvh, 0.6875rem) 0.875rem;
   border: 1px solid #f1f1f1;
   border-radius: var(--gl-radius);
   background-color: var(--palette-white);
   color: var(--gl-ink);
-  font-size: var(--fs-ui);
+  font-size: var(--chat-ui);
   font-weight: var(--font-weight-medium);
-  line-height: 1.3;
+  line-height: 1.25;
   text-align: start;
 }
 
 .suggestionNote {
   display: block;
-  margin-block-start: 0.25rem;
+  margin-block-start: clamp(0.125rem, 0.7dvh, 0.5rem);
   color: var(--gl-meta-on-grey);
-  font-size: var(--fs-caption);
+  font-size: var(--chat-small);
   text-transform: capitalize;
 }
 
@@ -154,26 +222,29 @@
 
 .review {
   display: grid;
-  gap: 0.75rem;
+  gap: 0.625rem;
   margin-block-start: auto;
   margin-inline: 1.375rem 1.8125rem;
-  padding: 1.4375rem 1.875rem;
+  padding: clamp(1rem, 2.4dvh, 1.625rem) clamp(1.25rem, 1.8vw, 2.1875rem);
   border-radius: var(--gl-radius);
   background-color: var(--gl-ink);
   color: var(--color-text-on-dark);
 }
 
-.reviewTitle {
+/* Two classes: headings in dark sections take the colour of the text otherwise. */
+.review .reviewTitle {
   color: var(--color-brand-accent);
-  font-size: var(--fs-text-sm);
+  font-size: var(--chat-review);
+  letter-spacing: normal;
   font-weight: var(--font-weight-bold);
 }
 
 .reviewText {
-  font-size: var(--fs-caption);
+  font-size: var(--chat-small);
   font-weight: var(--font-weight-medium);
-  line-height: 1.5;
+  line-height: 1.25;
   text-transform: capitalize;
+  text-wrap: balance;
 }
 
 .reviewLink,
@@ -184,19 +255,19 @@
   justify-content: space-between;
   gap: 0.75rem;
   min-block-size: var(--gl-button-md);
-  padding-inline: 1.25rem 0.875rem;
+  padding-inline: 1rem;
   border: 0;
   border-radius: var(--gl-radius);
   background-color: var(--color-brand-accent);
   color: var(--gl-ink);
-  font-size: var(--fs-ui);
+  font-size: var(--chat-ui);
   font-weight: var(--font-weight-bold);
   text-decoration: none;
   white-space: nowrap;
 }
 
 .reviewLink {
-  margin-block-start: 0.375rem;
+  margin-block-start: clamp(0.25rem, 0.9dvh, 0.625rem);
 }
 
 @media (--hover) {
@@ -232,6 +303,27 @@
   container-type: inline-size;
 }
 
+/*
+ * First screen: the title and the input keep together, and the space around them is only what the
+ * window has to spare. So the input is in view without scrolling. In small windows they sit a
+ * little above the middle, beside the options (1024px and wider) where the design has them.
+ */
+.main[data-started='false']::before {
+  content: '';
+  flex: 2 0 0;
+  order: 1;
+}
+
+.main[data-started='false']::after {
+  content: '';
+  flex: 3 0 0;
+  order: 3;
+}
+
+.main[data-started='false'] :is(.hero, .composer) {
+  order: 2;
+}
+
 /* Once a conversation runs, only the messages scroll and the input stays at the bottom. */
 .main[data-started='true'] {
   overflow: hidden;
@@ -242,7 +334,7 @@
   flex: none;
   align-items: center;
   justify-content: space-between;
-  padding-block: clamp(0.75rem, 1.8vw, 2.125rem) 0;
+  padding-block: clamp(0.75rem, 1.2vw, 1.5rem) 0;
   padding-inline: clamp(1rem, 2.35vw, 2.8125rem);
 }
 
@@ -276,8 +368,7 @@
   display: grid;
   flex: none;
   justify-items: center;
-  /* 336px from the window's top at 1920×1080: 60 top bar + 86 button row + 190. */
-  padding-block-start: clamp(1.5rem, 17.5dvh, 11.875rem);
+  padding-block-start: 0.5rem;
   padding-inline: 1rem;
   text-align: center;
 }
@@ -285,7 +376,8 @@
 /* "GULF" behind the title: Inter Black 250, spaced 70%, black at 2%. */
 .watermark {
   position: absolute;
-  inset-block-start: 0;
+  /* The title crosses the lower part of the letters, as in the design. */
+  inset-block-end: calc(100% - min(4.9375rem, 5.2cqi));
   inset-inline: 0;
   z-index: -1;
   overflow: hidden;
@@ -304,8 +396,9 @@
 
 .heading {
   color: var(--gl-ink);
-  font-size: var(--fs-section-title);
+  font-size: var(--chat-heading);
   font-weight: var(--font-weight-black);
+  letter-spacing: normal;
   line-height: 1.23;
   text-transform: uppercase;
 }
@@ -330,11 +423,12 @@
 }
 
 .intro {
-  max-inline-size: 56.4375rem;
-  margin-block-start: clamp(0.75rem, 1.6vw, 1.875rem);
+  max-inline-size: 46em;
+  margin-block-start: clamp(0.5rem, min(5.4dvh, 3.1vw), 3.6875rem);
   color: var(--gl-ink);
-  font-size: var(--fs-link-lg);
-  line-height: 1.5;
+  font-size: var(--chat-intro);
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
 .intro strong {
@@ -344,12 +438,11 @@
 .composer {
   flex: none;
   inline-size: min(100% - 2rem, 75.6875rem);
-  margin: 0 auto auto;
-  padding-block: clamp(1.5rem, 11.4dvh, 7.6875rem) max(1rem, var(--safe-bottom));
+  margin-inline: auto;
+  padding-block: clamp(1rem, min(9.2dvh, 5.2vw), 6.1875rem) max(0.75rem, var(--safe-bottom));
 }
 
 .main[data-started='true'] .composer {
-  margin-block: 0;
   padding-block-start: 0.75rem;
 }
 
@@ -369,32 +462,47 @@
   display: flex;
   align-items: flex-start;
   gap: 0.75rem 1.1875rem;
-  padding: clamp(0.75rem, 1.4vw, 1.5rem) clamp(0.75rem, 1.35vw, 1.5rem) 0.75rem
+  padding: clamp(0.75rem, 1.25vw, 1.5rem) clamp(0.75rem, 1.25vw, 1.5rem) 0.75rem
     clamp(0.75rem, 1.7vw, 2rem);
 }
 
 :global([dir='rtl']) .inputRow {
-  padding-inline: clamp(0.75rem, 1.7vw, 2rem) clamp(0.75rem, 1.35vw, 1.5rem);
+  padding-inline: clamp(0.75rem, 1.7vw, 2rem) clamp(0.75rem, 1.25vw, 1.5rem);
 }
 
 .avatar {
   flex: none;
+  inline-size: max(36px, 2.75rem);
+  block-size: max(36px, 2.75rem);
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.avatar img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* Beside the field: 52px in the design, in line with its text. */
+.inputRow .avatar {
   inline-size: max(36px, 3.25rem);
   block-size: max(36px, 3.25rem);
-  border-radius: 50%;
+  margin-block-start: 0.3125rem;
 }
 
 .input {
   flex: 1;
   min-inline-size: 0;
   max-block-size: 10rem;
-  padding: 0.25rem 0;
+  padding: 0.5625rem 0 0.25rem;
   border: 0;
   background: none;
   color: var(--gl-ink);
-  font-size: var(--fs-text);
+  font-size: var(--chat-input);
   font-weight: var(--font-weight-medium);
-  line-height: 1.5;
+  line-height: 1.25;
   resize: none;
   field-sizing: content;
 }
@@ -402,6 +510,11 @@
 .input::placeholder {
   color: var(--gl-meta);
   opacity: 1;
+  text-transform: capitalize;
+}
+
+:global([lang='ar']) .input {
+  line-height: 1.5;
 }
 
 /* The box around the field shows the focus. */
@@ -410,12 +523,13 @@
 }
 
 .main[data-started='false'] .input {
-  min-block-size: 6rem;
+  min-block-size: clamp(4.5rem, 9.6dvh, 6.5rem);
   max-block-size: 14rem;
 }
 
 .mic {
   display: grid;
+  flex: none;
   place-items: center;
   inline-size: max(44px, 3.25rem);
   aspect-ratio: 1;
@@ -431,8 +545,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem 1.125rem;
-  margin-inline: clamp(0.75rem, 1.7vw, 1.9375rem) clamp(0.75rem, 1.35vw, 1.4375rem);
-  padding-block: 0.8125rem 0.875rem;
+  margin-inline: clamp(0.75rem, 1.7vw, 2rem) clamp(0.75rem, 1.25vw, 1.5rem);
+  padding-block: 0.8125rem 0;
   border-block-start: 1px solid #d9d9d9;
 }
 
@@ -448,7 +562,7 @@
   border-radius: var(--gl-radius);
   background-color: #edeef0;
   color: var(--gl-ink);
-  font-size: var(--fs-ui);
+  font-size: var(--chat-ui);
   font-weight: var(--font-weight-medium);
   white-space: nowrap;
 }
@@ -467,10 +581,10 @@
 }
 
 .disclaimer {
-  margin-block-start: 0.75rem;
-  padding-inline-start: clamp(0rem, 1.7vw, 2rem);
+  padding-block: 0.75rem clamp(0.75rem, 1.7dvh, 1.125rem);
+  padding-inline: clamp(0.75rem, 1.7vw, 2rem);
   color: var(--palette-navy-900);
-  font-size: var(--fs-ui);
+  font-size: var(--chat-ui);
   font-style: italic;
   font-weight: var(--font-weight-medium);
   text-transform: capitalize;
@@ -511,7 +625,7 @@
   border-radius: var(--gl-radius);
   background-color: var(--palette-white);
   color: var(--gl-ink);
-  font-size: var(--fs-text-sm);
+  font-size: var(--chat-text);
   line-height: 1.5;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
@@ -573,7 +687,7 @@
   padding: 1rem 1.25rem;
   border-inline-start: 4px solid var(--color-brand-accent);
   background-color: var(--palette-white);
-  font-size: var(--fs-text-sm);
+  font-size: var(--chat-text);
   line-height: 1.5;
 }
 
@@ -593,34 +707,113 @@
   font-weight: var(--font-weight-semibold);
 }
 
-@media (pointer: coarse) {
-  .domain {
-    min-block-size: 44px;
+/*
+ * With a mouse the scrollbar takes up room: keep it free from the start, out of the end margin, so
+ * the options do not shift when "Learn More" makes them scroll.
+ */
+@media (pointer: fine) {
+  .sidebar {
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
   }
 
-  .input {
-    font-size: max(16px, var(--fs-text));
+  .sidebarTop,
+  .sidebarSection {
+    padding-inline-end: calc(1.8125rem - 11px);
+  }
+
+  .review {
+    margin-inline-end: calc(1.8125rem - 11px);
   }
 }
 
-/* Phones: no large gaps, so the title and the whole input fit on one screen. */
+@media (pointer: coarse) {
+  .domain,
+  .domainsToggle {
+    min-block-size: 44px;
+  }
+
+  /* iOS zooms into fields with text smaller than 16px; the hint may be smaller. */
+  .input {
+    font-size: 16px;
+  }
+
+  .input::placeholder {
+    font-size: 14.5px;
+  }
+}
+
 @media (width < 48em) {
+  .inputRow {
+    column-gap: 0.75rem;
+  }
+
+  .inputRow .avatar,
+  .mic {
+    inline-size: 44px;
+    block-size: 44px;
+    margin-block-start: 0;
+  }
+}
+
+/* Very small phones, and phones held sideways: the title and the input are what matters. */
+@media (height < 28em), (width < 48em) and (height < 37em) {
+  .intro {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
   .hero {
-    padding-block-start: clamp(1rem, 7dvh, 4rem);
+    padding-block-start: 0;
   }
 
   .composer {
-    padding-block-start: clamp(1rem, 5dvh, 3rem);
+    padding-block-start: 0.75rem;
   }
 
-  .inputRow {
-    column-gap: 0.75rem;
+  .inputRow .avatar {
+    inline-size: 28px;
+    block-size: 28px;
+    margin-block-start: 0.5rem;
+  }
+}
+
+/* Sideways there is room for the buttons beside the title. */
+@media (height < 28em) {
+  .heading {
+    font-size: min(var(--chat-heading), 2rem);
+  }
+
+  .main[data-started='false'] .bar {
+    position: absolute;
+    inset-inline: 0;
+    z-index: var(--z-raised);
+    pointer-events: none;
+  }
+
+  .bar > * {
+    pointer-events: auto;
+  }
+
+  .main[data-started='false'] .input {
+    min-block-size: 0;
   }
 }
 
 @container (inline-size >= 46em) {
   .toolText {
     display: inline;
+  }
+
+  .tool {
+    padding-inline: 0.875rem 2.125rem;
+  }
+
+  .send {
+    min-inline-size: 12.25rem;
   }
 }
 
@@ -631,5 +824,18 @@
     flex: none;
     inline-size: 25rem;
     box-shadow: none;
+  }
+
+  /* The first three domains fit on one line from about 1440px. */
+  .domain {
+    padding-inline: clamp(0.5rem, 0.833vw - 6px, 0.625rem);
+  }
+
+  .main[data-started='false']::before {
+    flex-grow: 9;
+  }
+
+  .main[data-started='false']::after {
+    flex-grow: 5;
   }
 }

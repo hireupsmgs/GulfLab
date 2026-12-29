@@ -7,6 +7,7 @@ import { Icon } from '@/components/common/Icon/Icon';
 import { PageMeta } from '@/components/common/PageMeta/PageMeta';
 import { PanelLink } from '@/components/common/PanelLink/PanelLink';
 import { Container } from '@/components/layout/Container/Container';
+import { withBase } from '@/config/basePath';
 import { localizePath } from '@/config/localePath';
 import { useContentNamespace } from '@/hooks/useContent';
 import { wasOpenedInApp } from '@/hooks/usePanel';
@@ -104,8 +105,8 @@ export function SearchPage() {
       <PageMeta meta={page.meta} noindex />
       <span className={styles.backdrop} aria-hidden="true">
         <img
-          src="/images/gl-search-skyline-1920.webp"
-          srcSet="/images/gl-search-skyline-960.webp 960w, /images/gl-search-skyline-1920.webp 1920w"
+          src={withBase('/images/gl-search-skyline-1920.webp')}
+          srcSet={`${withBase('/images/gl-search-skyline-960.webp')} 960w, ${withBase('/images/gl-search-skyline-1920.webp')} 1920w`}
           sizes="100vw"
           alt=""
           width={1920}
